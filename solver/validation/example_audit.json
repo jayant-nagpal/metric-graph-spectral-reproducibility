@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "scope": "Three worked wave examples and one spatial circle; not external review or random-graph evidence",
+  "examples": [
+    {
+      "graph": "star",
+      "accepted": true,
+      "positive_directions": 9,
+      "zero_directions": 1,
+      "exact_pilot_public_and_wave_equality": true,
+      "analytical_eigenvalue_containment": true,
+      "frequency_reference_upper_display": 3.6739403974420594e-16,
+      "wave_bound_display": 2.376833300770999e-13,
+      "wave_target_display": 1.5812388300841897e-08,
+      "maximum_measured_sample_error": 1.1102230246251565e-15
+    },
+    {
+      "graph": "pumpkin",
+      "accepted": true,
+      "positive_directions": 9,
+      "zero_directions": 1,
+      "exact_pilot_public_and_wave_equality": true,
+      "analytical_eigenvalue_containment": true,
+      "frequency_reference_upper_display": 3.6739403974420594e-16,
+      "wave_bound_display": 4.368733122520421e-12,
+      "wave_target_display": 2.9155759474226502e-08,
+      "maximum_measured_sample_error": 4.6074255521944e-15
+    },
+    {
+      "graph": "tadpole",
+      "accepted": true,
+      "positive_directions": 9,
+      "zero_directions": 1,
+      "exact_pilot_public_and_wave_equality": true,
+      "analytical_eigenvalue_containment": true,
+      "frequency_reference_upper_display": 5.82016719913287e-16,
+      "wave_bound_display": 3.2973768635409135e-13,
+      "wave_target_display": 2.3453078799117147e-08,
+      "maximum_measured_sample_error": 1.7763568394002505e-15
+    }
+  ],
+  "circle_spatial_only": true
+}

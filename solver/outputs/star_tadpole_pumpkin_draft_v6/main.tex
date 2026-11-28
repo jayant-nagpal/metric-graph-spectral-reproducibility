@@ -1,0 +1,2398 @@
+% !TeX program = pdflatex
+% Standalone section draft: upload this file to Overleaf and select pdfLaTeX.
+% Figures and bibliography are embedded; there are no external dependencies.
+% To integrate into a larger paper, merge the preamble and retain the section,
+% appendices and reference entries. Author list omitted in this working revision pending the co-author names. We denotes author and reader exploring together.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype,mathtools,amssymb,amsthm}
+\usepackage{booktabs,tabularx,enumitem,float}
+\usepackage{xcolor,tikz,pgfplots,graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{refblue}{HTML}{638EAB}
+\usepackage[colorlinks=true,linkcolor=refblue,citecolor=refblue,urlcolor=refblue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Op}{\mathsf A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle_{\Gamma}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_{\HH}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.4em}
+\definecolor{edgeone}{HTML}{4F7895}
+\definecolor{edgetwo}{HTML}{50565C}
+\definecolor{edgethree}{HTML}{8C9297}
+\title{Spectral solutions on a Kirchhoff--Neumann star, tadpole and pumpkin}
+\author{}
+\date{Seventh section draft \textbar\ 15 November 2026}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+
+
+\section{Discovering the spectral solution on a three-edge star}
+\label{sec:star}
+\subsection{What changes when three intervals meet?}
+A wave on one interval can be described by simple oscillatory patterns. Suppose now that three intervals meet at one endpoint. Can we still build the motion from such patterns? The equation along an edge has not changed, but an oscillation on one edge cannot be chosen independently of the other two: the three values must agree at the junction, and the outgoing slopes must balance there. The question is which combinations survive these requirements.
+
+The three-edge star lets us follow that question from beginning to end. We will first find patterns that fit the junction, then determine how much of each pattern is present in given data, and finally allow each contribution to evolve in time. A worked example will put the contributions back together and check the result against the original conditions. The spectral representation is the centre of the argument. Operator theory supplies its justification in Appendix~\ref{app:operator}.
+
+The edge-solution and vertex-matrix construction follows Brio, Caputo and Kravitz \cite[Sections 2--3]{Brio2022}. The star spectrum is classical, including its division-free frequency equation \cite[Section 2.3]{Berkolaiko2017}. The purpose here is to explain that construction with all conventions and exceptional cases visible. The examples and figures below follow exact formulas. They do not constitute a numerical experiment or a claim of a new spectral theorem.
+
+\subsection{Give each branch its own coordinate}
+\label{subsec:geometry}
+Imagine starting at the junction and walking towards one of the three outer endpoints. Distance along that branch gives its coordinate. We call the junction $v_0$, the endpoints $v_1,v_2,v_3$, and the corresponding edges $e_1,e_2,e_3$. In graph notation,
+\begin{equation}
+ \Gamma=(V,E),\qquad V=\{v_0,v_1,v_2,v_3\},\qquad
+ E=\{e_j=(v_0,v_j):j=1,2,3\}.
+ \label{eq:graph}
+\end{equation}
+Let edge $j$ have a finite length $L_j>0$. On this edge $x=0$ is the junction and $x=L_j$ is its leaf. The total length is
+\begin{equation}
+ \LL=L_1+L_2+L_3.\label{eq:total-length}
+\end{equation}
+We do not yet assume equal lengths. The drawing records where the edges meet. Their angles do not enter the differential equation.
+
+
+A field on the graph has one component per edge, written $U=(u_1,u_2,u_3)$. For a wave, $u_j(x,t)$ gives the displacement at position $x$ and time $t$ on edge $j$. A prime means differentiation with respect to $x$. A subscript $t$ means differentiation with respect to time. The first notation map records these geometric objects before we use them in equations.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.23\textwidth}X@{}}
+\toprule
+Symbol & Meaning in this section\\
+\midrule
+$\Gamma=(V,E)$ & The graph, its vertex set $V$ and its edge set $E$.\\
+$v_0$, $v_j$, $e_j$ & The centre, leaf $j$ and the edge joining them. Here $j=1,2,3$.\\
+$L_j$, $\LL$ & Length of edge $j$ and total length $\LL=L_1+L_2+L_3$.\\
+$x$, $t$ & Distance along the current edge and time. Each edge has its own $x$.\\
+$U=(u_1,u_2,u_3)$ & A function on the whole graph, assembled from its edge functions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Later, $q$ will count all normalized modes, while $n$ will count modes within a named family. Those indices do not label vertices. Appendix~\ref{app:notation} collects the full notation, including the symbols introduced as the solution develops.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,vertex/.style={circle,fill=black,inner sep=2.5pt},leaf/.style={circle,draw=black,fill=white,inner sep=2.5pt}]
+ \coordinate (o) at (0,0);
+ \coordinate (a) at (-2.8,1.5);
+ \coordinate (b) at (2.8,1.5);
+ \coordinate (c) at (0,-2.1);
+ \draw[thick,edgeone] (o)--(a);
+ \draw[thick,edgetwo] (o)--(b);
+ \draw[thick,edgethree] (o)--(c);
+ \draw[->,edgeone,semithick] (-.75,.15)--(-1.55,.58);
+ \draw[->,edgetwo,semithick] (.75,.15)--(1.55,.58);
+ \draw[->,edgethree,semithick] (-.22,-.5)--(-.22,-1.2);
+ \node[vertex,label=below left:{$v_0$}] at (o) {};
+ \node[leaf,label=above left:{$v_1$}] at (a) {};
+ \node[leaf,label=above right:{$v_2$}] at (b) {};
+ \node[leaf,label=below:{$v_3$}] at (c) {};
+\end{tikzpicture}
+\caption{The three-edge metric star. Edge $e_j$ joins the centre $v_0$ to leaf $v_j$ and has length $L_j$. Blue, charcoal and grey identify edges 1, 2 and 3, respectively. The edge-profile figures retain these colours and distinguish the curves by solid, dashed and dotted strokes. Arrows point from $x=0$ at the centre towards $x=L_j$ at each leaf. They indicate coordinates, not physical flow. Continuity and Kirchhoff balance hold at $v_0$, while each leaf satisfies $u_j'(L_j)=0$, as stated in \eqref{eq:conditions}. Open circles distinguish leaves from the junction and do not denote Dirichlet conditions. Angles and drawn lengths are schematic.}
+\label{fig:star}
+\end{figure}
+
+
+
+\subsection{Translate the junction into three requirements}
+There must be one displacement at a shared point. Thus the three edge values at the junction agree. A junction with no separate mass also has a balance law: with equal unit edge coefficients, the three outgoing slopes sum to zero. These are continuity and Kirchhoff balance. At each outer endpoint we use a homogeneous Neumann condition, which fixes the slope to zero while leaving the displacement free. In a string interpretation it is a free endpoint.
+
+We first write these requirements for edge functions $u_j$. Every spatial pattern $w_j$ and every normalized mode introduced later must satisfy the same requirements:
+\begin{subequations}\label{eq:conditions}
+\begin{align}
+ u_1(0)&=u_2(0)=u_3(0),\label{eq:continuity}\\
+ u_1'(0)+u_2'(0)+u_3'(0)&=0,\label{eq:kirchhoff}\\
+ u_j'(L_j)&=0,\qquad j=1,2,3.\label{eq:neumann}
+\end{align}
+\end{subequations}
+All coordinates point away from $v_0$, so the derivatives in the central sum already have the required signs. At a leaf the derivative directed into the edge is $-u_j'(L_j)$. Setting it to zero gives the same Neumann condition. In particular, standard Kirchhoff at a vertex with only one incident edge reduces to Neumann.
+
+The central sum does not require three horizontal curves. Slopes $2,-1,-1$, for example, balance. The conditions couple the edge patterns without forcing those patterns to be identical. They also explain why a field specified on just one edge need not remain confined to it.
+
+\subsection{Find a pattern whose shape separates from time}
+\label{subsec:operator}
+For unit propagation coefficient the wave equation on each edge is $u_{j,tt}-u_{j,xx}=0$. We look for a building block with a fixed spatial shape and a scalar time amplitude:
+\begin{equation}
+ u_j(x,t)=a(t)w_j(x).
+ \label{eq:separation}
+\end{equation}
+Substitution gives $a''(t)w_j(x)=a(t)w_j''(x)$. A positive separation parameter $k^2$ leads to
+\begin{equation}
+ a''+k^2a=0,\qquad -w_j''=k^2w_j.
+ \label{eq:eigenproblem}
+\end{equation}
+Write $W=(w_1,w_2,w_3)$ for this spatial pattern. The vertex $v_j$ and the function $w_j(x)$ are different objects. Thus one spatial pattern oscillates in time at frequency parameter $k$. We call it a mode when it also satisfies all vertex conditions. Write $\Op=-\Delta$ for the operator taking $(w_1,w_2,w_3)$ to $(-w_1'',-w_2'',-w_3'')$. Its eigenvalue is $\lambda=k^2$; the corresponding eigenvalue of $\Delta$ is $-k^2$. Appendix~\ref{app:operator} proves that this Kirchhoff--Neumann problem has no negative eigenvalues, so considering $k>0$ and the separate zero case covers the spectrum.
+
+Sine and cosine have second derivatives equal to $-k^2$ times themselves. The general solution on edge $j$ is therefore
+\begin{equation}
+ w_j(x)=A_j\sin(kx)+B_j\cos(kx),\qquad
+ w_j'(x)=kA_j\cos(kx)-kB_j\sin(kx).
+ \label{eq:edge-solution}
+\end{equation}
+There are six unknown coefficients, two for each edge. The equation inside each interval is now satisfied. What remains is to make the three exact edge solutions fit together.
+
+At $x=0$, the sine is zero and the cosine is one, so $w_j(0)=B_j$. Continuity gives $B_1=B_2=B_3$. Also $w_j'(0)=kA_j$, so Kirchhoff gives $k(A_1+A_2+A_3)=0$. For $k>0$, the three central equations are
+\begin{equation}
+ B_1-B_2=0,\qquad B_1-B_3=0,\qquad A_1+A_2+A_3=0.
+ \label{eq:central-algebra}
+\end{equation}
+At the leaves, substituting $x=L_j$ into the derivative and dividing by $k>0$ gives
+\begin{equation}
+ A_jc_j-B_js_j=0,\qquad c_j=\cos(kL_j),\quad s_j=\sin(kL_j).
+ \label{eq:leaf-algebra}
+\end{equation}
+The symbols $c_j,s_j$ only shorten the endpoint expressions. Two continuity equations, one balance equation and three leaf equations now give six constraints for six coefficients.
+
+To see all constraints at once, collect the coefficients into a column:
+\begin{equation}
+ X=(A_1,B_1,A_2,B_2,A_3,B_3)^{\mathsf T},\qquad M(k)X=0,
+ \label{eq:matrix-system}
+\end{equation}
+where
+\begin{equation}
+ M(k)=\begin{pmatrix}
+ 0&1&0&-1&0&0\\0&1&0&0&0&-1\\1&0&1&0&1&0\\
+ c_1&-s_1&0&0&0&0\\0&0&c_2&-s_2&0&0\\0&0&0&0&c_3&-s_3
+ \end{pmatrix}.
+ \label{eq:matrix}
+\end{equation}
+The first two rows record continuity, the third Kirchhoff balance, and the last three Neumann conditions. Usually these constraints leave only $X=0$. A mode becomes possible when they admit a nonzero $X$: the matrix is then called singular. Because sine and cosine are independent for $k>0$, a nonzero coefficient vector represents a nonzero function, not merely a redundant description.
+
+\subsection{Which frequencies let the patterns fit?}
+\label{subsec:secular}
+Start with the case where $c_1,c_2,c_3$ are all nonzero. Let $B$ denote the common value at the centre. The leaf equations give $A_j=B s_j/c_j$. If $B=0$, all coefficients vanish; hence a nonzero mode in this case has $B\ne0$. Substitution into the central balance gives
+\begin{equation}
+ \tan(kL_1)+\tan(kL_2)+\tan(kL_3)=0.
+ \label{eq:tangent}
+\end{equation}
+This equation asks whether the outgoing slopes selected by the three free endpoints can balance at the centre. Once a permitted $k$ is found, its shape is
+\begin{equation}
+ w_j(x)=B\left[\cos(kx)+\tan(kL_j)\sin(kx)\right]
+ =B\frac{\cos(k(L_j-x))}{\cos(kL_j)}.
+ \label{eq:regular-shape}
+\end{equation}
+The same $B$ appears on every edge because it is one junction value. Its magnitude is still free: multiplying a mode by a constant preserves every homogeneous condition.
+
+The division by $c_j$ deserves attention. If $c_j=0$, then $s_j=\pm1$, and the original leaf equation forces $B=0$. We must return to those equations rather than use a tangent at its pole. Define
+\begin{equation}
+ I(k)=\{j:\cos(kL_j)=0\},\qquad r(k)=|I(k)|.
+ \label{eq:participating}
+\end{equation}
+The permitted functions at such a frequency have the form
+\begin{equation}
+ w_j(x)=A_j\sin(kx),\qquad A_j=0\quad(j\notin I(k)),\qquad
+ \sum_{j\in I(k)}A_j=0.
+ \label{eq:exceptional}
+\end{equation}
+With one participating edge, its only amplitude must be zero. With two, opposite amplitudes give one mode. With three, three amplitudes satisfy one relation, leaving two independent modes. The centre can therefore remain at zero while the edges move. This zero is an outcome, not a Dirichlet condition added to the model.
+
+A single equation that keeps both cases is obtained without any cosine division:
+\begin{equation}
+ \mathcal S(k)=s_1c_2c_3+c_1s_2c_3+c_1c_2s_3,
+ \qquad \boxed{\mathcal S(k)=0,\quad k>0.}
+ \label{eq:secular}
+\end{equation}
+For the displayed matrix, $\det M(k)=\mathcal S(k)$; Appendix~\ref{app:determinant} expands it step by step. This is the secular equation, meaning the scalar equation selecting the allowed frequencies. It retains the zero-centre modes that the tangent form would omit. Recovering the full matrix nullspace then supplies all shapes at each frequency.
+
+At $k=0$ the edge equation is instead $w_j''=0$, so each edge function is affine. Neumann makes its slope zero, and continuity makes the three remaining constants equal. The graph thus has one constant mode in addition to its positive-frequency modes. For unequal lengths the positive frequencies may stay implicit roots of \eqref{eq:secular}; we have not assumed an explicit formula exists.
+
+
+\subsection{From an ordinary dot product to the size of a graph function}
+\label{subsec:normalizing}
+A mode and twice that mode have the same shape but different sizes. Before asking how much of a mode is present in the data, we need a precise meaning of size. The starting point is familiar finite-dimensional geometry. For further background on inner products and norms, see Axler \cite[Section 8A]{Axler2020}.
+
+For real vectors $\mathbf a=(a_1,\ldots,a_m)$ and $\mathbf b=(b_1,\ldots,b_m)$, the dot product and Euclidean norm are
+\begin{equation}
+ \mathbf a\cdot\mathbf b=\sum_{\ell=1}^m a_\ell b_\ell,
+ \qquad \|\mathbf a\|_2=\left(\sum_{\ell=1}^m a_\ell^2\right)^{1/2}.
+ \label{eq:finite-dot}
+\end{equation}
+The dot product compares two vectors. A vector's dot product with itself gives its squared length. For example, $(3,4)$ has squared length $25$ and length $5$. Dividing it by $5$ gives a vector of length one. This rescaling is called \emph{normalization}.
+
+A function supplies a value at every position rather than a finite list of entries. To compare two real functions on one edge, we multiply their values at the same position and integrate. To compare graph functions, we add the three edge integrals. This is the continuous counterpart of the sum in \eqref{eq:finite-dot}.
+
+Write $H=(H_1,H_2,H_3)$ for a generic graph function. The plain letter $H$ denotes the function, while the calligraphic letter $\HH$ below denotes the space containing it:
+\begin{equation}
+ \HH=L^2(0,L_1)\oplus L^2(0,L_2)\oplus L^2(0,L_3).
+ \label{eq:hilbert-space}
+\end{equation}
+Here $L^2(0,L_j)$ means functions with finite integral of their squared magnitude on edge $j$. The direct-sum symbol $\oplus$ means that an element has one such component per edge. For complex-valued functions, the inner product is
+\begin{equation}
+ \ip{F}{G}=\sum_{j=1}^3\int_0^{L_j}\overline{F_j(x)}G_j(x)\dd x.
+ \label{eq:inner-product}
+\end{equation}
+The subscript $\Gamma$ reminds us to include the whole graph. The bar denotes complex conjugation. If $z=a+\mathrm i b$, where $a,b$ are real and $\mathrm i^2=-1$, then $\overline z=a-\mathrm i b$ and $\overline z z=|z|^2=a^2+b^2$. For real functions the bar changes nothing. It ensures that the inner product of a function with itself is nonnegative even for complex data. The inner product is linear in the second entry and conjugate-linear in the first. A scalar factor comes out of the second entry unchanged, while one from the first entry comes out conjugated.\footnote{Axler \cite{Axler2020} uses the opposite convention, with the first entry linear. Throughout this draft we use the convention in \eqref{eq:inner-product}, so a projection coefficient is written $\ip{\phi_q}{H}$. The underlying geometry is the same.}
+
+The squared graph norm and the norm itself are therefore
+\begin{equation}
+ \boxed{\|H\|_{\HH}^2=\ip{H}{H}
+ =\sum_{j=1}^3\int_0^{L_j}|H_j(x)|^2\dd x,}
+ \qquad \|H\|_{\HH}=\sqrt{\ip{H}{H}}.
+ \label{eq:graph-norm}
+\end{equation}
+These are different quantities: the integral is the squared norm, and its square root is the norm. The subscript $\HH$ specifies which space supplies the measurement. This norm measures the function across all positions. It is neither the value at the centre nor the maximum height of a curve. The integral $\|H\|_{\HH}^2$ measures total squared amplitude. It is not, in general, the physical energy of a wave, which also involves derivatives.
+
+For any nonzero function $\psi$, its normalized version is $\phi=\psi/\|\psi\|_{\HH}$. Indeed,
+\begin{equation}
+ \|\phi\|_{\HH}^2
+ =\frac{\|\psi\|_{\HH}^2}{\|\psi\|_{\HH}^2}=1.
+ \label{eq:normalization-rule}
+\end{equation}
+Thus normalization chooses a scale. It does not change the frequency or the vertex conditions.
+
+\paragraph{Apply this measurement to the regular mode.}
+For a regular frequency, set the common centre value $B=1$ in \eqref{eq:regular-shape}. This gives an unnormalized function $\psi_k$. Let $N_k=\|\psi_k\|_{\HH}$, so $N_k$ is a number and $\phi_k=\psi_k/N_k$ is a function. Integration yields
+\begin{equation}
+ N_k^2=\sum_{j=1}^3\frac{L_j/2+\sin(2kL_j)/(4k)}{\cos^2(kL_j)},\qquad
+ \phi_{k,j}(x)=\frac{\cos(k(L_j-x))}{N_k\cos(kL_j)}.
+ \label{eq:regular-normalized}
+\end{equation}
+Appendix~\ref{app:normalization} evaluates this integral line by line. Returning to the edge coefficients in \eqref{eq:edge-solution}, we get
+\begin{equation}
+ B_j=N_k^{-1},\qquad A_j=N_k^{-1}\tan(kL_j).
+ \label{eq:regular-coefficients}
+\end{equation}
+
+\paragraph{Derive the zero-centre normalization without skipping the integral.}
+Recall the participating-edge set $I(k)$ from \eqref{eq:participating}. A zero-centre mode has $w_j(x)=A_j\sin(kx)$ on these edges and is zero on the others. Every participating edge satisfies $\cos(kL_j)=0$. Thus $kL_j=(m_j+\tfrac12)\pi$ for an integer $m_j\geq0$, and $\sin(2kL_j)=0$.
+
+Apply the squared graph norm in \eqref{eq:graph-norm}, first substituting the function and then evaluating the integral:
+\begin{align}
+ \|W\|_{\HH}^2
+ &=\sum_{j\in I(k)}\int_0^{L_j}|A_j\sin(kx)|^2\dd x\notag\\
+ &=\sum_{j\in I(k)}|A_j|^2\int_0^{L_j}\sin^2(kx)\dd x,
+ \label{eq:zero-norm-start}\\
+ \int_0^{L_j}\sin^2(kx)\dd x
+ &=\int_0^{L_j}\frac{1-\cos(2kx)}2\dd x\notag\\
+ &=\left[\frac x2-\frac{\sin(2kx)}{4k}\right]_0^{L_j}
+ =\frac{L_j}{2}.
+ \label{eq:zero-edge-integral}
+\end{align}
+The amplitude is constant along an edge, so $|A_j|^2$ can be taken outside the integral. The sine is real, so its squared magnitude is its ordinary square. Substituting \eqref{eq:zero-edge-integral} into \eqref{eq:zero-norm-start} gives
+\begin{equation}
+ \|W\|_{\HH}^2=\frac12\sum_{j\in I(k)}L_j|A_j|^2.
+ \label{eq:zero-centre-size}
+\end{equation}
+To make the norm one we impose
+\begin{equation}
+ \boxed{\frac12\sum_{j\in I(k)}L_j|A_j|^2=1.}
+ \label{eq:zero-centre-normalization}
+\end{equation}
+The factor $L_j/2$ is the squared size of the sine shape on edge $j$. It is why the coefficient vector's ordinary Euclidean length is not the graph function's norm.
+
+The central balance $\sum_jA_j=0$ is a separate condition. Opposite amplitudes can balance slopes, but their squared magnitudes do not cancel. The edges are distinct intervals, so each contributes its own positive integral to the size.
+
+For a concrete check, temporarily take equal lengths and $k=\pi/(2L)$. The unnormalized pattern
+\begin{equation}
+ \psi(x)=\bigl(\sin(\pi x/(2L)),-\sin(\pi x/(2L)),0\bigr)
+ \label{eq:normalization-example}
+\end{equation}
+has coefficient vector $(1,-1,0)$ of Euclidean norm $\sqrt2$. Its graph norm is instead
+\begin{equation}
+ \|\psi\|_{\HH}^2=\frac L2+\frac L2=L,
+ \qquad\phi=\frac{\psi}{\sqrt L}.
+ \label{eq:normalization-example-size}
+\end{equation}
+For this particular example, the unnormalized function already has graph norm one if $L=1$. That does not make its amplitude vector a Euclidean unit vector.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=sgn,width=.43\textwidth,height=4.7cm,xmin=0,xmax=1,ymin=-1.1,ymax=1.1,axis lines=left,xtick={0,1},ytick={-1,0,1},xlabel={$x/L$},ylabel={Function value},label style={font=\small},tick label style={font=\scriptsize}]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sin(deg(pi*x/2))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=81]{-sin(deg(pi*x/2))};
+\end{axis}
+\begin{axis}[at={(sgn.east)},anchor=west,xshift=1cm,width=.43\textwidth,height=4.7cm,xmin=0,xmax=1,ymin=0,ymax=1.1,axis lines=left,xtick={0,1},ytick={0,1},xlabel={$x/L$},ylabel={Squared value},label style={font=\small},tick label style={font=\scriptsize}]
+ \addplot[draw=none,fill=edgeone!14,domain=0:1,samples=81]{sin(deg(pi*x/2))^2}\closedcycle;
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sin(deg(pi*x/2))^2};
+\end{axis}
+\end{tikzpicture}
+\caption{Why does a zero-centre mode have nonzero size? The left panel shows the two nonzero edge functions in \eqref{eq:normalization-example}, with blue solid for edge 1 and charcoal dashed for edge 2. Squaring either gives the same positive curve on the right. The shaded area is $1/2$ on the horizontal scale $x/L$. Returning to the physical coordinate multiplies that area by $L$, so each edge integral is $L/2$. The two edge integrals add to $L$ even though the amplitudes sum to zero.}
+\label{fig:norm-area}
+\end{figure}
+
+\paragraph{Keep two different meanings of zero separate.}
+A zero-centre mode has $k>0$ and centre value zero. The zero-frequency mode has $k=0$ and is constant on the graph. A constant function of value one has squared graph norm $\LL$, so its normalized form is
+\begin{equation}
+ \phi_0=\LL^{-1/2}(1,1,1).
+ \label{eq:zero-mode}
+\end{equation}
+Its subscript $0$ identifies the zero eigenvalue. It does not mean that the function itself is zero. General exceptional eigenspaces are normalized in Appendix~\ref{app:normalization} using the same weighted measurement \eqref{eq:zero-centre-size}.
+
+\subsection{Let each pattern tell us how much of the data it carries}
+\label{subsec:expansion}
+
+The inner product in \eqref{eq:inner-product} gives a meaning to perpendicularity for functions. Two functions are \emph{orthogonal} if their inner product is zero. This does not require one function to vanish wherever the other is nonzero. Their products may cancel when integrated. On $[0,L]$, for example, the constant function and $\cos(\pi x/L)$ have zero inner product because the integral of that cosine is zero.
+
+An \emph{orthonormal} collection has two properties: each function has norm one, and different functions have zero inner product. Thus
+\begin{equation}
+ \ip{\phi_p}{\phi_q}=\begin{cases}1,&p=q,\\0,&p\ne q.\end{cases}
+ \label{eq:orthonormal-definition}
+\end{equation}
+The letters $p,q$ label modes in this formula, not edges. A basis is \emph{complete} if its linear combinations approximate every function in the stated space in the stated norm. Orthogonal projections and orthonormal bases are treated in Axler \cite[Sections 8B--8C]{Axler2020}.
+
+Can these modes describe an arbitrary square-integrable graph function? The spectral theorem answers yes for this finite Kirchhoff--Neumann graph \cite{BerkolaikoKuchment2013}. Appendix~\ref{app:operator} explains why its operator is self-adjoint and has compact resolvent. Modes at distinct eigenvalues are orthogonal, meaning their graph inner product is zero. At a repeated eigenvalue we choose orthonormal directions within that eigenspace and keep every one of them.
+
+Enumerate the resulting modes by
+\begin{equation}
+ \Op\phi_q=\lambda_q\phi_q,\qquad
+ 0=\lambda_0<\lambda_1\leq\lambda_2\leq\cdots,\qquad\lambda_q\longrightarrow\infty.
+ \label{eq:enumeration}
+\end{equation}
+Repeated entries mean distinct modes at the same eigenvalue. Recall from the notation map that $j$ selects an edge. Here $q$ instead selects a whole graph mode, including each independent direction at a repeated eigenvalue. For $q\geq1$ let $k_q=\sqrt{\lambda_q}$. The scalar $k_q$ is a frequency parameter, while $\phi_q=(\phi_{q,1},\phi_{q,2},\phi_{q,3})$ is the corresponding normalized function. The comma in $\phi_{q,j}$ separates its mode index from its edge index.
+
+Suppose $H=\sum_qh_q\phi_q$. Taking the inner product with a fixed $\phi_p$ removes every other term because $\ip{\phi_p}{\phi_q}$ is zero when $p\ne q$ and one when $p=q$. Hence
+\begin{equation}
+ \boxed{h_q=\ip{\phi_q}{H}
+ =\sum_{j=1}^3\int_0^{L_j}\overline{\phi_{q,j}(x)}H_j(x)\dd x,}
+ \qquad H=\sum_{q=0}^{\infty}h_q\phi_q.
+ \label{eq:projection}
+\end{equation}
+
+For a real unit vector in the plane, the dot product measures the signed amount of another vector along its direction. Equation \eqref{eq:projection} uses the graph inner product for the same purpose. The scalar $h_q$ is a \emph{coordinate}. The function $h_q\phi_q$ is the corresponding \emph{projection component}. Multiplication by the basis function turns the number back into a graph function.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.35]
+ \draw[->,black!35] (-.2,0)--(4.1,0);
+ \draw[->,black!35] (0,-.2)--(0,2.65);
+ \draw[->,very thick,edgeone] (0,0)--(3,1.8) node[above right] {$H$};
+ \draw[->,thick,edgetwo] (0,0)--(3,0) node[midway,below] {$h_p\phi_p$};
+ \draw[->,dashed,edgethree,thick] (3,0)--(3,1.8);
+ \draw[black!45] (2.78,0)--(2.78,.22)--(3,.22);
+ \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{How an inner product extracts one component, shown schematically for real data. The blue arrow represents $H$. The horizontal direction is the unit mode $\phi_p$, and the charcoal arrow is its projection $h_p\phi_p$, with $h_p=\ip{\phi_p}{H}$ from \eqref{eq:projection}. The dashed vertical arrow completes the blue arrow from the projection tip. It represents $H-h_p\phi_p$, whose inner product with $\phi_p$ is zero. The right-angle marker expresses that orthogonality. These are directions in function space, not physical edges or positions. The sketch does not restrict the full function space to two dimensions.}
+\label{fig:projection}
+\end{figure}
+
+The integral measures the overlap of the data with that pattern. With an unnormalized orthogonal mode, we would divide by its squared norm. The shape coefficients $A_j,B_j$ describe a basis function. The scalar $h_q$ describes its share in the chosen data. No particular $H$ has yet been prescribed, so the integral, not a universal number, is the final coefficient formula.
+
+The theorem guarantees reconstruction in graph $L^2$, together with
+\begin{equation}
+ \norm{H}^2=\sum_{q=0}^{\infty}|h_q|^2,\qquad
+ h_0\phi_0=\left(\frac1\LL\sum_j\int_0^{L_j}H_j(x)\dd x\right)(1,1,1).
+ \label{eq:parseval}
+\end{equation}
+The constant mode carries the graph average. The first identity, Parseval's identity, says that describing a function by all its orthonormal coordinates preserves its squared norm. This is an exact change of representation. It does not by itself promise pointwise convergence or permission to differentiate every series term. The relevant regularity statements are in Appendix~\ref{app:convergence}.
+
+\subsection{Equal lengths reveal the complete list of patterns}
+\label{subsec:equal}
+To see the frequencies explicitly, now let $L_1=L_2=L_3=L$. This is a specialization, not an assumption made in the preceding derivation. The secular expression becomes
+\begin{equation}
+ \mathcal S(k)=3\sin(kL)\cos^2(kL).
+ \label{eq:equal-secular}
+\end{equation}
+Its two factors describe two ways of satisfying the junction. When $\sin(kL)=0$, all edges can have the same cosine profile. For $n\geq1$, put $\eta_n=n\pi/L$. The normalized mode and its eigenvalue are
+\begin{equation}
+ \Phi_n^c(x)=\sqrt{\frac2{3L}}\bigl(\cos(\eta_nx),\cos(\eta_nx),\cos(\eta_nx)\bigr),
+ \qquad\lambda=\eta_n^2.
+ \label{eq:equal-cosine}
+\end{equation}
+When $\cos(kL)=0$, the centre stays at zero while the edge amplitudes sum to zero. For $n\geq0$, put $\kappa_n=(n+\tfrac12)\pi/L$. Two independent normalized modes at eigenvalue $\kappa_n^2$ are
+\begin{align}
+ \Phi_n^{(1)}(x)&=\frac1{\sqrt L}\bigl(\sin(\kappa_nx),-\sin(\kappa_nx),0\bigr),\label{eq:equal-sine-one}\\
+ \Phi_n^{(2)}(x)&=\frac1{\sqrt{3L}}\bigl(\sin(\kappa_nx),\sin(\kappa_nx),-2\sin(\kappa_nx)\bigr).
+ \label{eq:equal-sine-two}
+\end{align}
+The constant mode is
+\begin{equation}
+ \phi_0=\frac1{\sqrt{3L}}(1,1,1).
+ \label{eq:equal-zero}
+\end{equation}
+One $x$ is used in these triples because the coordinate intervals now have equal length. The entries are still functions on different edges. The superscript $c$ names the cosine family, while $(1)$ and $(2)$ name the two sine directions. These superscripts are labels, not powers. The index $n$ counts within a family and is distinct from the global mode index $q$ in \eqref{eq:enumeration}. The cosine family has one mode per eigenvalue and the sine family has two. Appendix~\ref{app:equal} proves that these families are complete, not just examples of admissible shapes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=p1,width=.30\textwidth,height=4.4cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,xlabel={$x/L$},ylabel={Mode value},tick label style={font=\scriptsize},label style={font=\small},grid=none,axis lines=left,xtick={0,1},ytick distance=1]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sqrt(2/3)*cos(deg(pi*x))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=81]{sqrt(2/3)*cos(deg(pi*x))};
+ \addplot[edgethree,dotted,thick,domain=0:1,samples=81]{sqrt(2/3)*cos(deg(pi*x))};
+\end{axis}
+\begin{axis}[at={(p1.east)},anchor=west,xshift=.65cm,name=p2,width=.30\textwidth,height=4.4cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,xlabel={$x/L$},tick label style={font=\scriptsize},label style={font=\small},grid=none,axis lines=left,xtick={0,1},ytick distance=1]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sin(deg(pi*x/2))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=81]{-sin(deg(pi*x/2))};
+ \addplot[edgethree,dotted,thick,domain=0:1,samples=2]{0};
+\end{axis}
+\begin{axis}[at={(p2.east)},anchor=west,xshift=.65cm,width=.30\textwidth,height=4.4cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,xlabel={$x/L$},tick label style={font=\scriptsize},label style={font=\small},grid=none,axis lines=left,xtick={0,1},ytick distance=1]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sin(deg(pi*x/2))/sqrt(3)};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=81]{sin(deg(pi*x/2))/sqrt(3)};
+ \addplot[edgethree,dotted,thick,domain=0:1,samples=81]{-2*sin(deg(pi*x/2))/sqrt(3)};
+\end{axis}
+\end{tikzpicture}
+\caption{Which patterns can the junction support? From left to right, the exact normalized modes $\Phi_1^c$, $\Phi_0^{(1)}$ and $\Phi_0^{(2)}$ in \eqref{eq:equal-cosine}--\eqref{eq:equal-sine-two}, with $L=1$ for display. Blue solid, charcoal dashed and grey dotted curves denote edges 1, 2 and 3. All curves coincide in the cosine panel. Edges 1 and 2 coincide in the last panel. The sine panels belong to the same eigenvalue $\pi^2/4$, whereas the cosine panel has eigenvalue $\pi^2$. These illustrate analytic formulas, not computed eigenmodes or numerical experiments.}
+\label{fig:modes}
+\end{figure}
+
+Using the inner product \eqref{eq:inner-product} and the coefficient rule \eqref{eq:projection}, projection gives the following numbers from the three edge data. The bracket $[H]$ records which input function is being expanded:
+\begin{align}
+ h_0[H]&=\frac1{\sqrt{3L}}\int_0^L(H_1+H_2+H_3)\dd x,\label{eq:equal-hzero}\\
+ c_n[H]&=\sqrt{\frac2{3L}}\int_0^L(H_1+H_2+H_3)\cos(\eta_nx)\dd x,\quad n\geq1,\label{eq:equal-c-coeff}\\
+ d_n^{(1)}[H]&=\frac1{\sqrt L}\int_0^L(H_1-H_2)\sin(\kappa_nx)\dd x,\quad n\geq0,\label{eq:equal-done}\\
+ d_n^{(2)}[H]&=\frac1{\sqrt{3L}}\int_0^L(H_1+H_2-2H_3)\sin(\kappa_nx)\dd x,\quad n\geq0.
+ \label{eq:equal-dtwo}
+\end{align}
+The data in each integrand are evaluated at $x$. The sum $H_1+H_2+H_3$ measures the common direction across the edges. The two differences measure independent contrasts. Reconstructing all three parts gives
+\begin{equation}
+ H=h_0[H]\phi_0+\sum_{n=1}^{\infty}c_n[H]\Phi_n^c
+ +\sum_{n=0}^{\infty}\left(d_n^{(1)}[H]\Phi_n^{(1)}+d_n^{(2)}[H]\Phi_n^{(2)}\right).
+ \label{eq:equal-expansion}
+\end{equation}
+The representation includes two coordinates at each half-integer frequency. Keeping only one would prevent reconstruction of general differences between the edges.
+
+\subsection{Allow the coefficients to move in time}
+\label{subsec:wave}
+We now return to the wave equation, with a prescribed initial displacement $f$ and velocity $g$:
+\begin{equation}
+ U_{tt}-\Delta U=0,\qquad U(\cdot,0)=f,\quad U_t(\cdot,0)=g.
+ \label{eq:wave-problem}
+\end{equation}
+The dot in $U(\cdot,0)$ leaves the spatial coordinate free: this is the entire initial graph function, not the value at the central vertex. Later $U(t)$ will abbreviate the whole function $x\mapsto U(x,t)$ at a fixed time. For the derivation, think first of smooth edge data satisfying the vertex conditions. Appendix~\ref{app:convergence} states the weaker energy assumptions and the precise strong-solution result. This avoids treating a formal infinite sum as automatically differentiable.
+
+The same projection rule \eqref{eq:projection} now acts on two inputs, the initial displacement $f$ and initial velocity $g$. Their coordinates are
+\begin{equation}
+ f_q=\ip{\phi_q}{f},\qquad g_q=\ip{\phi_q}{g}.
+ \label{eq:initial-coefficients}
+\end{equation}
+Here $f_q$ and $g_q$ are fixed numbers obtained from the data. By contrast, $a_q(t)$ below is a time-dependent number. Neither is the local edge amplitude $A_j$ from \eqref{eq:edge-solution}, and the operator $\Op$ is not that amplitude either.
+
+Once a mode fits the graph, it does not need to find a new shape as time changes. Only its amplitude changes. Writing $U(t)=\sum_qa_q(t)\phi_q$ and projecting the equation gives
+\begin{equation}
+ a_q''+\lambda_qa_q=0,\qquad a_q(0)=f_q,\quad a_q'(0)=g_q.
+ \label{eq:amplitude-ode}
+\end{equation}
+For a positive frequency the two elementary time solutions are cosine and sine. The initial value chooses the cosine coefficient, and the initial velocity chooses the sine coefficient divided by $k_q$. Thus
+\begin{equation}
+ \boxed{U(t)=(f_0+tg_0)\phi_0+
+ \sum_{q=1}^{\infty}\left(f_q\cos(k_qt)+\frac{g_q}{k_q}\sin(k_qt)\right)\phi_q.}
+ \label{eq:wave-solution}
+\end{equation}
+At zero frequency the equation is $a_0''=0$, so its amplitude is $f_0+tg_0$. The graph-average displacement can drift if its initial average velocity is nonzero. It must not be put into a formula containing division by $k_0$.
+
+For equal lengths all ingredients are explicit. Recall that $n$ selects a frequency within a family, while $r=1,2$ selects one of the two sine patterns at that same frequency. Each $c_n[f]$ or $d_n^{(r)}[f]$ is the integral defined in \eqref{eq:equal-c-coeff}--\eqref{eq:equal-dtwo}, evaluated with $H=f$:
+\begin{align}
+ U(t)={}&\bigl(h_0[f]+t h_0[g]\bigr)\phi_0\notag\\
+ &+\sum_{n=1}^{\infty}\left(c_n[f]\cos(\eta_nt)+\frac{c_n[g]}{\eta_n}\sin(\eta_nt)\right)\Phi_n^c\notag\\
+ &+\sum_{n=0}^{\infty}\sum_{r=1}^2\left(d_n^{(r)}[f]\cos(\kappa_nt)+\frac{d_n^{(r)}[g]}{\kappa_n}\sin(\kappa_nt)\right)\Phi_n^{(r)}.
+ \label{eq:equal-wave}
+\end{align}
+The edge geometry determines the available frequencies and shapes. The initial data determine their amplitudes. In this linear homogeneous equation, no new modes are generated by the evolution.
+
+\subsection{A worked example: reconstruct two patterns and check the answer}
+\label{subsec:worked}
+The coefficient integrals become more concrete if we choose data with two recognizable parts. Let $g=0$ and
+\begin{equation}
+ f(x)=\cos(\pi x/L)(1,1,1)+\sin(\pi x/(2L))(1,-1,0).
+ \label{eq:worked-data}
+\end{equation}
+This is a constructed exact example, not a measured displacement. The first part moves all edges together. The second contrasts edges 1 and 2. At $x=0$ every value is one, the sine slopes cancel, and the leaf derivatives are zero. The data are therefore compatible with the graph.
+
+Comparing with the normalized modes gives
+\begin{equation}
+ f=\sqrt{\frac{3L}{2}}\,\Phi_1^c+\sqrt L\,\Phi_0^{(1)}.
+ \label{eq:worked-coordinates}
+\end{equation}
+These are the same coefficients obtained by projection. For example,
+\begin{align}
+ c_1[f]&=\sqrt{\frac2{3L}}\int_0^L3\cos^2(\pi x/L)\dd x
+ =\sqrt{\frac{3L}{2}},\\
+ d_0^{(1)}[f]&=\frac1{\sqrt L}\int_0^L2\sin^2(\pi x/(2L))\dd x=\sqrt L.
+\end{align}
+Using the orthonormality rule \eqref{eq:orthonormal-definition}, the graph average and every other cosine or sine coefficient are zero. Since the initial velocity is zero, the exact solution is
+\begin{align}
+ U(x,t)={}&\cos(\pi x/L)\cos(\pi t/L)(1,1,1)\notag\\
+ &+\sin(\pi x/(2L))\cos(\pi t/(2L))(1,-1,0).
+ \label{eq:worked-solution}
+\end{align}
+Each term satisfies the wave equation because its temporal and spatial second derivatives have the same frequency factor. At the centre, the second term vanishes and the first gives one common value. Its central derivatives cancel, and every leaf derivative is zero. Setting $t=0$ recovers \eqref{eq:worked-data}. Differentiating in time at zero gives $g=0$. These substitutions check the equation, the vertex conditions and both initial conditions directly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=w1,width=.43\textwidth,height=4.7cm,xmin=0,xmax=1,ymin=-2.2,ymax=1.6,xlabel={$x/L$},ylabel={Displacement},tick label style={font=\scriptsize},label style={font=\small},grid=none,axis lines=left,xtick={0,1},ytick distance=1]
+ \addplot[edgeone,thick,domain=0:1,samples=101]{cos(deg(pi*x))+sin(deg(pi*x/2))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=101]{cos(deg(pi*x))-sin(deg(pi*x/2))};
+ \addplot[edgethree,dotted,thick,domain=0:1,samples=101]{cos(deg(pi*x))};
+\end{axis}
+\begin{axis}[at={(w1.east)},anchor=west,xshift=1cm,width=.43\textwidth,height=4.7cm,xmin=0,xmax=1,ymin=-2.2,ymax=1.6,xlabel={$x/L$},tick label style={font=\scriptsize},label style={font=\small},grid=none,axis lines=left,xtick={0,1},ytick distance=1]
+ \addplot[edgeone,thick,domain=0:1,samples=101]{sin(deg(pi*x/2))/sqrt(2)};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=101]{-sin(deg(pi*x/2))/sqrt(2)};
+ \addplot[edgethree,dotted,thick,domain=0:1,samples=2]{0};
+\end{axis}
+\end{tikzpicture}
+\caption{What does reconstruction do as time passes? Exact profiles from \eqref{eq:worked-solution} at $t=0$ (left) and $t=L/2$ (right). Blue solid, charcoal dashed and grey dotted lines identify edges 1, 2 and 3. Initially both patterns contribute. At $t=L/2$ the common cosine contribution is zero, while the contrasting contribution remains with amplitude $1/\sqrt2$. The centre is then at zero although no Dirichlet condition was prescribed. These snapshots evaluate a proved formula. They are not time-stepping results.}
+\label{fig:worked}
+\end{figure}
+
+There is also an exact coordinate check. Orthogonality gives
+\begin{equation}
+ \norm{f}^2=\frac{3L}{2}+L=\frac{5L}{2},
+ \label{eq:worked-norm}
+\end{equation}
+which equals the sum of squared coefficients in \eqref{eq:worked-coordinates}. This checks the representation of the initial data. The conserved quantity during wave evolution is the total energy in Appendix~\ref{app:convergence}, not generally the squared displacement norm. The example demonstrates coefficient extraction and reconstruction, but does not establish an error bound for arbitrary data. The complete infinite series remains the general solution.
+
+\subsection{Use the same coordinates for a stationary source}
+\label{subsec:poisson}
+The mode basis can also solve a problem with no time dependence. Suppose
+\begin{equation}
+ \Delta U=F,
+ \label{eq:poisson-problem}
+\end{equation}
+where $F$ is square-integrable on the graph. Before dividing any spectral coefficients, there is a solvability question. Summing the integrated edge equations gives
+\begin{equation}
+ \sum_j\int_0^{L_j}F_j(x)\dd x
+ =\sum_j\bigl(u_j'(L_j)-u_j'(0)\bigr)=0.
+ \label{eq:compatibility}
+\end{equation}
+The leaf derivatives are zero and the central derivatives balance. A stationary source with a nonzero graph average therefore cannot satisfy this closed boundary-value problem. In spectral terms the obstruction is its constant coefficient $F_0=\ip{\phi_0}{F}$. Removing that average would change the prescribed problem.
+
+If $F_0=0$, expand $F$ and $U$ in the same basis. Since $\Delta\phi_q=-\lambda_q\phi_q$, each positive coefficient obeys $-\lambda_qu_q=F_q$. Therefore
+\begin{equation}
+ \boxed{U=a_0\phi_0-\sum_{q=1}^{\infty}\frac{F_q}{\lambda_q}\phi_q,
+ \qquad F_q=\ip{\phi_q}{F}.}
+ \label{eq:poisson-solution}
+\end{equation}
+The free $a_0$ reflects a genuine ambiguity: adding one constant to the entire graph changes no second derivative or vertex condition. Setting $a_0=0$ selects the mean-zero solution. For equal lengths the explicit expression is
+\begin{equation}
+ U=a_0\phi_0-\sum_{n=1}^{\infty}\frac{c_n[F]}{\eta_n^2}\Phi_n^c
+ -\sum_{n=0}^{\infty}\sum_{r=1}^2\frac{d_n^{(r)}[F]}{\kappa_n^2}\Phi_n^{(r)},
+ \label{eq:equal-poisson}
+\end{equation}
+Here $F$ is the prescribed source, $F_q$ is its global coordinate from \eqref{eq:projection}, and $c_n[F],d_n^{(r)}[F]$ are the family coordinates defined above. The compatibility requirement is $h_0[F]=0$. Appendix~\ref{app:convergence} proves existence, uniqueness after fixing the constant, and convergence in the operator-domain norm.
+
+The modes now incorporate the junction conditions before reconstruction begins. The data determine their contributions. Keeping every repeated-eigenvalue direction and the constant mode is essential. The exact example checks the mechanism, while the general guarantee remains $L^2$ completeness. Stronger convergence uses the additional regularity in Appendix~\ref{app:convergence}. A later computation must preserve these distinctions.
+
+\clearpage
+\section{Following the spectrum around a straight-tail, circular-loop tadpole}
+\label{sec:tadpole}
+\subsection{Keep the circle, give it a distance coordinate}
+The star showed how a junction selects compatible oscillations. A tadpole adds a different possibility: a wave can travel around a closed edge and return to the same junction. Can some patterns remain on that loop, while others involve the straight tail? We will find both possibilities and keep every independent pattern when their frequencies coincide.
+
+The graph here is exactly a straight edge $e_1$ from the free vertex $v_1$ to the attachment vertex $v_2$, together with one circular edge $e_2$ based at $v_2$. Its tail length is $L_1>0$ and its loop circumference is $L_2>0$. These lengths are independent. The circle has no centre vertex and its interior is not part of the graph. The vertex degrees are one and three, because a loop has two incident ends. This is the standard loop-plus-edge example also discussed by Berkolaiko \cite[Section 5.1]{Berkolaiko2017}. We use our own leaf-to-junction tail orientation consistently below.
+
+In this section $\Gamma$, $\HH$ and $\Op$ refer to the tadpole, with the same meanings and inner-product convention as in Section~\ref{sec:star}. Give the tail its coordinate $x\in[0,L_1]$, increasing from $v_1$ to $v_2$. Give the loop its arc-length coordinate $s\in[0,L_2]$, beginning at $v_2$ and returning there. The different letters distinguish distance along the tail from distance around the circle. Time will still be $t$.
+
+Put $v_2=(0,0)$ and let $R=L_2/(2\pi)$. A planar realization preserving the straight segment and actual circle is
+\begin{equation}
+ \gamma_1(x)=(x-L_1,0),\qquad
+ \gamma_2(s)=\bigl(R[1-\cos(s/R)],R\sin(s/R)\bigr).
+ \label{eq:tp-embedding}
+\end{equation}
+The circle centre is $(R,0)$. Both maps have speed one, so $x$ and $s$ measure physical length along their edges. Also $\gamma_2(0)=\gamma_2(L_2)=v_2$. The trigonometric functions in \eqref{eq:tp-embedding} describe the geometry, not an assumed wave profile.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+ \coordinate (j) at (0,0);
+ \coordinate (c) at (1.3,0);
+ \draw[thick,edgeone] (-2.7,0)--(j);
+ \draw[thick,edgetwo] (c) circle[radius=1.3];
+ \draw[->,edgeone] (-1.9,.16)--(-1.05,.16);
+ \draw[->,edgetwo] ([shift={(165:1.43)}]c) arc[start angle=165,end angle=130,radius=1.43];
+ \fill (-2.7,0) circle[radius=2pt] node[below] {$v_1$};
+ \fill (j) circle[radius=2pt] node[below left] {$v_2$};
+\end{tikzpicture}
+\caption{The chosen tadpole. The blue straight edge has length $L_1$ and coordinate $x$ from $v_1$ to $v_2$. The charcoal circular edge has circumference $L_2$ and arc-length coordinate $s$, initially increasing upwards from $v_2$. Both loop endpoints attach to that same vertex. Arrows specify coordinates, not a physical direction of propagation. The drawing is schematic and does not impose a length ratio.}
+\label{fig:tp-geometry}
+\end{figure}
+
+\subsection{One junction value, three outgoing derivatives}
+Write $U=(u_1,u_2)$, where $u_1$ is a tail function and $u_2$ a loop function. For an evolving field these are $u_1(x,t)$ and $u_2(s,t)$. At every time for which the traces exist, our conditions are
+\begin{subequations}\label{eq:tp-conditions}
+\begin{align}
+ u_1'(0)&=0,\label{eq:tp-leaf}\\
+ u_1(L_1)&=u_2(0)=u_2(L_2),\label{eq:tp-continuity}\\
+ -u_1'(L_1)+u_2'(0)-u_2'(L_2)&=0.\label{eq:tp-flux}
+\end{align}
+\end{subequations}
+A prime on $u_1$ differentiates in $x$, while a prime on $u_2$ differentiates in $s$. At $v_2$ the tail ends, the loop begins, and the loop ends. Their outgoing derivatives therefore have signs $-,+,-$. We do not add $u_2'(0)=u_2'(L_2)$ independently. That would force the tail derivative to vanish at the junction and change the coupled problem.
+
+The ambient space and inner product now have two edge components:
+\begin{equation}
+ \HH=L^2(0,L_1)\oplus L^2(0,L_2),\qquad
+ \ip{F}{G}=\int_0^{L_1}\overline{F_1}G_1\dd x+
+ \int_0^{L_2}\overline{F_2}G_2\dd s.
+ \label{eq:tp-inner}
+\end{equation}
+As before, the first entry is conjugated and the second is linear. The squared norm is $\norm{U}^2=\ip{U}{U}$. We integrate around the loop once, although it contributes twice to the junction balance. The domain of $\Op=-\Delta$ consists of edgewise $H^2$ functions satisfying \eqref{eq:tp-conditions}. Appendix~\ref{app:tp-proof} justifies the spectral construction and distinguishes this domain from the weaker energy space.
+
+Our spatial question is $\Op W=k^2W$, with $k>0$. On the two edges this means
+\begin{equation}
+ -w_1''=k^2w_1\quad(0<x<L_1),\qquad
+ -w_2''=k^2w_2\quad(0<s<L_2).
+ \label{eq:tp-eigenproblem}
+\end{equation}
+The operator uses arc length on the circle. It is not a two-dimensional Laplacian on a disk. The circle's curvature adds no term to this chosen intrinsic scalar model.
+
+\subsection{Let the four coefficients record the original constraints}
+Before simplifying, write the exact edge solutions as
+\begin{equation}
+ w_1(x)=A_1\sin(kx)+B_1\cos(kx),\qquad
+ w_2(s)=A_2\sin(ks)+B_2\cos(ks).
+ \label{eq:tp-edge-ansatz}
+\end{equation}
+The free-end condition gives $A_1=0$, after division by $k>0$. The other three rows below record, respectively, the tail-to-loop value, loop-end value equality, and junction flux. With $X=(A_1,B_1,A_2,B_2)^{\mathsf T}$, all four constraints are
+\begin{equation}
+ M_{\mathrm{tp}}(k)X=0,\qquad
+ M_{\mathrm{tp}}(k)=
+ \begin{pmatrix}
+ 1&0&0&0\\
+ \sin(kL_1)&\cos(kL_1)&0&-1\\
+ 0&0&\sin(kL_2)&\cos(kL_2)-1\\
+ -\cos(kL_1)&\sin(kL_1)&1-\cos(kL_2)&\sin(kL_2)
+ \end{pmatrix}.
+ \label{eq:tp-matrix}
+\end{equation}
+This is the same edge-solution/vertex-matrix construction used for the star and in Brio, Caputo and Kravitz \cite[Sections 2--3]{Brio2022}. The subscript $\mathrm{tp}$ distinguishes this matrix from the star matrix. No endpoint sine or cosine has been divided out.
+
+Its determinant factors as
+\begin{align}
+ \det M_{\mathrm{tp}}(k)&=2\sin(kL_2/2)\,\mathcal S_{\mathrm{tp}}(k),\label{eq:tp-det}\\
+ \mathcal S_{\mathrm{tp}}(k)&=
+ \sin(kL_1)\cos(kL_2/2)+2\cos(kL_1)\sin(kL_2/2).
+ \label{eq:tp-secular}
+\end{align}
+The positive spectrum is obtained from these two factors, but a determinant alone does not explain the two families or their multiplicities. We next recover their shapes directly. Appendix~\ref{app:tp-proof} expands the determinant and proves that the classification is exhaustive.
+
+\subsection{Reflect the loop to see two different kinds of motion}
+Imagine exchanging the two ways of travelling from the attachment around the loop. On its coordinate interval, this is $s\mapsto L_2-s$. A loop function separates into an average and a difference:
+\begin{equation}
+ w_2(s)=\frac{w_2(s)+w_2(L_2-s)}2+
+ \frac{w_2(s)-w_2(L_2-s)}2.
+ \label{eq:tp-reflection-split}
+\end{equation}
+The first part is unchanged by reflection. The second changes sign. The tail has no partner to exchange, so it belongs to the unchanged part. A graph function that changes sign under this reflection must have zero tail component.
+
+This division respects our vertex conditions. It is also orthogonal in \eqref{eq:tp-inner}: the product of an unchanged loop function and a sign-changing one integrates to zero, and the latter has no tail contribution. We call the two parts \emph{symmetric} and \emph{antisymmetric} under loop reflection. These terms describe reflection of the loop, not the sign of an eigenvalue.
+
+\subsection{The loop can carry a mode without moving the tail}
+For an antisymmetric mode, $w_1=0$. Continuity therefore forces both loop endpoint values to be zero. Starting from \eqref{eq:tp-edge-ansatz}, this gives $B_2=0$ and $A_2\sin(kL_2)=0$. A nonzero mode has $A_2\ne0$. Flux balance additionally requires
+\begin{equation}
+ w_2'(0)-w_2'(L_2)=kA_2[1-\cos(kL_2)]=0.
+ \label{eq:tp-loop-flux-check}
+\end{equation}
+Thus an integer number of full sine periods must fit around the loop:
+\begin{equation}
+ k_n=\frac{2\pi n}{L_2},\qquad
+ \boxed{\Psi_n^{\mathrm{loop}}(x,s)=
+ \left(0,\sqrt{\frac2{L_2}}\sin(k_ns)\right),\quad n\geq1.}
+ \label{eq:tp-loop-modes}
+\end{equation}
+The eigenvalue is $k_n^2$. The pair notation lists a tail function followed by a loop function. It does not mean that the two coordinates describe one planar point.
+
+For normalization, $\int_0^{L_2}\sin^2(k_ns)\dd s=L_2/2$, so the squared graph norm of \eqref{eq:tp-loop-modes} is one. These functions are nonzero inside the loop while vanishing at every vertex. A method retaining only vertex values could therefore miss them. The attachment is a node of the mode as a consequence of the construction, not a prescribed Dirichlet vertex.
+
+\subsection{The symmetric family couples the loop to the tail}
+For the symmetric part, the Neumann tail and the reflected loop have the shapes
+\begin{equation}
+ w_1(x)=C\cos(kx),\qquad
+ w_2(s)=D\cos\bigl(k(s-L_2/2)\bigr).
+ \label{eq:tp-sym-shape}
+\end{equation}
+Here $C,D$ are scalar spatial amplitudes. They are not time-dependent coefficients. The centred loop cosine is unchanged when $s$ is replaced by $L_2-s$.
+
+Its endpoint values are both $D\cos(kL_2/2)$. Its outgoing derivatives at the two loop ends both equal $kD\sin(kL_2/2)$. The tail's outgoing derivative at the attachment is $kC\sin(kL_1)$. Therefore continuity and flux reduce to
+\begin{equation}
+ \begin{pmatrix}
+ \cos(kL_1)&-\cos(kL_2/2)\\
+ \sin(kL_1)&2\sin(kL_2/2)
+ \end{pmatrix}
+ \begin{pmatrix}C\\D\end{pmatrix}=0.
+ \label{eq:tp-sym-system}
+\end{equation}
+The factor two has a geometric origin: the loop contributes two ends. The determinant is precisely $\mathcal S_{\mathrm{tp}}(k)$. Define
+\begin{equation}
+ \mathcal K_{\mathrm{sym}}=\{k>0:\mathcal S_{\mathrm{tp}}(k)=0\}.
+ \label{eq:tp-sym-root-set}
+\end{equation}
+For each member of this set, the matrix in \eqref{eq:tp-sym-system} has a one-dimensional kernel. We can choose its amplitudes explicitly:
+\begin{equation}
+ (C,D)=
+ \begin{cases}
+ \bigl(\cos(kL_2/2),\cos(kL_1)\bigr),
+ &\text{if these cosines are not both zero},\\[2pt]
+ \bigl(2\sin(kL_2/2),-\sin(kL_1)\bigr),
+ &\text{if both cosines are zero}.
+ \end{cases}
+ \label{eq:tp-sym-amplitudes}
+\end{equation}
+The second line prevents the first line from returning the zero function. Substitution into \eqref{eq:tp-sym-system} checks both choices directly. At a root of $\mathcal S_{\mathrm{tp}}$, exactly one of the two cosines cannot vanish alone.
+
+To measure the resulting function, use \eqref{eq:tp-inner} and set
+\begin{equation}
+ \begin{aligned}
+ N_k^2={}&C^2\left(\frac{L_1}{2}+\frac{\sin(2kL_1)}{4k}\right)\\
+ &+D^2\left(\frac{L_2}{2}+\frac{\sin(kL_2)}{2k}\right).
+ \end{aligned}
+ \label{eq:tp-sym-norm}
+\end{equation}
+\begin{equation}
+ \boxed{\Psi_k^{\mathrm{sym}}(x,s)=\frac1{N_k}
+ \left(C\cos(kx),D\cos\bigl(k(s-L_2/2)\bigr)\right).}
+ \label{eq:tp-sym-modes}
+\end{equation}
+The chosen $C,D$ are real and not both zero, so $N_k>0$. The two terms in \eqref{eq:tp-sym-norm} integrate the squared shapes on the tail and full loop, respectively. Appendix~\ref{app:tp-proof} evaluates both integrals. Dividing by $N_k$ makes the graph norm one, without changing the spatial conditions.
+
+When both cosines are nonzero, the frequency condition can also be written
+\begin{equation}
+ \tan(kL_1)+2\tan(kL_2/2)=0.
+ \label{eq:tp-tangent}
+\end{equation}
+This divided form is only a convenience. Frequencies where both cosines vanish are genuine symmetric modes and must be recovered from \eqref{eq:tp-sym-system}, not discarded as tangent poles.
+
+For arbitrary lengths, \eqref{eq:tp-sym-root-set} is an \emph{exact implicit} frequency description. It does not invoke numerical root finding or promise an elementary closed formula for every root. Below we choose one explicitly stated length relation that makes the whole list elementary.
+
+\subsection{Keep the zero mode and every coincident direction}
+At $k=0$, solve $w_1''=w_2''=0$ directly. The tail slope vanishes by Neumann. Equality of the loop endpoint values makes its slope zero. Continuity makes the remaining constants equal. Thus
+\begin{equation}
+ \boxed{\phi_0=\frac1{\sqrt{L_1+L_2}}(1,1),\qquad\lambda_0=0.}
+ \label{eq:tp-zero}
+\end{equation}
+There is one constant zero mode, not an extra zero mode for the cycle.
+
+The positive spectrum is the union of \eqref{eq:tp-loop-modes} and \eqref{eq:tp-sym-root-set}, with an independent mode retained from each family. At a loop frequency $k_n$, $\sin(k_nL_2/2)=0$, so
+\begin{equation}
+ \mathcal S_{\mathrm{tp}}(k_n)=(-1)^n\sin(k_nL_1).
+ \label{eq:tp-intersection}
+\end{equation}
+Consequently the eigenvalue $k_n^2$ is double exactly when $\sin(k_nL_1)=0$. Otherwise it is simple. All symmetric roots are simple within their family, including the both-cosines-zero case. No positive eigenspace has more than two independent directions. Rational length relations may create coincidences, but the actual criterion is \eqref{eq:tp-intersection}.
+
+The symmetric and antisymmetric functions are mutually orthogonal by reflection. Distinct eigenvalues are orthogonal by self-adjointness. Together with \eqref{eq:tp-zero}, these families form a complete orthonormal basis of \eqref{eq:tp-inner}. Appendix~\ref{app:tp-proof} proves that every eigenfunction splits into these families and that no modes have been omitted. This is the step that turns a list of admissible shapes into a complete spectral solution.
+
+\subsection{Extract the final coefficients from given data}
+Let $H=(H_1,H_2)\in\HH$ be arbitrary data. As in the star section, plain $H$ is a function and calligraphic $\HH$ is its space. The projections are
+\begin{align}
+ h_0[H]&=\frac1{\sqrt{L_1+L_2}}
+ \left(\int_0^{L_1}H_1(x)\dd x+\int_0^{L_2}H_2(s)\dd s\right),\label{eq:tp-zero-coefficient}\\
+ b_n[H]&=\sqrt{\frac2{L_2}}\int_0^{L_2}H_2(s)\sin(k_ns)\dd s,\qquad n\geq1,\label{eq:tp-loop-coefficient}\\
+ c_k[H]&=\frac C{N_k}\int_0^{L_1}H_1(x)\cos(kx)\dd x\notag\\
+ &\quad+\frac D{N_k}\int_0^{L_2}H_2(s)\cos\bigl(k(s-L_2/2)\bigr)\dd s,
+ \qquad k\in\mathcal K_{\mathrm{sym}}.
+ \label{eq:tp-sym-coefficient}
+\end{align}
+The bracket names the input function, while $n$ counts the explicit loop family and $k$ labels a symmetric frequency. Here $C,D,N_k$ are the chosen amplitudes and norm for that same $k$. All basis functions are real, so their conjugates in the first entry of \eqref{eq:tp-inner} do not change these formulas, even if $H$ is complex.
+
+The complete reconstruction is
+\begin{equation}
+ H=h_0[H]\phi_0+\sum_{n=1}^{\infty}b_n[H]\Psi_n^{\mathrm{loop}}
+ +\sum_{k\in\mathcal K_{\mathrm{sym}}}c_k[H]\Psi_k^{\mathrm{sym}},
+ \label{eq:tp-data-expansion}
+\end{equation}
+with convergence in graph $L^2$. A frequency common to both families contributes two terms, not one. Parseval gives
+\begin{equation}
+ \norm{H}^2=|h_0[H]|^2+
+ \sum_{n=1}^{\infty}|b_n[H]|^2+
+ \sum_{k\in\mathcal K_{\mathrm{sym}}}|c_k[H]|^2.
+ \label{eq:tp-parseval}
+\end{equation}
+The coefficient formulas are exact. Their values depend on the data, just as for the star. Completeness does not by itself authorize pointwise differentiation of \eqref{eq:tp-data-expansion}.
+
+\subsection{An explicit benchmark when the circumference is twice the tail length}
+\label{subsec:tp-explicit}
+For a future benchmark, now specialize to
+\begin{equation}
+ L_1=L,\qquad L_2=2L,\qquad L>0.
+ \label{eq:tp-length-specialization}
+\end{equation}
+This is an added example, not a length ratio inferred from the drawing and not an assumption used above. The radius is $L/\pi$. The symmetric factor becomes
+\begin{equation}
+ \mathcal S_{\mathrm{tp}}(k)=3\sin(kL)\cos(kL).
+ \label{eq:tp-explicit-secular}
+\end{equation}
+Put $\eta_n=n\pi/L$ for $n\geq1$ and $\kappa_n=(n+\tfrac12)\pi/L$ for $n\geq0$, as in the star frequency notation. An explicit normalized basis is
+\begin{align}
+ \phi_0&=\frac1{\sqrt{3L}}(1,1),\label{eq:tp-explicit-zero}\\
+ \Phi_n^{\mathrm{loop}}(x,s)&=\frac1{\sqrt L}\bigl(0,\sin(\eta_ns)\bigr),\qquad n\geq1,\label{eq:tp-explicit-loop}\\
+ \Phi_n^{\mathrm{int}}(x,s)&=\sqrt{\frac2{3L}}
+ \bigl(\cos(\eta_nx),\cos(\eta_n(s-L))\bigr),\qquad n\geq1,\label{eq:tp-explicit-int}\\
+ \Phi_n^{\mathrm{half}}(x,s)&=\frac1{\sqrt{3L}}
+ \bigl(2\cos(\kappa_nx),-\cos(\kappa_n(s-L))\bigr),\qquad n\geq0.
+ \label{eq:tp-explicit-half}
+\end{align}
+The labels $\mathrm{int}$ and $\mathrm{half}$ distinguish integer and half-integer frequency families. They are not powers. The two functions in \eqref{eq:tp-explicit-loop} and \eqref{eq:tp-explicit-int} have the same eigenvalue $\eta_n^2$, giving multiplicity two. Each $\kappa_n^2$ is simple. The zero eigenvalue is simple. These are all eigenvalues and eigenspaces for \eqref{eq:tp-length-specialization}.
+
+The minus sign and factor two in \eqref{eq:tp-explicit-half} are forced by flux balance. Both junction values are zero, but the tail and loop derivatives are nonzero and balance. Appendix~\ref{app:tp-proof} checks the signs and norms explicitly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=tp1,width=.30\textwidth,height=4.6cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,axis lines=left,xtick={0,1},ytick={-1,0,1},xlabel={Edge fraction},ylabel={Mode value},label style={font=\small},tick label style={font=\scriptsize}]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{0};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=101]{sin(deg(2*pi*x))};
+\end{axis}
+\begin{axis}[at={(tp1.east)},anchor=west,xshift=.65cm,name=tp2,width=.30\textwidth,height=4.6cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,axis lines=left,xtick={0,1},ytick={-1,0,1},xlabel={Edge fraction},label style={font=\small},tick label style={font=\scriptsize}]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{sqrt(2/3)*cos(deg(pi*x))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=101]{sqrt(2/3)*cos(deg(2*pi*x-pi))};
+\end{axis}
+\begin{axis}[at={(tp2.east)},anchor=west,xshift=.65cm,width=.30\textwidth,height=4.6cm,xmin=0,xmax=1,ymin=-1.3,ymax=1.3,axis lines=left,xtick={0,1},ytick={-1,0,1},xlabel={Edge fraction},label style={font=\small},tick label style={font=\scriptsize}]
+ \addplot[edgeone,thick,domain=0:1,samples=81]{2/sqrt(3)*cos(deg(pi*x/2))};
+ \addplot[edgetwo,dashed,thick,domain=0:1,samples=101]{-cos(deg(pi*x-pi/2))/sqrt(3)};
+\end{axis}
+\end{tikzpicture}
+\caption{Three exact tadpole patterns for $L=1$, from left to right: $\Phi_1^{\mathrm{loop}}$, $\Phi_1^{\mathrm{int}}$, and $\Phi_0^{\mathrm{half}}$. Blue solid is the tail and charcoal dashed the loop. The horizontal coordinate is the fraction of each edge's own length: $x/L_1$ for the tail and $s/L_2$ for the loop. Thus the tail's right endpoint and both loop endpoints are the attachment. The first two panels have eigenvalue $\pi^2$ and show its two independent directions. The third has eigenvalue $\pi^2/4$. Curves are evaluations of the displayed exact formulas, not computed eigensolutions.}
+\label{fig:tp-modes}
+\end{figure}
+
+\subsection{Let the complete basis solve the wave equation}
+We return to the same unit-coefficient wave equation, with initial displacement $f$ and initial velocity $g$:
+\begin{equation}
+ U_{tt}+\Op U=0,\qquad U(0)=f,\quad U_t(0)=g.
+ \label{eq:tp-wave-problem}
+\end{equation}
+Here $U(t)$ denotes the entire pair of edge functions at time $t$. It is not the value at $v_2$. The conditions \eqref{eq:tp-conditions} are the spatial conditions throughout the evolution.
+
+Enumerate the normalized tadpole modes as $\phi_q$, with $q=0$ for \eqref{eq:tp-zero} and positive eigenvalues $\lambda_q=k_q^2$ for $q\geq1$. Count both directions at coincidences. Define the scalar data coordinates
+\begin{equation}
+ f_q=\ip{\phi_q}{f},\qquad g_q=\ip{\phi_q}{g}.
+ \label{eq:tp-wave-coordinates}
+\end{equation}
+Substitution of $U(t)=\sum_q a_q(t)\phi_q$ and projection give $a_q''+\lambda_qa_q=0$, $a_q(0)=f_q$, $a_q'(0)=g_q$. Solving each scalar equation yields
+\begin{equation}
+ \boxed{
+ U(t)=(f_0+tg_0)\phi_0+
+ \sum_{q=1}^{\infty}\left(f_q\cos(k_qt)+\frac{g_q}{k_q}\sin(k_qt)\right)\phi_q.
+ }
+ \label{eq:tp-wave-global}
+\end{equation}
+This is the exact infinite-series solution, with no time discretization. Written using the two explicitly identified families, it is
+\begin{align}
+ U(t)={}&\bigl(h_0[f]+t h_0[g]\bigr)\phi_0\notag\\
+ &+\sum_{n=1}^{\infty}\left(b_n[f]\cos(k_nt)+\frac{b_n[g]}{k_n}\sin(k_nt)\right)\Psi_n^{\mathrm{loop}}\notag\\
+ &+\sum_{k\in\mathcal K_{\mathrm{sym}}}
+ \left(c_k[f]\cos(kt)+\frac{c_k[g]}{k}\sin(kt)\right)\Psi_k^{\mathrm{sym}}.
+ \label{eq:tp-wave-families}
+\end{align}
+Each coefficient is the integral already given in \eqref{eq:tp-zero-coefficient}--\eqref{eq:tp-sym-coefficient}. No coefficient is left to be found from a numerical fit. The zero-frequency equation is $a_0''=0$, so its affine time factor must not be obtained by division by zero.
+
+For finite-energy data, $f$ is edgewise $H^1$ and continuous at the junction, while $g\in\HH$. The series defines the unique energy solution. Pointwise endpoint derivatives are not required of every such initial datum. With $f\in D(\Op)$ and $g$ in that continuous $H^1$ space, the solution is strong in $\HH$. Appendix~\ref{app:tp-proof} supplies the precise convergence meaning. These distinctions are the same ones used for the star in Appendix~\ref{app:convergence}.
+
+\subsection{An exact three-mode wave benchmark}
+\label{subsec:tp-worked}
+Use the explicit lengths \eqref{eq:tp-length-specialization}. Choose zero initial velocity and the displacement
+\begin{align}
+ f_1(x)&=\cos(\pi x/L)+2\cos(\pi x/(2L)),\label{eq:tp-worked-f1}\\
+ f_2(s)&=\cos\bigl(\pi(s-L)/L\bigr)+\sin(\pi s/L)
+ -\cos\bigl(\pi(s-L)/(2L)\bigr),\qquad g=0.
+ \label{eq:tp-worked-f2}
+\end{align}
+This deliberately constructed datum excites all three positive-mode types in \eqref{eq:tp-explicit-loop}--\eqref{eq:tp-explicit-half}. In particular it retains both directions at the repeated eigenvalue $\pi^2/L^2$. Comparing shapes gives
+\begin{equation}
+ f=\sqrt L\,\Phi_1^{\mathrm{loop}}
+ +\sqrt{\frac{3L}{2}}\,\Phi_1^{\mathrm{int}}
+ +\sqrt{3L}\,\Phi_0^{\mathrm{half}}.
+ \label{eq:tp-worked-coordinates}
+\end{equation}
+Orthonormality shows that these are exactly the projection coefficients and every other coefficient, including $h_0[f]$, is zero. The complete solution reduces to
+\begin{align}
+ u_1(x,t)={}&\cos(\pi x/L)\cos(\pi t/L)
+ +2\cos(\pi x/(2L))\cos(\pi t/(2L)),\label{eq:tp-worked-u1}\\
+ u_2(s,t)={}&\left[\cos\bigl(\pi(s-L)/L\bigr)+\sin(\pi s/L)\right]\cos(\pi t/L)\notag\\
+ &-\cos\bigl(\pi(s-L)/(2L)\bigr)\cos(\pi t/(2L)).
+ \label{eq:tp-worked-u2}
+\end{align}
+Every product has equal spatial and temporal frequency parameters, so $u_{1,tt}=u_{1,xx}$ and $u_{2,tt}=u_{2,ss}$. At the attachment all three values equal $-\cos(\pi t/L)$. The leaf derivative is zero. The half-frequency tail contributes outgoing derivative $(\pi/L)\cos(\pi t/(2L))$, and the two loop ends together contribute its negative. The integer-frequency terms have zero total outgoing derivative. Thus all spatial conditions hold for every time. Setting $t=0$ gives the prescribed $f$, and differentiating in time gives $g=0$ there. Appendix~\ref{app:tp-proof} lists the endpoint substitutions explicitly.
+
+There are two useful exact checks:
+\begin{equation}
+ \norm{f}^2=L+\frac{3L}{2}+3L=\frac{11L}{2},\qquad
+ E(t)=\frac12\left(\norm{U_t}^2+\sum_{e=1}^2\int|u_e'|^2\right)
+ =\frac{13\pi^2}{8L}.
+ \label{eq:tp-worked-checks}
+\end{equation}
+The edge integrals in $E$ run over $[0,L]$ and $[0,2L]$ in their own coordinates. The norm identity checks the initial coordinates, while the conserved energy checks time evolution. Neither identity alone replaces the direct PDE and endpoint checks above. All values here follow analytically from the finite mode expansion.
+
+\subsection{Use the same basis for a stationary spatial check}
+For $\Delta U=F$, integration over the two edges gives
+\begin{equation}
+ \int_0^{L_1}F_1\dd x+\int_0^{L_2}F_2\dd s
+ =u_1'(L_1)-u_1'(0)+u_2'(L_2)-u_2'(0)=0.
+ \label{eq:tp-poisson-compatibility}
+\end{equation}
+The last equality is exactly \eqref{eq:tp-conditions}. Thus the constant projection $F_0=\ip{\phi_0}{F}$ must vanish. If it does, the full spectral solution is
+\begin{equation}
+ U=a_0\phi_0-\sum_{q=1}^{\infty}\frac{F_q}{\lambda_q}\phi_q,
+ \qquad F_q=\ip{\phi_q}{F}.
+ \label{eq:tp-poisson-solution}
+\end{equation}
+The constant $a_0$ is free. Setting it to zero chooses the mean-zero solution. For $F\in\HH$ with $F_0=0$, the series converges in the operator-domain norm and solves the spatial problem. Its exact graph-$L^2$ tail is
+\begin{equation}
+ \norm{U-U_N}^2=\sum_{q>N}\frac{|F_q|^2}{\lambda_q^2},
+ \label{eq:tp-poisson-tail}
+\end{equation}
+when $U_N$ retains the same constant and the first $N$ positive basis functions, counting multiplicity. This is a theoretical identity for exact modes and coefficients, not a computed maximum-error certificate.
+
+\begin{figure}[H]
+\centering
+\resizebox{.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[name=tpwave1,width=.44\textwidth,height=5.8cm,view={-40}{25},samples y=0,axis lines=none,ticks=none,xmin=-1,xmax=.7,ymin=-.36,ymax=.36,zmin=-2,zmax=3.2,unit vector ratio*=1 1 .4]
+ \addplot3[black!25,thin,domain=0:1,samples=2] ({x-1},{0},{0});
+ \addplot3[black!25,thin,domain=0:2,samples=121] ({(1-cos(deg(pi*x)))/pi},{sin(deg(pi*x))/pi},{0});
+ \addplot3[edgeone,thick,domain=0:1,samples=101] ({x-1},{0},{cos(deg(pi*x))+2*cos(deg(pi*x/2))});
+ \addplot3[edgetwo,dashed,thick,domain=0:2,samples=161] ({(1-cos(deg(pi*x)))/pi},{sin(deg(pi*x))/pi},{cos(deg(pi*(x-1)))+sin(deg(pi*x))-cos(deg(pi*(x-1)/2))});
+ \addplot3[only marks,mark=*,mark size=1.4pt,black] coordinates {(0,0,-1)};
+\end{axis}
+\begin{axis}[at={(tpwave1.east)},anchor=west,xshift=1cm,width=.44\textwidth,height=5.8cm,view={-40}{25},samples y=0,axis lines=none,ticks=none,xmin=-1,xmax=.7,ymin=-.36,ymax=.36,zmin=-2,zmax=3.2,unit vector ratio*=1 1 .4]
+ \addplot3[black!25,thin,domain=0:1,samples=2] ({x-1},{0},{0});
+ \addplot3[black!25,thin,domain=0:2,samples=121] ({(1-cos(deg(pi*x)))/pi},{sin(deg(pi*x))/pi},{0});
+ \addplot3[edgeone,thick,domain=0:1,samples=101] ({x-1},{0},{sqrt(2)*cos(deg(pi*x/2))});
+ \addplot3[edgetwo,dashed,thick,domain=0:2,samples=161] ({(1-cos(deg(pi*x)))/pi},{sin(deg(pi*x))/pi},{-cos(deg(pi*(x-1)/2))/sqrt(2)});
+ \addplot3[only marks,mark=*,mark size=1.4pt,black] coordinates {(0,0,0)};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{The exact wave displayed above its tadpole, at $t=0$ (left) and $t=L/2$ (right), with $L=1$. The faint curve is the fixed straight-tail/circular-loop graph in the plane of height zero. Height gives the scalar solution in \eqref{eq:tp-worked-u1}--\eqref{eq:tp-worked-u2}, with blue solid for the tail and charcoal dashed for the loop. The dot is the common lifted attachment. At the second time, the two integer-frequency contributions vanish and only the half-integer contribution remains. Vertical display scale is reduced for legibility. These are analytic formula illustrations, not numerical time evolution or a different spatial model.}
+\label{fig:tp-wave-height}
+\end{figure}
+
+The tadpole therefore supplies three complementary benchmarks: exact loop-only frequencies for every length pair, a complete implicit symmetric spectrum for arbitrary lengths, and a completely explicit spectrum and wave solution under \eqref{eq:tp-length-specialization}. All retain the same Kirchhoff--Neumann model and the circle's geometric interpretation.
+
+\clearpage
+\setlength{\parskip}{0.2em}
+\section{Three parallel edges: discovering the pumpkin spectrum}
+\label{sec:pumpkin}
+\subsection{Keep the edges distinct even when their endpoints agree}
+The star taught us how three branches share a junction. The tadpole added a self-loop. We now join the same two vertices by three separate edges. This is the three-edge \emph{pumpkin}, also called a three-mandarin graph. The repeated connection is the feature we want to preserve: three different intervals carry three different functions, although they have the same pair of endpoints. Berkolaiko \cite[Section 6.1]{Berkolaiko2017} treats this graph and explains its reflection symmetry. Our derivation writes out the amplitudes, normalization and exceptional cases for the present conventions.
+
+Call the vertices $v_0,v_1$ and the edges $e_1,e_2,e_3$. On edge $j$, distance $x\in[0,L_j]$ runs from $v_0$ to $v_1$. Each length $L_j$ is positive and finite. The directions are coordinate choices. Reversing a coordinate changes the endpoint derivative signs, but preserves the spatial operator and its spectrum. Here both vertices have degree three. There are no leaves and therefore no separate degree-one Neumann conditions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[vertex/.style={circle,fill=black,inner sep=2.5pt}]
+\coordinate (a) at (-2.7,0); \coordinate (b) at (2.7,0);
+\draw[edgeone,thick] (a) .. controls (-1.6,2.0) and (1.6,2.0) .. (b);
+\draw[edgetwo,thick] (a)--(b);
+\draw[edgethree,thick] (a) .. controls (-1.6,-2.0) and (1.6,-2.0) .. (b);
+\node[vertex,label=left:{$v_0$}] at (a) {};
+\node[vertex,label=right:{$v_1$}] at (b) {};
+\end{tikzpicture}
+\caption{Three distinct edges connect the same two vertices. Blue, charcoal and grey denote $e_1,e_2,e_3$. Each coordinate starts at the left vertex and ends at the right vertex. The curves describe connectivity. Assigned metric lengths need not equal the arc lengths of the drawing. No extra vertex is introduced along an edge.}
+\label{fig:pk-geometry}
+\end{figure}
+
+As in the earlier sections, $U=(u_1,u_2,u_3)$ means one function per edge. In this section $\Gamma$ denotes the pumpkin, $\LL=L_1+L_2+L_3$ its total length, and
+\begin{equation}
+ \HH=\bigoplus_{j=1}^3L^2(0,L_j),\qquad
+ \ip{H}{Z}=\sum_{j=1}^3\int_0^{L_j}\overline{H_j(x)}Z_j(x)\dd x,
+ \qquad \norm{H}^2=\ip{H}{H}.
+ \label{eq:pk-inner}
+\end{equation}
+We retain the earlier convention: the first slot is conjugated and the second is linear. Every edge integral appears once. Parallel edges must not be merged into one interval.
+
+\subsection{Write both vertex conditions before choosing any modes}
+Continuity supplies a common value at each vertex. Kirchhoff balances all outgoing derivatives. In our coordinates the complete conditions are
+\begin{equation}
+ \begin{aligned}
+ u_1(0)&=u_2(0)=u_3(0),&\quad \sum_{j=1}^3u_j'(0)&=0,\\
+ u_1(L_1)&=u_2(L_2)=u_3(L_3),&-\sum_{j=1}^3u_j'(L_j)&=0.
+ \end{aligned}
+ \label{eq:pk-conditions}
+\end{equation}
+The minus sign at $v_1$ records that the direction into an edge is opposite to increasing $x$. Since the sum is zero we may multiply the last equation by $-1$. An individual slope need not vanish. The three slopes balance collectively.
+
+The spatial operator is $\Op U=(-u_1'',-u_2'',-u_3'')$, with domain the edgewise $H^2$ functions satisfying \eqref{eq:pk-conditions}. As before, $H^2$ means that the function and its first two weak derivatives are square-integrable. The domain makes both values and slopes at the endpoints meaningful. We seek
+\begin{equation}
+ \Op W=\lambda W,\qquad W\ne0.
+ \label{eq:pk-eigenproblem}
+\end{equation}
+This is the same self-adjoint metric-graph model as in Appendix~\ref{app:operator}, now with continuity at both vertices \cite{BerkolaikoKuchment2013}. Appendix~\ref{app:pk-proof} checks its kernel and completeness.
+
+Integration by parts gives $\ip{W}{\Op W}=\sum_j\int|w_j'|^2\dd x$. Thus all eigenvalues are nonnegative. At $\lambda=0$ all derivatives vanish. Continuity then makes the three constants equal. For arbitrary lengths the unique normalized zero mode is
+\begin{equation}
+ \boxed{\lambda_0=0,\qquad \phi_0=\frac{(1,1,1)}{\sqrt{\LL}}.}
+ \label{eq:pk-zero}
+\end{equation}
+The two independent cycles in this graph do not produce extra scalar zero modes. Connectedness, together with these vertex conditions, leaves only one constant direction.
+
+\subsection{Equal lengths separate common motion from contrasts}
+First choose $L_1=L_2=L_3=L$. Now the same distance $x$ lies in all three edge intervals, so we can compare their values at that distance. Reuse the orthonormal edge directions $e^{(0)},e^{(1)},e^{(2)}$ from \eqref{eq:edge-directions}:
+\begin{equation}
+ e^{(0)}=\frac{(1,1,1)}{\sqrt3},\qquad
+ e^{(1)}=\frac{(1,-1,0)}{\sqrt2},\qquad
+ e^{(2)}=\frac{(1,1,-2)}{\sqrt6}.
+ \label{eq:pk-directions}
+\end{equation}
+The superscript labels a direction, not a power. The first direction gives the same motion on every edge. The other two describe differences between edges and have component sum zero. Their lengths and mutual orthogonality here use the ordinary dot product in $\mathbb R^3$. Graph normalization will additionally integrate over $x$.
+
+Write $W(x)=\xi_0(x)e^{(0)}+\xi_1(x)e^{(1)}+\xi_2(x)e^{(2)}$. The scalar functions $\xi_r$ are the coordinates of $W$ along those three directions. For example, $\xi_0=(w_1+w_2+w_3)/\sqrt3$. At either vertex, continuity forces both contrasting coordinates to vanish. Kirchhoff forces the derivative of the common coordinate to vanish. Hence
+\begin{equation}
+ \begin{aligned}
+ \xi_0'(0)=\xi_0'(L)&=0,\\
+ \xi_1(0)=\xi_1(L)&=0,\\
+ \xi_2(0)=\xi_2(L)&=0.
+ \end{aligned}
+ \label{eq:pk-channel-conditions}
+\end{equation}
+These are consequences of the original Kirchhoff conditions. The zero values for the two contrast coordinates do not impose new Dirichlet conditions on the original graph functions. The actual vertex values may be nonzero through $\xi_0$.
+
+Each coordinate solves $-\xi_r''=\lambda\xi_r$. The common coordinate therefore uses the constant and cosine modes of a Neumann--Neumann interval. Each contrast uses the sine modes of a Dirichlet--Dirichlet interval. Both positive-frequency lists are now $n\pi/L$. In the star, the contrasting channels had a Neumann condition at their other ends and gave half-integer frequencies. Connecting those ends into a second common vertex changes that condition and makes the two frequency lists coincide.
+
+\subsection{The exact spectrum has three directions at every positive level}
+Set $k_n=n\pi/L$ for $n=1,2,\ldots$. A complete graph-orthonormal basis is the constant \eqref{eq:pk-zero}, with $\LL=3L$, and
+\begin{equation}
+ \boxed{\begin{aligned}
+ \lambda_n&=k_n^2,\\
+ \Phi_n^{(0)}(x)&=\sqrt{\frac{2}{3L}}\cos(k_nx)(1,1,1),\\
+ \Phi_n^{(1)}(x)&=\frac{\sin(k_nx)}{\sqrt L}(1,-1,0),\\
+ \Phi_n^{(2)}(x)&=\frac{\sin(k_nx)}{\sqrt{3L}}(1,1,-2).
+ \end{aligned}}
+ \label{eq:pk-equal-basis}
+\end{equation}
+These $\Phi_n^{(r)}$ belong to the pumpkin throughout this section. Each positive $\lambda_n$ has multiplicity exactly three: one cosine direction and two independent sine directions. There are no additional eigenvalues. The coordinate decomposition \eqref{eq:pk-channel-conditions} proves this exhaustive statement, rather than merely displaying three examples at each frequency.
+
+Why does normalization require the factors in \eqref{eq:pk-equal-basis}? For instance, $\int_0^L\sin^2(k_nx)\dd x=L/2$. The unnormalized vector $(1,-1,0)\sin(k_nx)$ consequently has squared graph norm $(1+1)L/2=L$. Dividing by $\sqrt L$ gives norm one. For the second sine direction the squared norm is $(1+1+4)L/2=3L$. The cosine direction has squared norm $3L/2$. This accounts for all three factors. The orthogonality and completeness checks appear in Appendix~\ref{app:pk-proof}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=pkmode0,width=.31\textwidth,height=4.5cm,xmin=0,xmax=1,ymin=-1.7,ymax=1.7,axis lines=middle,xtick={0,1},ytick=\empty,tick label style={font=\small},label style={font=\small},samples=101]
+\addplot[edgeone,thick,domain=0:1] {sqrt(2/3)*cos(deg(pi*x))};
+\addplot[edgetwo,dashed,thick,domain=0:1] {sqrt(2/3)*cos(deg(pi*x))};
+\addplot[edgethree,dotted,very thick,domain=0:1] {sqrt(2/3)*cos(deg(pi*x))};
+\end{axis}
+\begin{axis}[name=pkmode1,at={(pkmode0.east)},anchor=west,xshift=.7cm,width=.31\textwidth,height=4.5cm,xmin=0,xmax=1,ymin=-1.7,ymax=1.7,axis lines=middle,xtick={0,1},ytick=\empty,tick label style={font=\small},label style={font=\small},samples=101]
+\addplot[edgeone,thick,domain=0:1] {sin(deg(pi*x))};
+\addplot[edgetwo,dashed,thick,domain=0:1] {-sin(deg(pi*x))};
+\addplot[edgethree,dotted,very thick,domain=0:1] {0};
+\end{axis}
+\begin{axis}[at={(pkmode1.east)},anchor=west,xshift=.7cm,width=.31\textwidth,height=4.5cm,xmin=0,xmax=1,ymin=-1.7,ymax=1.7,axis lines=middle,xtick={0,1},ytick=\empty,tick label style={font=\small},label style={font=\small},samples=101]
+\addplot[edgeone,thick,domain=0:1] {sin(deg(pi*x))/sqrt(3)};
+\addplot[edgetwo,dashed,thick,domain=0:1] {sin(deg(pi*x))/sqrt(3)};
+\addplot[edgethree,dotted,very thick,domain=0:1] {-2*sin(deg(pi*x))/sqrt(3)};
+\end{axis}
+\end{tikzpicture}
+\caption{The three exact normalized modes at the first positive eigenvalue, with $L=1$. Each curve gives an edge component versus $x/L$. From left to right these are $\Phi_1^{(0)},\Phi_1^{(1)},\Phi_1^{(2)}$. Blue solid, charcoal dashed and grey dotted curves denote edges $1,2,3$. Three curves overlap in the left panel and two in the right panel. The same eigenvalue therefore admits different shapes.}
+\label{fig:pk-modes}
+\end{figure}
+
+\subsection{Compute the coefficients before evolving the solution}
+Let $H=(H_1,H_2,H_3)\in\HH$ be given data. We write $h_0[H]=\ip{\phi_0}{H}$ and $h_n^{(r)}[H]=\ip{\Phi_n^{(r)}}{H}$. The brackets emphasize that each coefficient is computed from the input $H$. By \eqref{eq:pk-inner},
+\begin{align}
+ h_0[H]&=\frac1{\sqrt{3L}}\int_0^L(H_1+H_2+H_3)\dd x,\label{eq:pk-coeff-zero}\\
+ h_n^{(0)}[H]&=\sqrt{\frac{2}{3L}}\int_0^L(H_1+H_2+H_3)\cos(k_nx)\dd x,\label{eq:pk-coeff-common}\\
+ h_n^{(1)}[H]&=\frac1{\sqrt L}\int_0^L(H_1-H_2)\sin(k_nx)\dd x,\label{eq:pk-coeff-one}\\
+ h_n^{(2)}[H]&=\frac1{\sqrt{3L}}\int_0^L(H_1+H_2-2H_3)\sin(k_nx)\dd x.\label{eq:pk-coeff-two}
+\end{align}
+The basis functions are real, which is why no conjugates appear on their trigonometric factors. The data may still be complex. The expansion and its exact norm identity are
+\begin{align}
+ H&=h_0[H]\phi_0+\sum_{n=1}^\infty\sum_{r=0}^2h_n^{(r)}[H]\Phi_n^{(r)},\label{eq:pk-expansion}\\
+ \norm{H}^2&=|h_0[H]|^2+\sum_{n=1}^\infty\sum_{r=0}^2|h_n^{(r)}[H]|^2.\label{eq:pk-parseval}
+\end{align}
+The first identity converges in graph $L^2$, the norm defined in \eqref{eq:pk-inner}. Projection, orthonormal expansion and this norm identity have the same meaning as in the star discussion \cite[Sections 8B--8C]{Axler2020}. General $L^2$ data need not satisfy pointwise vertex conditions. Strong solutions require more regular initial data, as stated below.
+
+For $U_{tt}+\Op U=0$, initial displacement $f$ and initial velocity $g$, the complete equal-length wave solution is
+\begin{equation}
+ \boxed{\begin{aligned}
+ U(t)={}&\bigl(h_0[f]+t h_0[g]\bigr)\phi_0\\
+ &+\sum_{n=1}^\infty\sum_{r=0}^2
+ \left[h_n^{(r)}[f]\cos(k_nt)
+ +h_n^{(r)}[g]\frac{\sin(k_nt)}{k_n}\right]\Phi_n^{(r)}.
+ \end{aligned}}
+ \label{eq:pk-wave}
+\end{equation}
+The zero mode is constant or linear in time. It must not be divided by $k_0=0$. Taking $f\in\VV$ and $g\in\HH$ gives the energy solution. Here $\VV$ consists of edgewise $H^1$ functions continuous at both vertices. Taking $f\in D(\Op)$ and $g\in\VV$ gives a strong solution. Appendix~\ref{app:pk-proof} specifies convergence without assuming that an infinite series can always be differentiated term by term pointwise.
+
+\subsection{A worked solution exercises the three families}
+Choose equal lengths, zero initial velocity, and
+\begin{equation}
+ f(x)=(1,1,1)+\cos(\pi x/L)(1,1,1)
+ +\sin(\pi x/L)(1,-1,0)+\sin(2\pi x/L)(1,1,-2),\qquad g=0.
+ \label{eq:pk-worked-data}
+\end{equation}
+This is a chosen benchmark, not an inferred physical measurement. Its only nonzero coefficients are
+\begin{equation}
+ h_0[f]=\sqrt{3L},\qquad
+ h_1^{(0)}[f]=\sqrt{3L/2},\qquad
+ h_1^{(1)}[f]=\sqrt L,\qquad
+ h_2^{(2)}[f]=\sqrt{3L}.
+ \label{eq:pk-worked-coeff}
+\end{equation}
+Consequently the exact solution is
+\begin{equation}
+ \begin{aligned}
+ U(x,t)={}&(1,1,1)\\
+ &+\cos(\pi t/L)\bigl[\cos(\pi x/L)(1,1,1)
+                       +\sin(\pi x/L)(1,-1,0)\bigr]\\
+ &+\cos(2\pi t/L)\sin(2\pi x/L)(1,1,-2).
+ \end{aligned}
+ \label{eq:pk-worked-wave}
+\end{equation}
+At $v_0$ the three values are $1+\cos(\pi t/L)$. At $v_1$ they are $1-\cos(\pi t/L)$. The derivative contributions of each sine family sum to zero because $1-1+0=0$ and $1+1-2=0$. The cosine family has zero endpoint derivatives. This checks both Kirchhoff sums for every time. Direct differentiation checks the wave equation and the two initial conditions. Parseval gives $\norm{f}^2=17L/2$, and the conserved wave energy is $29\pi^2/(4L)$, as verified in the appendix. None of these checks requires a numerical eigensolver.
+
+\subsection{Unequal lengths retain a reflection, but lose the common distance interval}
+Return now to arbitrary $L_1,L_2,L_3$. The equal-length coordinate transformation cannot be used on a single common interval. A different symmetry survives: reverse every edge coordinate simultaneously. The transformation
+\begin{equation}
+ (\mathcal R U)_j(x)=u_j(L_j-x),\qquad
+ U^+=\tfrac12(U+\mathcal R U),\qquad U^-=\tfrac12(U-\mathcal R U)
+ \label{eq:pk-reflection}
+\end{equation}
+exchanges the two vertices. It preserves lengths, the graph norm, the operator domain and the operator. Thus every eigenspace is the orthogonal sum of an even and an odd part. Here even and odd refer to reflection about each edge's midpoint, not to a chosen drawing. This is the symmetry described in Berkolaiko \cite[Section 6.1]{Berkolaiko2017}. At edge midpoints the even part has zero derivative and the odd part has zero value. Those midpoint properties follow from symmetry. They do not alter our vertex conditions.
+
+For a positive frequency $k$ write $\theta_j=kL_j/2$ and $y_j=x-L_j/2$. These abbreviations are used only in this unequal-length construction. An even mode has the form $w_j=D_j\cos(ky_j)$. An odd mode has the form $w_j=E_j\sin(ky_j)$. The constants $D_j,E_j$ are edge amplitudes, not the operator $\Op$. The vertex conditions reduce to
+\begin{equation}
+ \begin{array}{lll}
+ \text{even:}&D_j\cos \theta_j=a\quad(j=1,2,3),&\displaystyle\sum_jD_j\sin \theta_j=0,\\[2pt]
+ \text{odd:}&E_j\sin \theta_j=b\quad(j=1,2,3),&\displaystyle\sum_jE_j\cos \theta_j=0.
+ \end{array}
+ \label{eq:pk-parity-systems}
+\end{equation}
+For the even family, $a$ is the value at both vertices. For the odd family the values are $-b$ at $v_0$ and $b$ at $v_1$. The two systems retain possible zero vertex values, which are precisely where division can lose modes.
+
+A complete division-free frequency characterization is
+\begin{align}
+ F_+(k)&=\sum_{j=1}^3\sin \theta_j\prod_{\ell\ne j}\cos \theta_\ell,\label{eq:pk-even-factor}\\
+ F_-(k)&=\sum_{j=1}^3\cos \theta_j\prod_{\ell\ne j}\sin \theta_\ell.\label{eq:pk-odd-factor}
+\end{align}
+For $k>0$, $k^2$ is an eigenvalue exactly when $F_+(k)F_-(k)=0$. The product here denotes the union of the two root sets. To determine multiplicity, recover the solution spaces of \eqref{eq:pk-parity-systems} and add their dimensions. Merely recording a scalar root once is insufficient. Appendix~\ref{app:pk-proof} derives these factors and the full six-coefficient matrix following the edge-ansatz construction of Brio, Caputo and Kravitz \cite[Sections 2--3]{Brio2022}.
+
+\subsection{Recover every unequal-length mode, including the exceptional cases}
+If every $\cos \theta_j$ is nonzero, the even system has a mode precisely when
+\begin{equation}
+ \sum_j\tan \theta_j=0,\qquad D_j=\frac1{\cos \theta_j}.
+ \label{eq:pk-even-regular}
+\end{equation}
+The amplitude choice sets $a=1$ before normalization. If every $\sin \theta_j$ is nonzero, the odd system has a mode precisely when
+\begin{equation}
+ \sum_j\cot \theta_j=0,\qquad E_j=\frac1{\sin \theta_j}.
+ \label{eq:pk-odd-regular}
+\end{equation}
+This choice sets $b=1$. These equations are valid only under the stated nonzero-denominator assumptions.
+
+For the even exceptions, let $Z_+=\{j:\cos \theta_j=0\}$. If this set is nonempty, then $a=0$, all $D_j$ outside $Z_+$ vanish, and
+\begin{equation}
+ \sum_{j\in Z_+}D_j\sin \theta_j=0.
+ \label{eq:pk-even-exception}
+\end{equation}
+If $r$ edges lie in $Z_+$, their sine values are all $\pm1$, so this is one nontrivial linear relation on $r$ amplitudes. The even eigenspace has dimension $r-1$. One such edge gives no nonzero mode. Two give one direction. Three give two directions.
+
+For the odd exceptions let $Z_-=\{j:\sin \theta_j=0\}$. A nonempty set forces $b=0$, all other $E_j$ vanish, and
+\begin{equation}
+ \sum_{j\in Z_-}E_j\cos \theta_j=0.
+ \label{eq:pk-odd-exception}
+\end{equation}
+Again the dimension is $|Z_-|-1$. These mode functions may be supported on only two parallel edges. They satisfy continuity through zero values at both vertices and Kirchhoff through cancellation of their slopes. An approach retaining only vertex values would see zeros there and could miss the nonzero edge functions.
+
+For any recovered even amplitude vector $D$, its squared graph norm is
+\begin{equation}
+ N_+^2=\sum_j|D_j|^2\left(\frac{L_j}{2}+\frac{\sin(kL_j)}{2k}\right).
+ \label{eq:pk-even-norm}
+\end{equation}
+For an odd amplitude vector $E$ it is
+\begin{equation}
+ N_-^2=\sum_j|E_j|^2\left(\frac{L_j}{2}-\frac{\sin(kL_j)}{2k}\right).
+ \label{eq:pk-odd-norm}
+\end{equation}
+Dividing the corresponding graph function by $N_+$ or $N_-$ makes it unit length. Within a multidimensional exceptional space one must also make the functions mutually orthogonal using the same graph inner product. Appendix~\ref{app:pk-proof} gives an explicit construction. Even and odd modes are already orthogonal to each other, including when they share an eigenvalue.
+
+The equations above give an exact analytical description for arbitrary lengths. They do not promise elementary closed-form roots. For example, choosing $L_1=L_2=L$ and $L_3=\sqrt2L$ still gives exact modes supported on the first two edges:
+\begin{equation}
+ k_n=n\pi/L,\qquad W_n(x)=\frac1{\sqrt L}
+ \bigl(\sin(k_nx),-\sin(k_nx),0\bigr),\qquad n\geq1.
+ \label{eq:pk-unequal-example}
+\end{equation}
+The zero third component is defined on its longer interval. Its length does not affect the cancellation on the first two edges. These functions are only one part of that graph's spectrum. The other modes must still be obtained from \eqref{eq:pk-parity-systems}.
+
+\subsection{The spectral solution remains the same once the full basis is known}
+For arbitrary lengths, choose an orthonormal basis of every eigenspace recovered above, together with \eqref{eq:pk-zero}. Enumerate the positive basis functions by $\phi_q$, $q\geq1$, repeating an eigenvalue whenever its eigenspace contributes another basis vector. Write $\lambda_q=k_q^2$ and
+\begin{equation}
+ f_q=\ip{\phi_q}{f},\qquad g_q=\ip{\phi_q}{g},\qquad
+ f_0=\ip{\phi_0}{f},\quad g_0=\ip{\phi_0}{g}.
+ \label{eq:pk-general-coeff}
+\end{equation}
+For a normalized even mode, its coefficient on input $H$ is
+$N_+^{-1}\sum_j\overline{D_j}\int_0^{L_j}\cos(k(x-L_j/2))H_j(x)\dd x$.
+For an odd mode replace $D_j,N_+,\cos$ by $E_j,N_-,\sin$. The coefficient of the constant is the total edge integral divided by $\sqrt\LL$. After orthogonalizing an exceptional eigenspace, project onto those orthogonalized functions.
+
+The complete wave solution is
+\begin{equation}
+ U(t)=(f_0+t g_0)\phi_0+
+ \sum_{q=1}^\infty\left[f_q\cos(k_qt)+g_q\frac{\sin(k_qt)}{k_q}\right]\phi_q.
+ \label{eq:pk-general-wave}
+\end{equation}
+For the auxiliary stationary equation $\Delta U=F$, solvability requires $\sum_j\int_0^{L_j}F_j\dd x=0$. Write $F_q=\ip{\phi_q}{F}$ and let $a_0$ fix the arbitrary constant. Since $\Op=-\Delta$, the solutions are
+\begin{equation}
+ U=a_0\phi_0-\sum_{q=1}^\infty\frac{F_q}{\lambda_q}\phi_q.
+ \label{eq:pk-poisson}
+\end{equation}
+
+\clearpage
+\setlength{\parskip}{0.25em}
+\section{One spatial construction for all three graphs}
+\label{sec:assembly}
+\subsection{Keep the mathematics fixed and change only the attachments}
+The preceding examples share the same equation inside each interval. They differ in where their interval ends meet. We now turn that observation into one construction. Its input is a finite list of distinct edges, their positive lengths, and the vertex attached to each of their two ends. Its output is a matrix whose nullspace gives every eigenfunction at a specified positive frequency. The spectrum is still to be located. Assembling the correct problem and finding all of its eigenvalues are separate tasks.
+
+This construction follows the edge-solution and vertex-constraint method of Brio, Caputo and Kravitz \cite[Section 3.1]{Brio2022}. We retain explicit endpoint attachments so that parallel edges and both ends of a self-loop remain visible. The underlying standard metric-graph model, including its coordinate conventions and loop contributions, is described by Berkolaiko \cite[Section 2]{Berkolaiko2017}. The argument below is a general formulation of that established model, with proofs and example checks in Appendix~\ref{app:assembly}.
+
+Throughout this section, $\Gamma=(V,E)$ is any finite metric multigraph with $m=|E|\geq1$ edges. The notation $|E|$ means the number of edges. Every $e\in E$ has its own length $L_e>0$, coordinate $x\in[0,L_e]$ and function $u_e$. All lengths are finite. The graph is fixed, the edge coefficients are one, and no spatial potential is added. We impose continuity and Kirchhoff balance at every vertex. Neumann conditions follow at leaves. The graph may be disconnected, but every vertex under consideration has an incident edge. An isolated point with no edge has no degree of freedom in the present edge-$L^2$ model.
+
+The operator remains $(\Op U)_e=-u_e''$. Its domain consists of the edgewise $H^2$ functions satisfying those vertex conditions. The space, inner product and total length are
+\begin{equation}
+ \HH=\bigoplus_{e\in E}L^2(0,L_e),\qquad
+ \ip{H}{Z}=\sum_{e\in E}\int_0^{L_e}\overline{H_e(x)}Z_e(x)\dd x,
+ \qquad \LL=\sum_{e\in E}L_e.
+ \label{eq:as-space}
+\end{equation}
+These are the same notions introduced in Sections~\ref{sec:star}--\ref{sec:pumpkin}, now indexed by the general edge set. The first slot is conjugated. A loop contributes one edge integral even though it has two attached ends.
+
+\subsection{Describe an endpoint before describing a vertex}
+We call $(e,0)$ and $(e,L_e)$ the two \emph{endpoint records} of edge $e$. The edge identity is part of each record. Hence two parallel edges have different records even when their lengths and attachments agree. The two records of a self-loop also remain different, because $L_e>0$.
+
+Let $\mathcal P$ be the collection of all endpoint records. Write $\nu(p)$ for the vertex to which record $p\in\mathcal P$ is attached. This attachment map is allowed to send both records of one edge to the same vertex. Define
+\begin{equation}
+ \mathcal P_v=\{p\in\mathcal P:\nu(p)=v\},\qquad d_v=|\mathcal P_v|.
+ \label{eq:as-ports}
+\end{equation}
+Thus $\mathcal P_v$ lists the ends meeting at $v$, and $d_v$ is its degree. A loop contributes two to this degree. The total number of records is $|\mathcal P|=2m$, so $\sum_{v\in V}d_v=2m$. The notation $\nu$ records attachments only. It introduces no physical direction of propagation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[vertex/.style={circle,fill=black,inner sep=2.4pt}]
+\draw[edgeone,thick] (0,0) circle (1.0);
+\node[vertex,label=left:{$v$}] at (-1,0) {};
+\draw[-{Stealth},black!40] (1.5,0)--(2.5,0);
+\draw[edgeone,thick] (3.2,0)--(6.2,0);
+\node[vertex,label=below:{$0$}] at (3.2,0) {};
+\node[vertex,label=below:{$L_e$}] at (6.2,0) {};
+\end{tikzpicture}
+\caption{A loop drawn geometrically (left) and represented as its coordinate interval (right). Both interval endpoints attach to the same vertex $v$, but $(e,0)$ and $(e,L_e)$ are distinct endpoint records. Continuity uses both values and Kirchhoff uses both outgoing derivatives. Integration uses the interval once. The arrow indicates a change of representation, not a new edge or a propagation direction.}
+\label{fig:as-loop-records}
+\end{figure}
+
+For a sufficiently regular graph function, the value and outgoing derivative at record $p$ mean
+\begin{equation}
+ \begin{array}{c|cc}
+ p&\text{value}&\text{derivative from the vertex into the edge}\\\hline
+ (e,0)&u_e(0)&u_e'(0)\\
+ (e,L_e)&u_e(L_e)&-u_e'(L_e).
+ \end{array}
+ \label{eq:as-endpoint-signs}
+\end{equation}
+At each $v$, all values in $\mathcal P_v$ must agree and all outgoing derivatives in $\mathcal P_v$ must sum to zero. This statement includes our star, pumpkin and tadpole without a different rule for any of them.
+
+\subsection{Solve the edge equation before imposing its attachments}
+Choose an ordering $e_1,\ldots,e_m$ of the edges. For $k>0$, the eigenvalue is $\lambda=k^2$ and every edge solution is
+\begin{equation}
+ w_e(x)=A_e\sin(kx)+B_e\cos(kx),\qquad
+ X=(A_{e_1},B_{e_1},\ldots,A_{e_m},B_{e_m})^{\mathsf T}.
+ \label{eq:as-ansatz}
+\end{equation}
+The column $X$ contains $2m$ scalar coefficients. The amplitudes may be complex, although the matrix entries below are real. The operator is $\Op$, while $A_e$ is only a sine amplitude. Write $s_e=\sin(kL_e)$ and $c_e=\cos(kL_e)$ for the endpoint factors.
+
+For each endpoint record $p$, we now construct two rows of length $2m$. The value row $\mathbf v_p(k)$ returns $w_e$ at that endpoint when multiplied by $X$. The flux row $\mathbf f_p(k)$ returns its outgoing derivative divided by $k$. Their only possibly nonzero entries are in the two columns belonging to edge $e$:
+\begin{equation}
+ \begin{array}{c|cc}
+ p&\mathbf v_p(k)\text{ in columns }(A_e,B_e)
+  &\mathbf f_p(k)\text{ in columns }(A_e,B_e)\\\hline
+ (e,0)&(0,1)&(1,0)\\
+ (e,L_e)&(s_e,c_e)&(-c_e,s_e).
+ \end{array}
+ \label{eq:as-trace-rows}
+\end{equation}
+Every other column is zero. The rows are bold to distinguish them from the scalar vertex label $v$ and from a graph function. Dividing the derivative equation by $k$ is legitimate here because $k>0$. No endpoint sine or cosine is divided out.
+
+For example, the end flux row follows from
+$-w_e'(L_e)/k=-A_ec_e+B_es_e$. This sign is responsible for the two loop contributions adding correctly. A row contribution must be \emph{added} to existing entries. If two records belong to the same edge, they act on the same two columns and must not overwrite each other.
+
+\subsection{Use one reference endpoint and one flux sum per vertex}
+At a vertex $v$ choose any one record $p_v\in\mathcal P_v$ as a reference. Require each other endpoint value to agree with its value. Then append Kirchhoff balance. The rows are
+\begin{equation}
+ \begin{aligned}
+  \mathbf v_p(k)-\mathbf v_{p_v}(k),&\qquad p\in\mathcal P_v\setminus\{p_v\},\\
+  \sum_{p\in\mathcal P_v}\mathbf f_p(k).&
+ \end{aligned}
+ \label{eq:as-vertex-rows}
+\end{equation}
+Each of these rows, multiplied by $X$, is set equal to zero. There are $d_v-1$ continuity rows and one balance row at $v$. A degree-one vertex contributes no continuity row and exactly one derivative row, giving its Neumann condition automatically.
+
+Stack these rows for every vertex in any fixed order. This produces
+\begin{equation}
+ \boxed{M_\Gamma(k)X=0,\qquad M_\Gamma(k)\in\mathbb R^{2m\times2m}.}
+ \label{eq:as-matrix}
+\end{equation}
+Indeed, the number of rows is
+\begin{equation}
+ \sum_{v\in V}\bigl((d_v-1)+1\bigr)=\sum_{v\in V}d_v=2m,
+ \label{eq:as-row-count}
+\end{equation}
+which equals the number of coefficient columns. This counts the equations. It does not assert that the matrix rows stay independent at an eigenfrequency. Their failure to have full rank is precisely what permits a mode.
+
+For $k>0$ the exact equivalence is
+\begin{equation}
+ \boxed{k^2\text{ is an eigenvalue of }\Op
+ \quad\Longleftrightarrow\quad \ker M_\Gamma(k)\ne\{0\}.}
+ \label{eq:as-equivalence}
+\end{equation}
+Here $\ker M_\Gamma(k)$ means the coefficient vectors that the matrix sends to zero. Its dimension is the multiplicity of $k^2$, namely the number of independent eigenfunctions. This correspondence is proved in Appendix~\ref{app:assembly}. It does not require an eigenfunction to be nonzero at a vertex or on every edge.
+
+A determinant zero is an alternative exact description of singularity. It does not by itself supply the full eigenspace or a guarantee that a numerical scan has found every root. We use the full nullspace in the mathematical construction and leave numerical root discovery to the next stage.
+
+\subsection{Recover the three hand-derived matrices from these rules}
+For the star, attach the starts of $e_1,e_2,e_3$ to the central vertex and give each end its own leaf. Use the start of $e_1$ as the central reference. The central rows are $B_2-B_1=0$, $B_3-B_1=0$ and $A_1+A_2+A_3=0$. Each leaf supplies $-A_jc_j+B_js_j=0$. Multiplying suitable rows by $-1$ gives exactly \eqref{eq:matrix}.
+
+For the pumpkin, all starts attach to $v_0$ and all ends attach to $v_1$. The two vertices each contribute two continuity rows and one flux row. Choosing edge $1$ as reference at each vertex gives the six rows of \eqref{eq:pk-full-matrix}, up to row order and signs. The repeated endpoint pair never merges the edge columns.
+
+For the tadpole, keep the tail orientation from leaf to junction and attach both loop ends to the junction. Choose the loop start as the junction reference. The leaf gives $A_1=0$. The junction's remaining rows are
+\begin{equation}
+ \begin{aligned}
+ A_1s_1+B_1c_1-B_2&=0,\\
+ A_2s_2+B_2(c_2-1)&=0,\\
+ -A_1c_1+B_1s_1+A_2(1-c_2)+B_2s_2&=0.
+ \end{aligned}
+ \label{eq:as-tadpole-check}
+\end{equation}
+Together these reproduce \eqref{eq:tp-matrix} exactly in its stated row order. The loop contributes $A_2$ from its start and $-A_2c_2+B_2s_2$ from its end. Both belong in the same junction sum.
+
+These comparisons verify the construction against the actual constraints used in the three examples. They are stronger than checking only that a matrix has the expected size.
+
+\subsection{Why endpoint and coordinate choices cannot change the answer}
+The reference record $p_v$ only determines which differences express equal values. Choosing another reference gives an equivalent set of equations. Similarly, relabeling vertices changes row organization and reordering edges changes coefficient columns. These operations preserve the physical eigenspaces.
+
+If edge $e$ is reversed, the same function is written $\widetilde w_e(y)=w_e(L_e-y)$. Its new amplitudes are
+\begin{equation}
+ \begin{pmatrix}\widetilde A_e\\\widetilde B_e\end{pmatrix}
+ =T_e(k)\begin{pmatrix}A_e\\B_e\end{pmatrix},\qquad
+ T_e(k)=\begin{pmatrix}-c_e&s_e\\s_e&c_e\end{pmatrix},\qquad T_e(k)^2=I.
+ \label{eq:as-reversal}
+\end{equation}
+The symbol $I$ is the identity matrix. The attachments of the reversed start and end must also be exchanged. Since $T_e$ is invertible for every real $k$, this is a change of coordinates on the same eigenspace. Appendix~\ref{app:assembly} derives the formula and checks norm preservation. The chosen orientations therefore do not make this a physically directed graph.
+
+\subsection{Handle zero frequency from the graph rather than a degenerate ansatz}
+At $k=0$, the sine in \eqref{eq:as-ansatz} vanishes identically. An arbitrary sine coefficient would then represent the zero function. The positive-frequency nullspace correspondence must not be applied at zero.
+
+For the standard operator, integration by parts instead gives
+\begin{equation}
+ \ip{U}{\Op U}=\sum_{e\in E}\int_0^{L_e}|u_e'(x)|^2\dd x.
+ \label{eq:as-energy-identity}
+\end{equation}
+If $\Op U=0$, each derivative is zero, so every edge function is constant. Continuity identifies the constants on each connected component. Suppose the graph has $C$ components containing edges, denoted $\Gamma_1,\ldots,\Gamma_C$. Let $E_c$ be the edge set of component $\Gamma_c$ and $\LL_c=\sum_{e\in E_c}L_e$ its total length. An orthonormal zero-mode basis is
+\begin{equation}
+ \phi_{0,c}\big|_e=
+ \begin{cases}\LL_c^{-1/2},&e\text{ belongs to }\Gamma_c,\\0,&e\text{ belongs to another component},\end{cases}
+ \qquad c=1,\ldots,C.
+ \label{eq:as-zero-components}
+\end{equation}
+Thus the zero eigenvalue has multiplicity $C$. For a connected graph this recovers the single constant used throughout the examples. Cycles do not add zero modes of this scalar operator. Ordering edges and vertices by component also makes $M_\Gamma(k)$ block diagonal. If components share a positive eigenvalue, their eigenspace dimensions add.
+
+\subsection{Normalize a whole nullspace in the graph inner product}
+An eigenfunction's size comes from its edge integrals, not the ordinary length of its coefficient column. If $X$ and $Y$ represent two functions $W_X,W_Y$ through \eqref{eq:as-ansatz}, then
+\begin{equation}
+ \ip{W_X}{W_Y}=X^*G(k)Y.
+ \label{eq:as-gram-identity}
+\end{equation}
+The star means conjugate transpose. The real symmetric matrix $G(k)$ is block diagonal: different edges have separate integrals. Its block for edge $e$, ordered by $(A_e,B_e)$, is
+\begin{equation}
+ G_e(k)=\begin{pmatrix}
+ \dfrac{L_e}{2}-\dfrac{\sin(2kL_e)}{4k}&\dfrac{\sin^2(kL_e)}{2k}\\[5pt]
+ \dfrac{\sin^2(kL_e)}{2k}&\dfrac{L_e}{2}+\dfrac{\sin(2kL_e)}{4k}
+ \end{pmatrix}.
+ \label{eq:as-edge-gram}
+\end{equation}
+For example, the first diagonal entry is $\int_0^{L_e}\sin^2(kx)\dd x$ and the off-diagonal entry is $\int_0^{L_e}\sin(kx)\cos(kx)\dd x$. The latter need not be zero on an arbitrary edge. Appendix~\ref{app:assembly} evaluates these integrals.
+
+At a positive eigenfrequency, let the $r\geq1$ columns of $Z$ be any linearly independent basis of $\ker M_\Gamma(k)$. Their graph Gram matrix is
+\begin{equation}
+ Q=Z^*G(k)Z.
+ \label{eq:as-nullspace-gram}
+\end{equation}
+Its $(i,j)$ entry is the graph inner product of the functions from columns $i,j$. For $k>0$, $G$ and $Q$ are positive definite, meaning $z^*Qz>0$ for every nonzero column $z$. Thus we can choose an invertible upper triangular matrix $R$ with $Q=R^*R$ and set
+\begin{equation}
+ \boxed{\widehat Z=ZR^{-1},\qquad
+ M_\Gamma(k)\widehat Z=0,\qquad \widehat Z^*G(k)\widehat Z=I_r.}
+ \label{eq:as-normalized-nullspace}
+\end{equation}
+Here $I_r$ is the $r$-dimensional identity. The factorization is the usual Cholesky factorization of a positive definite Gram matrix. Equivalently, one may perform Gram--Schmidt on the represented functions using \eqref{eq:as-gram-identity}. The inverse in \eqref{eq:as-normalized-nullspace} describes the exact change of basis. A later implementation can apply it with triangular solves.
+
+The columns of $\widehat Z$ now represent $r$ mutually orthogonal unit graph functions. At a simple eigenvalue this reduces to division by one graph norm. At a repeated eigenvalue it preserves every independent direction. Our equal-length pumpkin must give $r=3$, not one normalized column repeated three times.
+
+\subsection{Project data and state the spatial output precisely}
+For $H\in\HH$, define a coefficient-space column $b_k[H]$ in the same edge order as $X$, with two entries per edge:
+\begin{equation}
+ \bigl(b_k[H]\bigr)_e=
+ \begin{pmatrix}
+ \displaystyle\int_0^{L_e}\sin(kx)H_e(x)\dd x\\[4pt]
+ \displaystyle\int_0^{L_e}\cos(kx)H_e(x)\dd x
+ \end{pmatrix}.
+ \label{eq:as-projection-column}
+\end{equation}
+The subscript $e$ here denotes that two-entry block. If $\Phi_{k,1},\ldots,\Phi_{k,r}$ are the graph functions represented by $\widehat Z$, their projection coefficients are exactly
+\begin{equation}
+ \begin{pmatrix}\ip{\Phi_{k,1}}{H}\\\vdots\\\ip{\Phi_{k,r}}{H}\end{pmatrix}
+ =\widehat Z^*b_k[H].
+ \label{eq:as-projection}
+\end{equation}
+This follows by inserting each edge ansatz into the inner product \eqref{eq:as-space}. It includes conjugation of the amplitudes and works for complex data as well as real data. Individual coefficients depend on the chosen orthonormal basis inside a repeated eigenspace, but their reconstructed sum does not.
+
+For a zero mode the corresponding coefficient is
+\begin{equation}
+ h_{0,c}[H]=\frac1{\sqrt{\LL_c}}\sum_{e\in E_c}\int_0^{L_e}H_e(x)\dd x.
+ \label{eq:as-zero-projection}
+\end{equation}
+Enumerate every positive basis function, counting multiplicity, by $\phi_q$ with eigenvalue $\lambda_q$. The standard spectral theorem gives
+\begin{equation}
+ H=\sum_{c=1}^C h_{0,c}[H]\phi_{0,c}
+   +\sum_{q\geq1}\ip{\phi_q}{H}\phi_q
+ \quad\text{in }\HH.
+ \label{eq:as-complete-expansion}
+\end{equation}
+The operator-theoretic justification is the same compact-resolvent framework as before \cite{BerkolaikoKuchment2013,Axler2020}. Appendix~\ref{app:assembly} states it for the present graph class. Equation~\eqref{eq:as-complete-expansion} uses the full positive spectrum. A finite numerical list does not inherit completeness merely because every mode in that list satisfies its vertex equations.
+
+The spatial construction therefore provides the operator, its component constants, its positive eigenspaces and the projections of input data. The wave formulas in Sections~\ref{sec:star}--\ref{sec:pumpkin} use these quantities directly. A future temporal model can use the same spatial basis when its operator permits that separation. Its time law and convergence analysis remain separate from the present spatial assembly.
+
+\subsection{A procedure ready for implementation, with a clear stopping point}
+The following steps specify what the first common implementation must do.
+\begin{enumerate}
+ \item List each distinct edge with its positive length and two vertex attachments. Build the endpoint lists $\mathcal P_v$ and identify connected components.
+ \item Construct the normalized zero modes from component lengths using \eqref{eq:as-zero-components}.
+ \item For a supplied $k>0$, form the endpoint rows \eqref{eq:as-trace-rows}, append the vertex rows \eqref{eq:as-vertex-rows}, and assemble $M_\Gamma(k)$ by addition.
+ \item At a genuine eigenfrequency, recover a basis of the entire nullspace, normalize it using \eqref{eq:as-normalized-nullspace}, and reconstruct the edge functions.
+ \item Project data with \eqref{eq:as-projection} and \eqref{eq:as-zero-projection}. Retain the eigenvalue, all normalized directions, edge identities and component information together.
+\end{enumerate}
+This step settles the mathematical assembly. Locating eigenfrequencies, distinguishing nearly equal roots, deciding numerical rank, evaluating oscillatory integrals and certifying that no modes were missed remain numerical tasks. In particular, neither the correct matrix size nor a small residual of one found mode establishes spectral coverage. The exact examples now provide independent checks of the assembly before those numerical decisions are introduced.
+
+\clearpage
+\setlength{\parskip}{0.35em}
+\appendix
+\section{Why the Kirchhoff--Neumann Laplacian has an orthonormal eigenbasis}
+\label{app:operator}
+The main text used the edge equation and graph integrals to construct modes before invoking the spectral theorem. Here we specify the function spaces and justify that theorem's use. This appendix also separates boundary conditions on an operator-domain function from the weaker regularity sufficient for an energy solution.
+
+
+The space $\HH$ and its inner product were defined in \eqref{eq:hilbert-space} and \eqref{eq:inner-product}. In $L^2$, functions that differ only on a set of length zero represent the same element. Changing one endpoint value does not change the norm. Boundary values therefore need a more regular representative, rather than an arbitrary endpoint assignment. To define derivatives and boundary traces in this setting, we use Sobolev spaces. On an interval, $H^1$ consists of functions $h$ for which both $h$ and one weak derivative are in $L^2$. A function $z$ is that weak derivative when
+\begin{equation}
+ \int_0^{L_j}h(x)\eta'(x)\dd x=-\int_0^{L_j}z(x)\eta(x)\dd x
+ \label{eq:weak-derivative}
+\end{equation}
+for every smooth test function $\eta$ supported away from the endpoints. This is integration by parts used as a definition, so it does not require an ordinary derivative at every point. The space $H^2$ requires one more weak derivative in $L^2$. A function in $H^1$ has a continuous representative with endpoint values in one dimension. Those values are its traces. A function in $H^2$ also has first-derivative traces.
+
+The form domain is
+\begin{equation}
+ \VV=\left\{U\in\bigoplus_jH^1(0,L_j):u_1(0)=u_2(0)=u_3(0)\right\}=D(\Op^{1/2}).
+ \label{eq:form-space}
+\end{equation}
+The calligraphic $\VV$ is a space of functions. It is not the vertex set $V$ in \eqref{eq:graph}. Endpoint derivatives need not exist for every member of $\VV$, so derivative boundary conditions are not imposed pointwise in this form space. The notation $\Op^{1/2}$ is the nonnegative operator square root defined through the eigenbasis: it multiplies the coordinate of $\phi_q$ by $\sqrt{\lambda_q}$. Its domain consists of $H=\sum_qh_q\phi_q\in\HH$ with $\sum_q\lambda_q|h_q|^2<\infty$. The identity with $\VV$ in \eqref{eq:form-space} is the form-domain characterization supplied by the representation theorem below.
+
+The operator domain is the more regular set
+\begin{equation}
+ (\Op U)_j=-u_j'',\qquad
+ D(\Op)=\left\{U\in\bigoplus_{j=1}^3H^2(0,L_j):U\text{ satisfies }\eqref{eq:conditions}\right\}.
+ \label{eq:operator}
+\end{equation}
+The symbol $D(\Op)$ means the functions on which this second-derivative operator acts as an $L^2$ function with all specified vertex traces. In the calculations below $U=(u_j)$ and $Z=(z_j)$ denote two test functions. The letter $Z$ has no relation to a vertex. These definitions give the precise setting behind the elementary mode calculation in the main text.
+
+\subsection{The integration-by-parts identity}
+For $U,Z\in D(\Op)$, integration by parts gives
+\begin{align}
+ \ip{U}{\Op Z}
+ &=\sum_j\int_0^{L_j}\overline{u_j}(-z_j'')\dd x\notag\\
+ &=\sum_j\int_0^{L_j}\overline{u_j'}z_j'\dd x
+ -\sum_j\left[\overline{u_j}z_j'\right]_0^{L_j}.\label{eq:green}
+\end{align}
+The leaf terms vanish since $z_j'(L_j)=0$. All $u_j(0)$ have a common value $u_0$, so the central term is
+\begin{equation}
+ \sum_j\overline{u_j(0)}z_j'(0)=\overline{u_0}\sum_jz_j'(0)=0.\label{eq:boundary-cancel}
+\end{equation}
+With
+\begin{equation}
+ \mathfrak a(U,Z)=\sum_j\int_0^{L_j}\overline{u_j'}z_j'\dd x,\label{eq:form}
+\end{equation}
+we have $\ip{U}{\Op Z}=\mathfrak a(U,Z)=\ip{\Op U}{Z}$. Taking $Z=U$ gives
+\begin{equation}
+ \ip{U}{\Op U}=\sum_j\int_0^{L_j}|u_j'(x)|^2\dd x\geq0.
+ \label{eq:positive}
+\end{equation} If $\Op U=0$, all derivatives vanish. Continuity makes the three edge constants equal. This proves the one-dimensional kernel.
+
+\subsection{Symmetry is not by itself self-adjointness}
+The preceding identity proves symmetry. To identify the self-adjoint operator, consider $\mathfrak a$ on $\VV$ in \eqref{eq:form-space}. Triples of smooth functions compactly supported inside the edges belong to $\VV$ and are dense in $\HH$. The central trace equalities define a closed subspace of the direct-sum $H^1$ space, and
+\begin{equation}
+ \|U\|_{\VV}^2=\norm{U}^2+\mathfrak a(U,U)\label{eq:form-norm}
+\end{equation}
+is its squared $H^1$ norm. The derivative form $\mathfrak a$ alone is not an inner product on $\VV$: a nonzero constant function has $\mathfrak a(U,U)=0$. Adding the $L^2$ term gives the positive norm in \eqref{eq:form-norm}. The form is therefore densely defined, nonnegative and closed.
+
+A closed form is one whose domain is complete under the norm in \eqref{eq:form-norm}. The representation theorem for such nonnegative forms provides a nonnegative self-adjoint operator $T$ such that
+\begin{equation}
+ \mathfrak a(U,Z)=\ip{U}{TZ},\qquad U\in\VV,\ Z\in D(T).\label{eq:form-operator}
+\end{equation}
+Interior-supported tests on a single edge show $-z_j''=(TZ)_j$ weakly. One-dimensional regularity then gives $z_j\in H^2$. Integrating by parts, the boundary expression must vanish for every $U\in\VV$. The test function $U$ can have independently chosen values at the three leaves, forcing $z_j'(L_j)=0$. Its common centre value can also be chosen independently, forcing $\sum_jz_j'(0)=0$. Continuity holds since $Z\in\VV$. Conversely each $Z\in D(\Op)$ satisfies \eqref{eq:form-operator}. Thus $T=\Op$ with exactly the domain in \eqref{eq:operator}. These form and operator facts are standard for metric graphs \cite{BerkolaikoKuchment2013}.
+
+\subsection{Compactness and completeness}
+The embedding $H^1(0,L_j)\hookrightarrow L^2(0,L_j)$ is compact on each finite interval. There are only three edges, so $\VV\hookrightarrow\HH$ is compact. Here $I$ without an argument is the identity operator. It differs from the participating-edge set $I(k)$ in \eqref{eq:participating}. Put $U=(\Op+I)^{-1}F$ for $F\in\HH$. The inverse exists because $\Op$ is nonnegative. The resolvent equation gives
+\begin{equation}
+ \|U\|_{\VV}^2=\ip{U}{F}\leq\norm{U}\norm{F}\leq\|U\|_{\VV}\norm{F}.
+ \label{eq:resolvent-bound}
+\end{equation}
+The resolvent therefore maps bounded sets in $\HH$ to bounded sets in $\VV$ and is compact on $\HH$. It is self-adjoint, positive and injective. Compactness means that bounded sequences have subsequences whose images converge. Self-adjointness is the domain-sensitive version of the integration-by-parts symmetry. The compact self-adjoint spectral theorem \cite[Section 10D]{Axler2020} gives a complete orthonormal basis of its eigenvectors; a positive resolvent eigenvalue $\mu$ corresponds to an $\Op$-eigenvalue $\lambda=\mu^{-1}-1$. This proves \eqref{eq:enumeration} and completeness. The zero eigenspace is separately one-dimensional by connectedness.
+
+\section{Derivation of the secular determinant without division}
+\label{app:determinant}
+\subsection{Reduce continuity first}
+Set $B_1=B_2=B_3=B$. The three leaf equations followed by central flux balance become
+\begin{equation}
+ R(k)\begin{pmatrix}A_1\\A_2\\A_3\\B\end{pmatrix}=0,\qquad
+ R(k)=\begin{pmatrix}
+ c_1&0&0&-s_1\\0&c_2&0&-s_2\\0&0&c_3&-s_3\\1&1&1&0
+ \end{pmatrix}.\label{eq:reduced-matrix}
+\end{equation}
+No cosine has been divided out. Let $D_{4j}$ be the minor determinant formed by deleting row 4 and column $j$. Triangular expansions give
+\begin{align}
+ D_{41}&=-s_1c_2c_3,\\D_{42}&=c_1s_2c_3,\\D_{43}&=-c_1c_2s_3.
+\end{align}
+The cofactor signs at $(4,1),(4,2),(4,3)$ are $-,+,-$. Therefore
+\begin{equation}
+ \det R=-D_{41}+D_{42}-D_{43}
+ =s_1c_2c_3+c_1s_2c_3+c_1c_2s_3=\mathcal S(k).\label{eq:det-reduced}
+\end{equation}
+To check the full matrix sign, introduce $d_2=B_2-B_1$, $d_3=B_3-B_1$ and order the new variables as $(B_1,d_2,d_3,A_1,A_2,A_3)$. The change from these variables to $X$ has determinant $+1$. Expanding the first two rows, $-d_2=0$ and $-d_3=0$, leaves
+\begin{equation}
+ \begin{pmatrix}0&1&1&1\\-s_1&c_1&0&0\\-s_2&0&c_2&0\\-s_3&0&0&c_3\end{pmatrix}.
+\end{equation}
+Moving its first column to the last and its first row to the last contributes two factors $(-1)^3$, whose product is $+1$, and gives $R(k)$. Hence $\det M=\det R=\mathcal S$.
+
+\subsection{Classify every positive root}
+When all cosines are nonzero, \eqref{eq:tangent} is necessary and sufficient. The value $B$ determines every amplitude, so the eigenspace is one-dimensional. On every pole-free interval the tangent sum has derivative
+\begin{equation}
+ \sum_{j=1}^3L_j\sec^2(kL_j)>0,
+\end{equation}
+so its roots are simple. If exactly one cosine vanishes, say $c_1=0$, then $s_1=\pm1$ and $\mathcal S=s_1c_2c_3\ne0$, agreeing with the absence of a mode. If $r\geq2$ cosines vanish, every term of $\mathcal S$ vanishes, and \eqref{eq:exceptional} gives an $(r-1)$-dimensional eigenspace. These cases exhaust the possibilities. A scalar frequency equation must therefore be accompanied by recovery of the entire nullspace.
+
+\section{Normalization and complete exceptional eigenspaces}
+\label{app:normalization}
+\subsection{Regular modes}
+Choose the unnormalized shape
+\begin{equation}
+ \psi_{k,j}(x)=\cos(kx)+\tan(kL_j)\sin(kx)
+ =\frac{\cos(k(L_j-x))}{\cos(kL_j)}.
+\end{equation}
+Using $\cos^2z=(1+\cos2z)/2$ and $y=L_j-x$ gives
+\begin{align}
+ \int_0^{L_j}|\psi_{k,j}|^2\dd x
+ &=\frac1{\cos^2(kL_j)}\int_0^{L_j}\cos^2(ky)\dd y\\
+ &=\frac1{\cos^2(kL_j)}\left[\frac y2+\frac{\sin(2ky)}{4k}\right]_0^{L_j}\\
+ &=\frac{L_j/2+\sin(2kL_j)/(4k)}{\cos^2(kL_j)}.
+\end{align}
+Summing gives $N_k^2$. This is positive because $\psi_{k,j}(0)=1$; division by $N_k$ gives graph norm one. Euclidean normalization of the six coefficients would not give this same condition.
+
+\subsection{Two participating edges}
+Suppose $I(k)=\{a,b\}$. On these edges $kL_j$ is an odd multiple of $\pi/2$, so
+\begin{equation}
+ \int_0^{L_j}\sin^2(kx)\dd x
+ =\frac{L_j}2-\frac{\sin(2kL_j)}{4k}=\frac{L_j}2.\label{eq:sine-integral}
+\end{equation}
+The amplitudes $1,-1,0$, assigned to edges $a,b$ and the remaining edge, sum to zero and have squared graph norm $(L_a+L_b)/2$. Thus the normalized amplitudes are
+\begin{equation}
+ A_a=\sqrt{\frac2{L_a+L_b}},\qquad A_b=-\sqrt{\frac2{L_a+L_b}},
+\end{equation}
+with zero on the third edge. Multiplication by $\sin(kx)$ gives the normalized mode, unique up to an overall complex phase, meaning multiplication by a complex number of magnitude one.
+
+\subsection{Three participating edges}
+When all cosines vanish, the amplitude space is
+\begin{equation}
+ \mathcal A_k=\{a\in\mathbb C^3:a_1+a_2+a_3=0\},\qquad
+ (a,b)_L=\frac12\sum_{j=1}^3L_j\overline{a_j}b_j.\label{eq:weighted-inner}
+\end{equation}
+This weighted inner product follows from \eqref{eq:sine-integral}. Set
+\begin{equation}
+ P=\sqrt{\frac{L_1+L_2}{2}},\qquad
+ Q=\sqrt{\frac{(L_1+L_2)\{L_1L_2+L_3(L_1+L_2)\}}{2}}.
+\end{equation}
+An orthonormal amplitude basis is
+\begin{equation}
+ a^{(1)}=\frac{(1,-1,0)}P,\qquad
+ a^{(2)}=\frac{(L_2,L_1,-L_1-L_2)}Q.\label{eq:three-amplitudes}
+\end{equation}
+Both vectors sum to zero, and
+\begin{equation}
+ (a^{(1)},a^{(2)})_L=\frac{L_1L_2-L_2L_1}{2PQ}=0.
+\end{equation}
+The first norm is $(L_1+L_2)/(2P^2)=1$. For the second,
+\begin{align}
+ L_1L_2^2+L_2L_1^2+L_3(L_1+L_2)^2
+ &=(L_1+L_2)\{L_1L_2+L_3(L_1+L_2)\}\\
+ &=2Q^2,
+\end{align}
+so its squared norm is one. The full graph modes are $\phi_{k,j}^{(r)}(x)=a_j^{(r)}\sin(kx)$, $r=1,2$. This also covers unequal lengths with a common exceptional frequency.
+
+\subsection{Different eigenvalues give orthogonal modes}
+For $\Op\phi=\lambda\phi$ and $\Op\psi=\mu\psi$, self-adjointness gives
+\begin{equation}
+ \mu\ip{\phi}{\psi}=\ip{\phi}{\Op\psi}=\ip{\Op\phi}{\psi}=\lambda\ip{\phi}{\psi},
+\end{equation}
+since the eigenvalues are real. Thus distinct eigenvalues imply orthogonality. Within a repeated eigenspace this identity gives no additional constraint. One must construct an orthonormal basis as above.
+
+\section{Equal-length star: a direct proof of completeness}
+\label{app:equal}
+\subsection{Separate common and contrasting edge directions}
+In the edge-index space $\mathbb C^3$, choose
+\begin{equation}
+ e^{(0)}=\frac{(1,1,1)}{\sqrt3},\qquad e^{(1)}=\frac{(1,-1,0)}{\sqrt2},\qquad
+ e^{(2)}=\frac{(1,1,-2)}{\sqrt6}.\label{eq:edge-directions}
+\end{equation}
+These vectors are orthonormal in the ordinary Euclidean inner product. Every graph function can be written almost everywhere as $H(x)=\sum_{r=0}^2\xi_r(x)e^{(r)}$, with
+\begin{equation}
+ \xi_0=\frac{H_1+H_2+H_3}{\sqrt3},\quad \xi_1=\frac{H_1-H_2}{\sqrt2},\quad
+ \xi_2=\frac{H_1+H_2-2H_3}{\sqrt6}.\label{eq:channels}
+\end{equation}
+This unitary change of edge coordinates preserves the norm:
+\begin{equation}
+ \norm{H}^2=\sum_{r=0}^2\int_0^L|\xi_r(x)|^2\dd x.
+\end{equation}
+The variable $x$ is still distance along an edge. Only the three-component description at a fixed distance has changed.
+
+\subsection{Transform the boundary conditions}
+For $U\in D(\Op)$, central continuity gives $\xi_1(0)=\xi_2(0)=0$, Kirchhoff gives $\xi_0'(0)=0$, and the leaf conditions give $\xi_r'(L)=0$ for every $r$. Conversely these transformed conditions imply all original conditions. The operator is therefore unitarily equivalent to one Neumann--Neumann interval operator and two Dirichlet--Neumann interval operators.
+
+The normalized Neumann--Neumann basis is
+\begin{equation}
+ L^{-1/2},\qquad\sqrt{2/L}\cos(n\pi x/L),\quad n\geq1,
+\end{equation}
+and the normalized Dirichlet--Neumann basis is
+\begin{equation}
+ \sqrt{2/L}\sin((n+\tfrac12)\pi x/L),\quad n\geq0.
+\end{equation}
+These are complete scalar Sturm--Liouville bases. Multiplying the first family by $e^{(0)}$ and the second by $e^{(1)},e^{(2)}$ gives the modes in \eqref{eq:equal-cosine}--\eqref{eq:equal-sine-two}, together with the constant mode in \eqref{eq:equal-zero}. Unitarity and scalar completeness prove graph completeness. The integer family is simple, the half-integer family is double, and there are no additional eigenvalues.
+
+\subsection{Check normalization and extract coefficients}
+The cosine integral is $L/2$ for $n\geq1$, so its graph norm squared is $(2/(3L))\cdot3L/2=1$. For the first sine mode it is $(1/L)(1+1)L/2=1$; for the second it is $(1/(3L))(1+1+4)L/2=1$. Their mutual inner product at a common frequency is proportional to $1-1+0=0$.
+
+For example, the coefficient of $\Phi_n^{(1)}$ is
+\begin{align}
+ \ip{\Phi_n^{(1)}}{H}
+ &=\frac1{\sqrt L}\int_0^LH_1(x)\sin(\kappa_nx)\dd x
+ -\frac1{\sqrt L}\int_0^LH_2(x)\sin(\kappa_nx)\dd x\\
+ &=d_n^{(1)}[H].
+\end{align}
+The remaining formulas follow by the same componentwise inner product. This calculation assumes neither identical edge data nor vertex conditions on arbitrary $H\in\HH$.
+
+\section{Projection, evolution and the meaning of convergence}
+\label{app:convergence}
+\subsection{Why projection gives a coefficient}
+For a finite orthonormal sum $H_N=\sum_{q=0}^Nh_q\phi_q$,
+\begin{equation}
+ \ip{\phi_p}{H_N}=\sum_{q=0}^Nh_q\ip{\phi_p}{\phi_q}=h_p,\qquad p\leq N.
+\end{equation}
+Continuity of the inner product under $L^2$ convergence gives the infinite coefficient formula. Completeness and Parseval give
+\begin{equation}
+ \left\|H-\sum_{q=0}^Nh_q\phi_q\right\|_{\HH}^2
+ =\sum_{q>N}|h_q|^2\longrightarrow0.\label{eq:l2-tail}
+\end{equation}
+This is an identity for exact coefficients, not a computed-residual statement or a maximum-error bound.
+
+\subsection{Solve amplitudes before summing them}
+For a finite sum, substituting $U_N(t)=\sum_{q=0}^Na_q(t)\phi_q$ into $U_{tt}+\Op U=0$ and projecting gives $a_q''+\lambda_qa_q=0$. For $q\geq1$, the initial values $a_q(0)=f_q$ and $a_q'(0)=g_q$ give $a_q(t)=f_q\cos(k_qt)+(g_q/k_q)\sin(k_qt)$. The factor $1/k_q$ makes the derivative of the sine contribution equal to $g_q$ at zero. At zero frequency, $a_0''=0$ gives $a_0=f_0+tg_0$. This derives every amplitude without division by zero.
+
+For the exact worked example, the trigonometric profiles are smooth and satisfy the vertex conditions, so the differentiations can also be verified directly. For the general series we use a precise weaker framework. If $f\in\VV$ and $g\in\HH$, the coefficient conditions are
+\begin{equation}
+ \sum_{q=0}^{\infty}(1+\lambda_q)|f_q|^2<\infty,\qquad
+ \sum_{q=0}^{\infty}|g_q|^2<\infty.
+\end{equation}
+Every positive mode conserves $|a_q'|^2+\lambda_q|a_q|^2$, and the zero mode has constant derivative $g_0$. Since $\lambda_1>0$, the energy also controls positive-mode displacement tails. Partial sums consequently converge uniformly on bounded time intervals in $\VV$, while their first time derivatives converge uniformly in $\HH$. The notation $C([0,\infty);\VV)$ means continuity in time with values in the space $\VV$. The superscript in $C^1$ additionally requires a continuous first time derivative in the space after the semicolon. Their limit lies in
+\begin{equation}
+ C([0,\infty);\VV)\cap C^1([0,\infty);\HH),
+\end{equation}
+and solves the equation weakly in the dual of $\VV$. Energy conservation gives uniqueness, with
+\begin{equation}
+ E(t)=\frac12\left(\norm{U_t(t)}^2+\mathfrak a(U(t),U(t))\right)
+ =\frac12\sum_{q=0}^{\infty}\left(|g_q|^2+\lambda_q|f_q|^2\right).\label{eq:energy}
+\end{equation}
+The derivative part of the energy does not control constant displacement, but its affine evolution is fixed by $f_0,g_0$.
+
+For $f\in D(\Op)$ and $g\in\VV$, the additional weighted sums give
+\begin{equation}
+ U\in C([0,\infty);D(\Op))\cap C^1([0,\infty);\VV)\cap C^2([0,\infty);\HH).
+\end{equation}
+The PDE then holds in $\HH$ and the spatial traces satisfy \eqref{eq:conditions}. Further regularity is needed for a pointwise classical interpretation.
+
+\subsection{Poisson solvability and domain convergence}
+Necessity of $F_0=0$ follows by integration or by projection onto the kernel. Suppose it holds and define $u_0=0$, $u_q=-F_q/\lambda_q$ for $q\geq1$. Then
+\begin{equation}
+ \sum_{q\geq1}|u_q|^2\leq\lambda_1^{-2}\sum_{q\geq1}|F_q|^2<\infty,\qquad
+ \sum_{q\geq1}\lambda_q^2|u_q|^2=\sum_{q\geq1}|F_q|^2<\infty.
+\end{equation}
+The spectral characterization of $D(\Op)$ puts $U$ in that domain. Both $U_N\to U$ and $\Op U_N\to-F$ in $\HH$, proving convergence in $\|U\|_{D(\Op)}^2=\norm{U}^2+\norm{\Op U}^2$. Any two solutions differ by an element of the kernel, hence by a graph-wide constant.
+
+For the mean-zero solution the exact tail identity is
+\begin{equation}
+ \norm{U-U_N}^2=\sum_{q>N}\frac{|F_q|^2}{\lambda_q^2},\qquad
+ U_N=-\sum_{q=1}^N\frac{F_q}{\lambda_q}\phi_q.\label{eq:poisson-tail}
+\end{equation}
+For a complete eigenvalue ordering this implies
+\begin{equation}
+ \norm{U-U_N}\leq\frac1{\lambda_{N+1}}
+ \left(\norm{F}^2-\sum_{q=1}^N|F_q|^2\right)^{1/2}.\label{eq:poisson-tail-bound}
+\end{equation}
+This is a theoretical $L^2$ inequality, not a numerical certificate or an $L^\infty$ estimate. It uses exact coefficients and a complete ordering including multiplicities.
+
+\subsection{What extra regularity permits}
+The notation $D(\Op^m)$ means that $H$ can be acted on by $\Op$ repeatedly $m$ times with all intervening domain requirements satisfied. For such an $H$, with $m$ a positive integer, the weighted identity is
+\begin{equation}
+ \sum_{q=0}^{\infty}\lambda_q^{2m}|h_q|^2=\norm{\Op^mH}^2.\label{eq:regularity-weights}
+\end{equation}
+Repeated operator-domain membership includes iterated vertex compatibility, not just interior smoothness. The identity supplies weighted $L^2$ control, but does not assert exponential decay for every smooth edgewise function. None of the preceding arguments requires universal convergence in a stronger norm.
+
+
+\section{Notation reference and a guide back to the definitions}
+\label{app:notation}
+This appendix is a reference map. Each symbol is introduced in the argument when it becomes necessary. The tables below help distinguish an index, a scalar, a graph function and a space of graph functions.
+
+\subsection{Geometry and edge solutions}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}
+\toprule Symbol & Meaning and point of introduction\\\midrule
+$\Gamma,V,E$ & Graph, vertex set and edge set in \eqref{eq:graph}.\\
+$v_0,v_j,e_j$ & Centre, leaf $j$ and edge $j$. A vertex $v_j$ is not the function $w_j(x)$.\\
+$j$ & Edge index, always one of $1,2,3$.\\
+$L_j,\LL,L$ & Individual length, total length, and common length only in the equal-length case. See \eqref{eq:total-length}.\\
+$x,t$ & Local edge distance and time. A prime differentiates in $x$. A $t$ subscript differentiates in time.\\
+$U=(u_j)$ & Whole graph field. For waves it depends on both $x$ and $t$.\\
+$W=(w_j)$ & One spatial mode shape before normalization, as in \eqref{eq:edge-solution}.\\
+$A_j,B_j,B$ & Edge sine and cosine coefficients. The common centre value is $B=B_1=B_2=B_3$. These scalars are not the operator $\Op$.\\
+$k,\lambda$ & Frequency parameter and eigenvalue of $\Op=-\Delta$, with $\lambda=k^2$. The corresponding $\Delta$ eigenvalue is $-\lambda$.\\
+$c_j,s_j$ & Endpoint factors $\cos(kL_j)$ and $\sin(kL_j)$ in \eqref{eq:leaf-algebra}. These differ from the family coordinate $c_n[H]$.\\
+$X,M(k),\mathcal S(k)$ & Six edge coefficients, their vertex matrix, and its scalar determinant. See \eqref{eq:matrix-system}--\eqref{eq:secular}.\\
+$I(k),r(k)$ & Participating edges with zero endpoint cosine and their number in \eqref{eq:participating}.\\
+\bottomrule\end{tabularx}\end{center}
+
+\subsection{Function size, normalization and spectral coordinates}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}
+\toprule Symbol & Meaning and point of introduction\\\midrule
+$H=(H_j),F=(F_j)$ & Generic graph function and, in Poisson, prescribed source. These are functions, not function spaces.\\
+$\HH$ & Space of square-integrable graph functions in \eqref{eq:hilbert-space}. The calligraphic font distinguishes it from $H$.\\
+$\langle F,G\rangle_\Gamma$ & Graph inner product in \eqref{eq:inner-product}. It is conjugate-linear in $F$ and linear in $G$.\\
+$\|H\|_{\HH},\|H\|_{\HH}^2$ & Graph norm and its square. The integral in \eqref{eq:graph-norm} is the square.\\
+$\psi_k,N_k,\phi_k$ & Unnormalized regular shape, its positive norm, and normalized shape $\phi_k=\psi_k/N_k$. See \eqref{eq:regular-normalized}.\\
+$\phi_0$ & Normalized constant eigenfunction. Its eigenvalue is zero, but the function is not zero.\\
+$q,p$ & Global mode indices, beginning at zero and counting every independent mode at a repeated eigenvalue.\\
+$\phi_q,\phi_{q,j}$ & Whole normalized mode $q$ and its component on edge $j$.\\
+$\lambda_q,k_q$ & Eigenvalue and positive frequency of mode $q$, with $k_q=\sqrt{\lambda_q}$ for $q\geq1$.\\
+$h_q$ & Scalar projection coordinate $\langle\phi_q,H\rangle_\Gamma$ from \eqref{eq:projection}. The component function is $h_q\phi_q$.\\
+$n,r$ & Within-family frequency index and sine-direction index $r=1,2$. They are distinct from the edge index $j$.\\
+$\eta_n,\kappa_n$ & Integer and half-integer frequencies for equal lengths.\\
+$\Phi_n^c,\Phi_n^{(r)}$ & Normalized equal-length modes. The superscripts name families or directions and are not powers.\\
+$h_0[H],c_n[H],d_n^{(r)}[H]$ & Equal-length projection coordinates in \eqref{eq:equal-hzero}--\eqref{eq:equal-dtwo}. The brackets name the input function.\\
+\bottomrule\end{tabularx}\end{center}
+
+\subsection{Evolution, stationary problems and proof notation}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}
+\toprule Symbol & Meaning and point of introduction\\\midrule
+$f,g$ & Prescribed initial displacement and velocity.\\
+$f_q,g_q,a_q(t)$ & Fixed initial projection coordinates and the evolving amplitude of mode $q$. See \eqref{eq:initial-coefficients}--\eqref{eq:amplitude-ode}.\\
+$F_q,a_0$ & Source coordinate and the freely chosen constant-mode coefficient in \eqref{eq:poisson-solution}.\\
+$\Op,D(\Op)$ & Nonnegative graph Laplacian and its domain in \eqref{eq:operator}. The operator acts on functions.\\
+$H^1,H^2$ & Sobolev regularity classes explained before \eqref{eq:weak-derivative}. The superscript here gives the number of square-integrable weak derivatives.\\
+$\VV$ & Form domain in \eqref{eq:form-space}. This calligraphic space is not the vertex set $V$.\\
+$\mathfrak a(U,Z)$ & Derivative energy form in \eqref{eq:form}. It is not an inner product on $\VV$ because constants have zero derivative.\\
+$Z=(z_j),T$ & Test function and auxiliary self-adjoint operator in Appendix~\ref{app:operator}.\\
+$I,(\Op+I)^{-1}$ & Identity operator and shifted inverse, called the resolvent. The unadorned $I$ is not $I(k)$.\\
+$R(k),D_{4j}$ & Reduced coefficient matrix and determinant minors in Appendix~\ref{app:determinant}.\\
+$\mathcal A_k,(a,b)_L$ & Allowed exceptional amplitude vectors and their length-weighted inner product in \eqref{eq:weighted-inner}. This vector space is not the graph operator $\Op$.\\
+$a^{(r)},P,Q$ & Exceptional amplitude basis vectors and their normalization factors in Appendix~\ref{app:normalization}.\\
+$e^{(r)},\xi_r$ & Fixed edge-index directions and scalar channel functions in Appendix~\ref{app:equal}. The new letter $\xi$ distinguishes these channels from the test components $z_j$ in Appendix~\ref{app:operator}.\\
+$H_N,U_N$ & Finite partial sums used to state the convergence of the infinite expansions. $N$ counts retained basis functions.\\
+$C,C^1,C^2$ & Continuous time dependence and continuous first or second time derivatives, with values in the indicated space.\\
+$E(t),\mu,m$ & Wave energy, a resolvent eigenvalue, and a positive integer specifying an operator power. These are introduced only in the relevant appendix proof.\\
+\bottomrule\end{tabularx}\end{center}
+
+\clearpage
+\section{Tadpole derivations, completeness and solution checks}
+\label{app:tp-proof}
+This appendix supplies the algebra and functional-analysis steps behind Section~\ref{sec:tadpole}. Throughout it, $\Gamma$ is the tadpole, $x\in[0,L_1]$ belongs to the tail, $s\in[0,L_2]$ to the loop, and $\HH$ has the inner product \eqref{eq:tp-inner}. The spatial conditions are exactly \eqref{eq:tp-conditions}.
+
+\subsection{The operator and the meaning of completeness}
+Take the form space
+\begin{equation}
+ \VV=\left\{U\in H^1(0,L_1)\oplus H^1(0,L_2):
+ u_1(L_1)=u_2(0)=u_2(L_2)\right\}.
+ \label{eq:tp-form-domain}
+\end{equation}
+Here $H^1$ means a function and its first weak derivative are square-integrable. In one dimension its endpoint values have a continuous representative. Thus the equalities in \eqref{eq:tp-form-domain} make sense. Endpoint derivative conditions are not imposed on this weaker space. They need not exist for every member.
+
+Define
+\begin{equation}
+ \mathfrak a(U,Z)=\int_0^{L_1}\overline{u_1'}z_1'\dd x+
+ \int_0^{L_2}\overline{u_2'}z_2'\dd s,
+ \qquad
+ \|U\|_{\VV}^2=\norm{U}^2+\mathfrak a(U,U).
+ \label{eq:tp-form}
+\end{equation}
+This is the sum of the two edge $H^1$ norms. The endpoint equalities define a closed subspace, so the form is closed and densely defined. The derivative term alone is not a norm because a constant has zero derivative.
+
+The associated nonnegative self-adjoint operator acts as $\Op U=(-u_1'',-u_2'')$. To identify its domain, test first with functions supported inside one edge. The weak equation gives second derivatives in $L^2$, hence edgewise $H^2$ regularity. Integration by parts then leaves the boundary expression
+\begin{equation}
+ \overline{u_1(0)}z_1'(0)+
+ \overline{U(v_2)}\bigl[-z_1'(L_1)+z_2'(0)-z_2'(L_2)\bigr].
+ \label{eq:tp-form-boundary}
+\end{equation}
+The leaf value and the common junction value of the test function $U\in\VV$ are independently selectable. Vanishing of \eqref{eq:tp-form-boundary} for every such $U$ forces the Neumann and Kirchhoff conditions on $Z$. Conversely those conditions cancel the expression. The operator domain is therefore exactly the edgewise $H^2$ functions satisfying \eqref{eq:tp-conditions}, with no additional derivative periodicity.
+
+Compact embedding of $H^1$ into $L^2$ on the two finite intervals makes the resolvent compact, by the same argument as Appendix~\ref{app:operator}. The compact self-adjoint spectral theorem then gives a complete orthonormal eigenbasis \cite{BerkolaikoKuchment2013,Axler2020}. This is the operator-theoretic guarantee used here. The direct substitutions below identify the entire spectrum of that operator.
+
+For $U\in D(\Op)$ the integration-by-parts identity is
+\begin{equation}
+ \ip{U}{\Op U}=\mathfrak a(U,U)\geq0.
+ \label{eq:tp-nonnegative}
+\end{equation}
+If $\Op U=0$, both derivatives vanish. Continuity makes the two constants equal, so the kernel is one-dimensional. This also excludes negative eigenvalues.
+
+\subsection{Expand the determinant without dividing by trigonometric factors}
+For this algebra only, abbreviate
+\begin{equation}
+ a=kL_1,\qquad b=kL_2/2.
+ \label{eq:tp-phase-abbrev}
+\end{equation}
+These are dimensionless phases, not temporal amplitudes. Expanding the first row of \eqref{eq:tp-matrix} gives
+\begin{align}
+ \det M_{\mathrm{tp}}(k)
+ &=\det\begin{pmatrix}
+ \cos a&0&-1\\0&\sin(2b)&\cos(2b)-1\\
+ \sin a&1-\cos(2b)&\sin(2b)
+ \end{pmatrix}\notag\\
+ &=\cos a\bigl[\sin^2(2b)+(1-\cos(2b))^2\bigr]
+ +\sin a\sin(2b)\notag\\
+ &=4\cos a\sin^2 b+2\sin a\sin b\cos b\notag\\
+ &=2\sin b\,[\sin a\cos b+2\cos a\sin b].
+ \label{eq:tp-det-proof}
+\end{align}
+This proves \eqref{eq:tp-det}. The calculation used identities valid at all phases, including vanishing endpoint sines and cosines. At $k=0$ this determinant has an order-two zero, but \eqref{eq:tp-nonnegative} shows a one-dimensional physical kernel. The positive-$k$ coefficient representation degenerates there, so determinant order at zero is not used to count physical zero modes.
+
+\subsection{Prove the reflection split preserves all conditions}
+Define $\mathcal R U=(u_1,u_2(L_2-s))$. Reversing the loop preserves its $L^2$ integral, so $\mathcal R$ is unitary, and $\mathcal R^2=I$. It preserves the Neumann condition and the common junction value. Its loop derivatives at the endpoints are $-u_2'(L_2)$ and $-u_2'(0)$, whose difference is unchanged. It therefore preserves Kirchhoff balance and the operator domain. Since a second derivative is unchanged by coordinate reversal, $\mathcal R\Op=\Op\mathcal R$ on that domain.
+
+Every graph function has the orthogonal decomposition
+\begin{equation}
+ U^+=\left(u_1,\frac{u_2(s)+u_2(L_2-s)}2\right),\qquad
+ U^-=\left(0,\frac{u_2(s)-u_2(L_2-s)}2\right),
+ \qquad U=U^++U^-.
+ \label{eq:tp-full-reflection}
+\end{equation}
+One has $\mathcal R U^+=U^+$ and $\mathcal R U^-=-U^-$. Their inner product vanishes: on the loop its integrand changes sign under $s\mapsto L_2-s$, and the tail contribution is zero. If $U$ is an eigenfunction, each nonzero part in \eqref{eq:tp-full-reflection} is an eigenfunction at the same eigenvalue.
+
+For the antisymmetric part, its zero tail and continuity impose loop Dirichlet values. The only positive-frequency possibilities are $\sin(ms\pi/L_2)$. Flux \eqref{eq:tp-loop-flux-check} forces $m$ even, so \eqref{eq:tp-loop-modes} gives all such modes. Each has one amplitude.
+
+For the symmetric part, a centred sine changes sign under reflection and a centred cosine does not. The general positive-frequency loop solution is therefore the centred cosine in \eqref{eq:tp-sym-shape}. The tail has the single Neumann cosine. Their two amplitudes satisfy \eqref{eq:tp-sym-system}. This $2\times2$ matrix cannot have rank zero because $\sin(kL_1)$ and $\cos(kL_1)$ cannot both vanish. At its determinant zeros the rank is exactly one, giving one symmetric direction.
+
+Thus every positive eigenspace is the orthogonal sum of the applicable loop and symmetric directions already listed. The complete eigenbasis supplied by the operator theorem contains no additional type of eigenfunction. Conversely each displayed mode satisfies the operator domain and eigen-equation. This proves exhaustiveness and completeness of the listed families.
+
+\subsection{Recover exceptional roots and their multiplicities}
+In terms of \eqref{eq:tp-phase-abbrev}, the symmetric equations are $C\cos a=D\cos b$ and $C\sin a+2D\sin b=0$. At a root, exactly one cosine cannot vanish: if $\cos a=0$, the secular equation forces $\cos b=0$, and conversely. If neither vanishes, $(C,D)=(\cos b,\cos a)$ solves the equations. If both vanish, $(C,D)=(2\sin b,-\sin a)$ solves them and is nonzero. This proves \eqref{eq:tp-sym-amplitudes}.
+
+To check simplicity within the symmetric family, away from cosine zeros write
+\begin{equation}
+ \mathcal S_{\mathrm{tp}}(k)=\cos(kL_1)\cos(kL_2/2)
+ \left[\tan(kL_1)+2\tan(kL_2/2)\right].
+ \label{eq:tp-root-factor}
+\end{equation}
+At a zero, the derivative of the bracket is
+\begin{equation}
+ L_1\sec^2(kL_1)+L_2\sec^2(kL_2/2)>0.
+ \label{eq:tp-root-monotone}
+\end{equation}
+The cosine product is nonzero, so the root is simple. At a both-cosines-zero root, direct differentiation instead gives
+\begin{equation}
+ \mathcal S_{\mathrm{tp}}'(k)=
+ -(2L_1+L_2/2)\sin(kL_1)\sin(kL_2/2)\ne0.
+ \label{eq:tp-exceptional-simple}
+\end{equation}
+At $k_n=2\pi n/L_2$, the first factor in \eqref{eq:tp-det} vanishes simply. The second vanishes exactly when $\sin(k_nL_1)=0$. Reflection supplies two orthogonal directions precisely then. Every other positive eigenvalue is simple. The order of the factored positive root agrees with this eigenspace count, but the count has been proved using actual functions.
+
+\subsection{Evaluate the normalization integrals}
+Using $\cos^2 y=(1+\cos(2y))/2$,
+\begin{align}
+ \int_0^{L_1}\cos^2(kx)\dd x
+ &=\left[\frac x2+\frac{\sin(2kx)}{4k}\right]_0^{L_1}
+ =\frac{L_1}{2}+\frac{\sin(2kL_1)}{4k},\label{eq:tp-tail-integral}\\
+ \int_0^{L_2}\cos^2\bigl(k(s-L_2/2)\bigr)\dd s
+ &=\int_{-L_2/2}^{L_2/2}\cos^2(ky)\dd y\notag\\
+ &=\frac{L_2}{2}+\frac{\sin(kL_2)}{2k}.
+ \label{eq:tp-loop-integral}
+\end{align}
+The variable $y$ is only the shifted integration coordinate in this calculation. Multiplying these integrals by $C^2,D^2$ and adding proves \eqref{eq:tp-sym-norm}. Each integral is positive, so the norm is positive for a nonzero amplitude pair. At a both-cosines-zero root, the second choice in \eqref{eq:tp-sym-amplitudes} has $C^2=4$, $D^2=1$ and
+\begin{equation}
+ N_k^2=2L_1+L_2/2.
+ \label{eq:tp-exceptional-norm}
+\end{equation}
+For loop modes, $\sin(2k_nL_2)=0$, so $\int_0^{L_2}\sin^2(k_ns)\dd s=L_2/2$. An antisymmetric loop function is orthogonal to every symmetric loop function by \eqref{eq:tp-full-reflection}, including at coincident eigenvalues. The tail component of a loop mode vanishes. These observations justify both the normalization and orthogonality used in the projection formulas.
+
+\subsection{Check the explicit length specialization}
+Set $L_1=L$, $L_2=2L$. Then $\mathcal S_{\mathrm{tp}}=3\sin(kL)\cos(kL)$. Its positive roots are exactly the integer and half-integer frequencies in Section~\ref{subsec:tp-explicit}. The loop roots are the integer frequencies.
+
+For $\Phi_n^{\mathrm{int}}$, the tail value at the attachment and both loop endpoint values are $\sqrt{2/(3L)}(-1)^n$. All three outgoing derivatives there vanish. Its squared norm is
+\begin{equation}
+ \frac2{3L}\left(\frac L2+L\right)=1.
+ \label{eq:tp-int-norm-check}
+\end{equation}
+For $\Phi_n^{\mathrm{loop}}$, endpoint values vanish and the loop endpoint derivatives agree. Its squared norm is $L/L=1$.
+
+For the unnormalized half-integer pair $(2\cos(\kappa_nx),-\cos(\kappa_n(s-L)))$, every junction value vanishes because $\cos(\kappa_nL)=0$. The tail outgoing derivative is $2\kappa_n\sin(\kappa_nL)$, whereas the two loop derivatives together contribute $-2\kappa_n\sin(\kappa_nL)$. The free-end derivative is zero. Its squared norm is
+\begin{equation}
+ 4\frac L2+L=3L,
+ \label{eq:tp-half-norm-check}
+\end{equation}
+proving the normalization and sign in \eqref{eq:tp-explicit-half}. Reflection orthogonality separates the loop mode from the integer mode at their shared eigenvalue. Distinct frequencies are orthogonal by self-adjointness, as in Appendix~\ref{app:normalization}.
+
+\subsection{Meaning of wave convergence and the worked checks}
+Expand $f$ and $g$ in the complete tadpole basis. Finite-energy data are exactly $f\in\VV$ and $g\in\HH$. Their coordinates satisfy
+\begin{equation}
+ \sum_{q=0}^{\infty}(1+\lambda_q)|f_q|^2<\infty,
+ \qquad \sum_{q=0}^{\infty}|g_q|^2<\infty.
+ \label{eq:tp-energy-data}
+\end{equation}
+For each fixed $T>0$, the partial sums of \eqref{eq:tp-wave-global} converge in $C([0,T];\VV)$ and their first time derivatives converge in $C([0,T];\HH)$. The limit solves the equation weakly in the dual of $\VV$. The notation $C([0,T];\VV)$ means continuous dependence on time with values in the space $\VV$. Conservation of modal energy gives uniqueness. Boundary derivatives are not asserted pointwise for an arbitrary energy solution.
+
+For $f\in D(\Op)$ and $g\in\VV$, the weighted sums give
+\begin{equation}
+ U\in C([0,T];D(\Op))\cap C^1([0,T];\VV)\cap C^2([0,T];\HH).
+ \label{eq:tp-strong-wave}
+\end{equation}
+The equation then holds in $\HH$ and the spatial traces satisfy \eqref{eq:tp-conditions}. Further assumptions are needed for a fully pointwise classical interpretation. These statements follow by the same exact modal energy/tail argument as Appendix~\ref{app:convergence}, with \eqref{eq:tp-form-domain} as the form space. They do not assume an exponential coefficient-decay rate.
+
+For the finite example \eqref{eq:tp-worked-u1}--\eqref{eq:tp-worked-u2}, all functions are smooth, so direct pointwise verification is available. At the attachment,
+\begin{equation}
+ u_1(L,t)=u_2(0,t)=u_2(2L,t)=-\cos(\pi t/L).
+ \label{eq:tp-worked-junction}
+\end{equation}
+The integer-frequency loop sine contributes the same derivative at both ends and so cancels in their difference. The other integer-frequency derivatives vanish there. The remaining endpoint derivatives give
+\begin{equation}
+ -u_1'(L,t)=\frac\pi L\cos\left(\frac{\pi t}{2L}\right),\qquad
+ u_2'(0,t)-u_2'(2L,t)=-\frac\pi L\cos\left(\frac{\pi t}{2L}\right).
+ \label{eq:tp-worked-flux}
+\end{equation}
+Thus Kirchhoff holds identically. The tail derivative at zero vanishes because both tail terms are cosines. Initial time derivatives vanish because both time factors are cosines. Twice differentiating each product gives the edge wave equation with no residual.
+
+Orthonormality gives $\norm{f}^2=L+3L/2+3L=11L/2$. With $g=0$, the exact initial derivative energy is
+\begin{equation}
+ \sum_{e=1}^2\int|f_e'|^2
+ =\left(\frac\pi L\right)^2\left(L+\frac{3L}{2}\right)
+ +\left(\frac\pi{2L}\right)^2(3L)
+ =\frac{13\pi^2}{4L}.
+ \label{eq:tp-worked-energy-proof}
+\end{equation}
+The factor $1/2$ in the wave energy proves \eqref{eq:tp-worked-checks}. These exact checks are complementary: endpoint checks test the graph coupling, coefficient norms test the representation, and energy tests its time evolution.
+
+\clearpage
+\section{Tadpole notation and how to read the two length regimes}
+\label{app:tp-notation}
+The star's notation reference is Appendix~\ref{app:notation}. The symbols below concern Section~\ref{sec:tadpole} and Appendix~\ref{app:tp-proof}. Common concepts retain their earlier meanings, while graph-dependent spaces and lengths now refer to the tadpole.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}X@{}}
+\toprule
+Symbol & Meaning and point of introduction\\
+\midrule
+$v_1,v_2,e_1,e_2$ & Free vertex, attachment vertex, straight tail and circular self-loop.\\
+$L_1,L_2,R$ & Tail length, full loop circumference and radius $L_2/(2\pi)$. They are arbitrary until \eqref{eq:tp-length-specialization}.\\
+$x,s,t$ & Tail distance, loop arc length and time. These are not interchangeable planar coordinates.\\
+$\gamma_1,\gamma_2$ & Geometric embeddings in \eqref{eq:tp-embedding}, not eigenfunctions or wave profiles.\\
+$\Gamma,\HH,\Op$ & Tadpole graph, two-component $L^2$ space \eqref{eq:tp-inner}, and its Kirchhoff--Neumann operator $-\Delta$.\\
+$W=(w_1,w_2)$ & A spatial eigenmode before choosing its normalization.\\
+$A_j,B_j,X$ & Edge sine/cosine coefficients and their column in \eqref{eq:tp-edge-ansatz}--\eqref{eq:tp-matrix}. The $A_j$ are not the operator $\Op$.\\
+$M_{\mathrm{tp}},\mathcal S_{\mathrm{tp}}$ & Full vertex matrix and symmetric secular factor \eqref{eq:tp-matrix}--\eqref{eq:tp-secular}.\\
+$k_n$ & Explicit loop frequency $2\pi n/L_2$, $n\geq1$.\\
+$\mathcal K_{\mathrm{sym}}$ & Set of positive roots of the symmetric factor. A member $k$ is a frequency, not a mode index.\\
+$C,D,N_k$ & Real symmetric-mode amplitudes and the positive graph norm in \eqref{eq:tp-sym-amplitudes}--\eqref{eq:tp-sym-norm}.\\
+$\Psi_n^{\mathrm{loop}},\Psi_k^{\mathrm{sym}}$ & Normalized general-length modes. Superscripts label families, not powers.\\
+$\phi_0$ & Normalized constant mode, with eigenvalue zero.\\
+$H,h_0[H],b_n[H],c_k[H]$ & Generic input function and its constant, loop and symmetric projection coordinates.\\
+$L,\eta_n,\kappa_n$ & Only in the explicit specialization: $L_1=L$, $L_2=2L$, $\eta_n=n\pi/L$, $\kappa_n=(n+1/2)\pi/L$.\\
+$\Phi_n^{\mathrm{loop}},\Phi_n^{\mathrm{int}},\Phi_n^{\mathrm{half}}$ & Explicit normalized modes under that length relation. The integer and loop families share each positive integer-frequency eigenvalue.\\
+$q,\phi_q,\lambda_q$ & Global basis index counting multiplicity, normalized tadpole basis function and its eigenvalue.\\
+$f,g,f_q,g_q,a_q(t)$ & Initial displacement/velocity, their fixed projection coordinates, and the evolving scalar amplitude.\\
+$\VV$ & Continuous edgewise $H^1$ form space \eqref{eq:tp-form-domain}. Derivative conditions belong to the stronger operator domain.\\
+$a,b,\mathcal R,U^\pm$ & Appendix-only phase abbreviations \eqref{eq:tp-phase-abbrev}, loop reflection and its even/odd components \eqref{eq:tp-full-reflection}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+No approximate eigenfrequency or PDE discretization is introduced. The figures use $L=1$ only to fix display scale. The general spectrum is exact through its root equation and recovered functions. The specialization supplies an additional elementary closed-form benchmark and does not replace the arbitrary-length analysis.
+
+\clearpage
+\setlength{\parskip}{0.2em}
+\section{Pumpkin derivations, exceptional spaces and completeness}
+\label{app:pk-proof}
+This appendix proves the claims in Section~\ref{sec:pumpkin}. Coordinates, endpoint signs and the inner product are \eqref{eq:pk-inner}--\eqref{eq:pk-conditions}. The even and odd labels always mean simultaneous midpoint reflection \eqref{eq:pk-reflection}.
+
+\subsection{The operator, its zero mode and the spectral theorem}
+For arbitrary lengths take
+\begin{equation}
+ \VV=\left\{U\in\bigoplus_{j=1}^3H^1(0,L_j):
+ u_1(0)=u_2(0)=u_3(0),\quad u_1(L_1)=u_2(L_2)=u_3(L_3)\right\}.
+ \label{eq:pk-form-domain}
+\end{equation}
+Use the form $\mathfrak a(U,Z)=\sum_j\int_0^{L_j}\overline{u_j'}z_j'\dd x$. The space is closed in the sum of edge $H^1$ norms because the endpoint traces are continuous maps. It is dense in $\HH$, since edgewise smooth functions with support inside the edges belong to it and are dense in $L^2$. Thus the nonnegative form is closed and densely defined. The form representation argument in Appendix~\ref{app:operator} applies \cite{BerkolaikoKuchment2013}.
+
+Testing inside each edge identifies the associated operator as $-d^2/dx^2$ with edgewise $H^2$ regularity. The boundary term when integrating $\ip{U}{\Op Z}$ by parts is
+\begin{equation}
+ \overline{U(v_0)}\sum_j z_j'(0)
+ -\overline{U(v_1)}\sum_j z_j'(L_j).
+ \label{eq:pk-boundary-form}
+\end{equation}
+The two common values of $U\in\VV$ can be selected independently, for example by taking on each edge the affine function joining those values. Vanishing of \eqref{eq:pk-boundary-form} for every $U$ imposes exactly the two Kirchhoff sums. Conversely those sums make it vanish. This proves the stated self-adjoint operator domain, rather than only its symmetry.
+
+Compact embedding of these three finite-interval $H^1$ spaces in $\HH$ makes $(\Op+I)^{-1}$ compact. The compact self-adjoint spectral theorem \cite[Section 10D]{Axler2020} gives a complete orthonormal eigenbasis for the resolvent and hence for $\Op$. At $\lambda=0$, $\mathfrak a(W,W)=0$ implies $w_j'=0$ on every edge. Continuity identifies the constants. Their squared graph norm is $\LL$ times their common squared absolute value, giving \eqref{eq:pk-zero}. No independent zero mode can be assigned to a cycle.
+
+\subsection{Derive the full vertex matrix without division}
+For $k>0$, solve the edge equation first:
+\begin{equation}
+ w_j(x)=A_j\sin(kx)+B_j\cos(kx),\qquad
+ X=(A_1,B_1,A_2,B_2,A_3,B_3)^{\mathsf T}.
+ \label{eq:pk-ansatz}
+\end{equation}
+For this matrix only write $s_j=\sin(kL_j)$ and $c_j=\cos(kL_j)$. The two left continuity equations are $B_1-B_2=0$ and $B_1-B_3=0$. Right continuity gives
+$A_1s_1+B_1c_1-A_2s_2-B_2c_2=0$ and the corresponding equation with edge $3$. Left Kirchhoff, after dividing by the nonzero $k$, is $A_1+A_2+A_3=0$. Right Kirchhoff is $\sum_j(A_jc_j-B_js_j)=0$. Together they give
+\begin{equation}
+ M_{\mathrm{pk}}(k)X=0,\qquad
+ M_{\mathrm{pk}}(k)=\begin{pmatrix}
+ 0&1&0&-1&0&0\\
+ 0&1&0&0&0&-1\\
+ s_1&c_1&-s_2&-c_2&0&0\\
+ s_1&c_1&0&0&-s_3&-c_3\\
+ 1&0&1&0&1&0\\
+ c_1&-s_1&c_2&-s_2&c_3&-s_3
+ \end{pmatrix}.
+ \label{eq:pk-full-matrix}
+\end{equation}
+This follows the edge-solution/vertex-constraint construction \cite[Sections 2--3]{Brio2022}. The endpoint sum at $v_1$ was multiplied by $-1$, which does not change its zero set. Each distinct edge retains its own two columns. The nullspace dimension is exactly the eigenspace dimension because sine and cosine are linearly independent on every positive-length edge at $k>0$. At $k=0$ sine vanishes identically, so this coefficient representation is not faithful. The zero mode must instead be obtained as above.
+
+\subsection{Prove the equal-length coordinate reduction is an equivalence}
+The vectors \eqref{eq:pk-directions} are orthonormal and span $\mathbb C^3$. Thus every $W$ has exactly one representation $W=\sum_r\xi_re^{(r)}$ and
+\begin{equation}
+ \norm{W}^2=\sum_{r=0}^2\int_0^L|\xi_r(x)|^2\dd x.
+ \label{eq:pk-unitary}
+\end{equation}
+At an endpoint, continuity means $W$ is proportional to $(1,1,1)$, which is equivalent to $\xi_1=\xi_2=0$ there. The derivative sum equals $\sqrt3\xi_0'$, since the contrast directions have zero component sum. Therefore Kirchhoff is equivalent to $\xi_0'=0$. This proves both implications in \eqref{eq:pk-channel-conditions}.
+
+For the common channel a positive-frequency solution is $a\sin(kx)+b\cos(kx)$. Its derivative at zero is $ka$, so $a=0$. Its derivative at $L$ is $-kb\sin(kL)$, hence a nonzero solution needs $\sin(kL)=0$. For each contrast channel the value at zero forces $b=0$, and the value at $L$ gives the same positive roots. These are precisely $k=n\pi/L$, $n\geq1$. At zero frequency only the constant common channel survives. At each positive root there is one free amplitude per channel, so multiplicity is exactly three.
+
+For $n,m\geq1$ the scalar integrals are
+\begin{equation}
+ \int_0^L\cos(k_nx)\cos(k_mx)\dd x=\frac L2\delta_{nm},\qquad
+ \int_0^L\sin(k_nx)\sin(k_mx)\dd x=\frac L2\delta_{nm}.
+ \label{eq:pk-trig-orthogonality}
+\end{equation}
+Here $\delta_{nm}$ is $1$ for equal indices and $0$ otherwise. Multiplying the normalized scalar cosine family by $e^{(0)}$ and the sine family by $e^{(1)},e^{(2)}$ gives \eqref{eq:pk-equal-basis}. Different edge directions have zero dot product, so their graph inner product vanishes regardless of the scalar integrals. The constant is orthogonal to the positive cosine family because each such cosine has integral zero. It is orthogonal to contrasts by their edge sums. Completeness follows from completeness of the scalar cosine basis, including its constant, and the two scalar sine bases, together with the unitary identity \eqref{eq:pk-unitary}.
+
+\subsection{Reflection and the two division-free factors}
+For arbitrary lengths, substitution $x\mapsto L_j-x$ preserves each edge integral, so $\mathcal R$ is unitary. Also $\mathcal R^2=I$. The common left and right values exchange. For derivatives,
+$(\mathcal R U)_j'(0)=-u_j'(L_j)$ and
+$(\mathcal R U)_j'(L_j)=-u_j'(0)$, so both zero sums remain zero. Second derivatives reflect without a sign. Thus $\mathcal R$ preserves $D(\Op)$ and commutes with $\Op$.
+
+If $P$ is even and $Q$ odd then
+$\ip{P}{Q}=\ip{\mathcal RP}{\mathcal RQ}=-\ip{P}{Q}$, hence the inner product is zero. Every eigenfunction splits as $W=W^++W^-$, and each nonzero part is still an eigenfunction at the same eigenvalue. Consequently the even and odd classification cannot omit a mode. This specializes the established three-mandarin symmetry argument \cite[Section 6.1]{Berkolaiko2017} to our real amplitudes.
+
+In centred coordinates $y_j=x-L_j/2$, the general even solution of the edge ODE is $D_j\cos(ky_j)$ and the odd solution is $E_j\sin(ky_j)$. Evaluating values and slopes at both ends gives \eqref{eq:pk-parity-systems}. More explicitly, at the left end the even derivative is $kD_j\sin \theta_j$ and the odd derivative is $kE_j\cos \theta_j$. At the right end these are respectively $-kD_j\sin \theta_j$ and $kE_j\cos \theta_j$. Thus each parity needs only one of the two Kirchhoff equations.
+
+The two amplitude systems have coefficient matrices
+\begin{equation}
+ \begin{pmatrix}
+ \cos \theta_1&0&0&-1\\0&\cos \theta_2&0&-1\\0&0&\cos \theta_3&-1\\
+ \sin \theta_1&\sin \theta_2&\sin \theta_3&0
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ \sin \theta_1&0&0&-1\\0&\sin \theta_2&0&-1\\0&0&\sin \theta_3&-1\\
+ \cos \theta_1&\cos \theta_2&\cos \theta_3&0
+ \end{pmatrix}.
+ \label{eq:pk-parity-matrices}
+\end{equation}
+The columns correspond to $(D_1,D_2,D_3,a)$ and $(E_1,E_2,E_3,b)$. Expanding each determinant gives exactly $F_+$ and $F_-$, respectively. For example the first gives
+$\sin \theta_1\cos \theta_2\cos \theta_3+\cos \theta_1\sin \theta_2\cos \theta_3+\cos \theta_1\cos \theta_2\sin \theta_3$.
+This derivation divides by no trigonometric factor. A nonzero kernel vector cannot have all three edge amplitudes zero, since the first three equations would also force the common value to zero. Matrix singularity is therefore equivalent to a genuine mode in that parity.
+
+At equal lengths, writing $\theta=kL/2$ yields $F_+=3\sin\theta\cos^2\theta$ and $F_-=3\cos\theta\sin^2\theta$. Their positive root union is $kL=n\pi$. If $n$ is even the even regular family contributes one direction and the odd exceptional family contributes two. If $n$ is odd the even exceptional family contributes two and the odd regular family contributes one. This is a second check on the threefold multiplicity. At $k=0$ the same root factors must not be used to infer the physical multiplicity.
+
+\subsection{Exceptional spaces and an explicit orthonormalization}
+If a cosine vanishes in the even system, its equation forces $a=0$. Every nonvanishing cosine then forces its amplitude to zero. The remaining constraint has coefficients $\sin \theta_j=\pm1$. Its rank is one, giving exactly $|Z_+|-1$ free amplitudes. Replacing cosine by sine and sine by cosine proves the odd statement. When no denominator vanishes, the common value determines every amplitude, so a root has one direction in that parity.
+
+For completeness, the regular scalar equations are locally strictly monotone between their poles:
+\begin{equation}
+ \frac{d}{dk}\sum_j\tan(kL_j/2)=\sum_j\frac{L_j}{2}\sec^2(kL_j/2)>0,
+ \quad
+ \frac{d}{dk}\sum_j\cot(kL_j/2)=-\sum_j\frac{L_j}{2}\csc^2(kL_j/2)<0.
+ \label{eq:pk-local-monotonicity}
+\end{equation}
+This establishes simplicity of a regular root within its parity equation. It does not remove the need to check singular frequencies or the other parity. Nor does it certify coverage of a future numerical search.
+
+Here is an exact way to construct normalized exceptional functions, including unequal lengths. For the even case put $t_j=\sin \theta_j$ on $Z_+$ and use the edge shape $\cos(ky_j)$. For the odd case put $t_j=\cos \theta_j$ on $Z_-$ and use $\sin(ky_j)$. In either case $t_j=\pm1$ on the participating edges. If two indices $p,q$ participate, choose amplitudes $d_p=t_q$, $d_q=-t_p$ and all other amplitudes zero. Then $\sum_jt_jd_j=0$. Since $\sin(kL_j)=0$ on every participating edge, its squared graph norm is $(L_p+L_q)/2$. Division by its positive square root gives the unique normalized direction up to phase.
+
+If all three indices participate, choose the two amplitude vectors
+\begin{equation}
+ d^{[1]}=(t_2,-t_1,0),\qquad d^{[2]}=(t_3,0,-t_1).
+ \label{eq:pk-exception-seeds}
+\end{equation}
+They are independent and satisfy the constraint. Let $Q_1,Q_2$ be the corresponding graph functions, using the appropriate even or odd shapes. Their exact inner products are
+\begin{equation}
+ \ip{Q_a}{Q_b}=\sum_{j=1}^3\frac{L_j}{2}\overline{d_j^{[a]}}d_j^{[b]},\qquad a,b\in\{1,2\}.
+ \label{eq:pk-exception-gram}
+\end{equation}
+In particular $\norm{Q_1}^2=(L_1+L_2)/2$ and $\norm{Q_2}^2=(L_1+L_3)/2$. The required pair is explicitly
+\begin{equation}
+ P_1=\frac{Q_1}{\norm{Q_1}},\qquad
+ Z=Q_2-P_1\ip{P_1}{Q_2},\qquad P_2=\frac{Z}{\norm{Z}}.
+ \label{eq:pk-exception-orthogonal}
+\end{equation}
+Independence ensures $Z\ne0$. With the convention \eqref{eq:pk-inner}, $\ip{P_1}{Z}=\ip{P_1}{Q_2}-\ip{P_1}{Q_2}=0$. Thus these operations give an exact graph-orthonormal basis. Ordinary Euclidean orthogonality of edge amplitudes would not suffice when the length weights differ.
+
+For regular or exceptional shapes, direct integration gives
+\begin{align}
+ \int_0^{L_j}\cos^2(k(x-L_j/2))\dd x
+ &=\left[\frac y2+\frac{\sin(2ky)}{4k}\right]_{-L_j/2}^{L_j/2}
+ =\frac{L_j}{2}+\frac{\sin(kL_j)}{2k},\\
+ \int_0^{L_j}\sin^2(k(x-L_j/2))\dd x
+ &=\frac{L_j}{2}-\frac{\sin(kL_j)}{2k}.
+\end{align}
+Multiplication by the squared amplitudes gives \eqref{eq:pk-even-norm}--\eqref{eq:pk-odd-norm}. Both integrals are positive for $k>0$ on a positive-length interval, so a nonzero mode has a strictly positive norm. Together with the parity split and spectral theorem, this proves that the recovered normalized modes form a complete basis after orthogonalization at repeated eigenvalues.
+
+\subsection{Projection, wave regularity and the worked invariants}
+By orthonormality, taking $\ip{\Phi_n^{(r)}}{H}$ in \eqref{eq:pk-expansion} isolates its coefficient. The componentwise integral gives \eqref{eq:pk-coeff-zero}--\eqref{eq:pk-coeff-two}. The same argument applies to the general-length basis. A change to another orthonormal basis inside a repeated eigenspace changes the individual coefficients but preserves their combined graph function and squared coefficient sum.
+
+For each positive basis function the wave amplitude satisfies $a_q''+k_q^2a_q=0$ with $a_q(0)=f_q$ and $a_q'(0)=g_q$. Solving this scalar ODE gives \eqref{eq:pk-general-wave}. At zero it is instead $a_0''=0$, giving $f_0+tg_0$.
+
+For $f\in\VV=D(\Op^{1/2})$ and $g\in\HH$, spectral calculus gives
+\begin{equation}
+ \begin{aligned}
+ U&\in C(\mathbb R;\VV)\cap C^1(\mathbb R;\HH),\\
+ \mathcal E(t)&=\frac12\bigl(\norm{U_t(t)}^2+\mathfrak a(U(t),U(t))\bigr)\\
+ &=\frac12\left(|g_0|^2+\sum_{q\geq1}(|g_q|^2+\lambda_q|f_q|^2)\right).
+ \end{aligned}
+ \label{eq:pk-energy}
+\end{equation}
+The series converges in these spaces uniformly on bounded time intervals. Such energy data satisfy value continuity as traces. Derivative traces need not exist, so Kirchhoff is understood weakly through the form. If $f\in D(\Op)$ and $g\in\VV$, then
+$U\in C(\mathbb R;D(\Op))\cap C^1(\mathbb R;\VV)\cap C^2(\mathbb R;\HH)$,
+with the graph norm on $D(\Op)$. The equation holds in $\HH$ and vertex derivative conditions hold as traces. These assertions follow from the corresponding square-summability conditions on $\lambda_qf_q$ and $\sqrt{\lambda_q}g_q$, as in Appendix~\ref{app:convergence}. They are not claims of uniform pointwise convergence for arbitrary $L^2$ input.
+
+For the worked data, the constant, the first common mode, the first contrast mode and the second contrast mode contribute squared coefficients $3L,3L/2,L,3L$, respectively. Their sum is $17L/2$. With $g=0$, the constant contributes no energy and
+\begin{equation}
+ \mathcal E=\frac12\left[\frac{\pi^2}{L^2}\left(\frac{3L}{2}+L\right)
+ +\frac{4\pi^2}{L^2}(3L)\right]=\frac{29\pi^2}{4L}.
+ \label{eq:pk-worked-energy}
+\end{equation}
+Each spatial term in \eqref{eq:pk-worked-wave} has $-W''=k^2W$ and its time factor has second derivative $-k^2$ times itself. At $t=0$ the cosines are one and their derivatives vanish. The endpoint values and derivative cancellations were checked after \eqref{eq:pk-worked-wave}. Thus the PDE, data, matching conditions, norm and energy are all verified analytically.
+
+Finally, for compatible $F\in\HH$, \eqref{eq:pk-poisson} converges in $D(\Op)$ and its mean-zero part is unique. Its exact squared graph-$L^2$ tail is $\sum_{q>N}|F_q|^2/\lambda_q^2$, counting basis functions with multiplicity. This separates a theoretical truncation identity from any later errors in finding frequencies, integrating projections or evaluating functions.
+
+\clearpage
+\setlength{\parskip}{0.35em}
+\section{Pumpkin notation and the two analytical regimes}
+\label{app:pk-notation}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}X@{}}
+\toprule
+Symbol & Meaning within Section~\ref{sec:pumpkin} and Appendix~\ref{app:pk-proof}\\
+\midrule
+$v_0,v_1,e_j,L_j$ & Two degree-three vertices, three distinct parallel edges, and their positive lengths.\\
+$x,\LL,\HH,\Op$ & Edge distance from $v_0$, total length, graph $L^2$ space and Kirchhoff operator $-\Delta$.\\
+$L$ & Common edge length only in the equal-length specialization.\\
+$\phi_0,\lambda_0$ & Constant normalized mode and its zero eigenvalue.\\
+$e^{(r)},\xi_r$ & The three orthonormal edge directions and scalar coordinate functions, $r=0,1,2$. Only used on a common interval when lengths agree.\\
+$k_n,\lambda_n,\Phi_n^{(r)}$ & Equal-length frequencies $n\pi/L$, their squares and three normalized modes for each $n\geq1$.\\
+$h_0[H],h_n^{(r)}[H]$ & Graph projection coefficients of input $H$. The input bracket identifies the function being projected.\\
+$\mathcal R,U^+,U^-$ & Simultaneous midpoint reflection and its even/odd components.\\
+$\theta_j,y_j$ & Phase $kL_j/2$ and centred distance $x-L_j/2$ in the general-length parity analysis. The phase is an angle, not an edge distance.\\
+$D_j,E_j,a,b$ & Even/odd edge amplitudes and their common endpoint-value parameters.\\
+$F_+,F_-,Z_+,Z_-$ & Division-free parity factors and the exceptional edge sets where a cosine or sine denominator vanishes.\\
+$N_+,N_-$ & Graph norms of recovered even and odd functions before normalization.\\
+$M_{\mathrm{pk}},X$ & Full vertex matrix and its six edge coefficients in \eqref{eq:pk-full-matrix}.\\
+$q,\phi_q,\lambda_q,f_q,g_q$ & General-length global basis index, basis function, eigenvalue and projected initial data. The index counts multiplicity.\\
+$\VV,\mathcal E$ & Continuous edgewise $H^1$ form space and conserved wave energy.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+All formulas in this addition are analytical. Figures evaluate exact functions for illustration. No numerical eigenvalue search, discretization, timing experiment or convergence-rate measurement has been performed.
+
+\clearpage
+\section{General assembly: equivalence, graph norms and invariance}
+\label{app:assembly}
+This appendix proves the common formulation of Section~\ref{sec:assembly}. Edges have positive finite lengths, are individually identified, and may form a disconnected multigraph with self-loops. Every vertex has at least one attached endpoint record. The scalar operator is $\Op=-\Delta$ with standard continuity and Kirchhoff conditions.
+
+\subsection{Why the general operator has the spectral properties we use}
+Let $\VV$ be the edgewise $H^1$ functions continuous at every vertex, and define
+\begin{equation}
+ \begin{aligned}
+ \mathfrak a(U,Z)&=\sum_{e\in E}\int_0^{L_e}\overline{u_e'}z_e'\dd x,\\
+ \|U\|_{\VV}^2&=\norm{U}^2+\mathfrak a(U,U).
+ \end{aligned}
+ \label{eq:as-general-form}
+\end{equation}
+Continuity is imposed on endpoint traces, which exist for one-dimensional $H^1$ functions. Their equality defines a closed subspace of the finite sum of interval $H^1$ spaces. Edgewise smooth functions supported away from endpoints lie in this subspace and are dense in $\HH$. Hence the form is closed, nonnegative and densely defined.
+
+As in Appendix~\ref{app:operator}, its associated operator is identified by first testing on the interior of each edge. This yields edgewise second derivatives in $L^2$ and thus $H^2$ regularity. For such $Z$, integration by parts leaves
+\begin{equation}
+ \ip{U}{\Op Z}=\mathfrak a(U,Z)
+ +\sum_{v\in V}\overline{U(v)}
+ \left[\sum_{e:\nu(e,0)=v}z_e'(0)
+       -\sum_{e:\nu(e,L_e)=v}z_e'(L_e)\right].
+ \label{eq:as-general-boundary}
+\end{equation}
+The vertex values of $U\in\VV$ can be selected independently: use on each interval the affine function joining its prescribed endpoint vertex values. A loop receives the same value at both ends. Therefore the bracket at every vertex must vanish. Conversely the Kirchhoff conditions cancel all brackets. This identifies precisely the stated self-adjoint operator domain \cite{BerkolaikoKuchment2013}.
+
+The embedding $\VV\hookrightarrow\HH$ is compact because the graph is a finite collection of finite intervals. Thus $(\Op+I)^{-1}$ is compact and self-adjoint. The compact spectral theorem \cite[Section 10D]{Axler2020} gives an orthonormal eigenbasis for this resolvent, hence for $\Op$. The form excludes negative eigenvalues. Identity~\eqref{eq:as-energy-identity} gives exactly one constant direction per connected component, proving \eqref{eq:as-zero-components}. All positive eigenvalues have finite multiplicity and tend to infinity when enumerated with multiplicity. The general graph theory in Berkolaiko \cite[Section 2]{Berkolaiko2017} uses the same endpoint conventions.
+
+\subsection{Prove that every matrix null vector is a genuine eigenfunction}
+For $k>0$ let $W_X$ denote the graph function reconstructed from coefficient column $X$ by \eqref{eq:as-ansatz}. Every component is smooth and solves $-w_e''=k^2w_e$. Sine and cosine are linearly independent on a positive-length interval. Indeed, a zero component has value $B_e=0$ and derivative $kA_e=0$ at zero, so $A_e=0$ as well. Consequently $W_X=0$ implies $X=0$.
+
+The endpoint rows \eqref{eq:as-trace-rows} evaluate exactly the values and outgoing derivatives of $W_X$, with the derivative rows divided by the common nonzero factor $k$. The continuity differences in \eqref{eq:as-vertex-rows} vanish if and only if all values at that vertex agree. The remaining row vanishes if and only if Kirchhoff balance holds there. Therefore
+\begin{equation}
+ M_\Gamma(k)X=0\quad\Longleftrightarrow\quad
+ W_X\in D(\Op)\ \text{and}\ \Op W_X=k^2W_X.
+ \label{eq:as-kernel-map}
+\end{equation}
+Conversely every eigenfunction at $k^2>0$ solves the constant-coefficient edge ODE and so has exactly one sine/cosine coefficient pair on each edge. These pairs form a vector in the matrix kernel. Reconstruction thus gives a linear bijection between $\ker M_\Gamma(k)$ and the physical eigenspace. This proves both the equivalence and the multiplicity statement in \eqref{eq:as-equivalence}.
+
+Nothing in this proof divides by $s_e$ or $c_e$, or by an endpoint value. It therefore retains the exceptional star, loop and pumpkin modes identified earlier. At zero frequency the injectivity proof fails because $kA_e=0$ no longer determines $A_e$. The component-constant argument is essential there.
+
+\subsection{A self-loop consistency check detects lost endpoint terms}
+As a local check, consider just one edge of length $L$ with both ends attached to one vertex. Choose its start as the reference. Continuity and flux then give
+\begin{equation}
+ M_{\mathrm{circle}}(k)=\begin{pmatrix}
+ \sin(kL)&\cos(kL)-1\\
+ 1-\cos(kL)&\sin(kL)
+ \end{pmatrix},\qquad
+ \det M_{\mathrm{circle}}(k)=4\sin^2(kL/2).
+ \label{eq:as-circle-check}
+\end{equation}
+For $k>0$ its only singular frequencies are $2\pi n/L$, $n\geq1$. At each such frequency the whole matrix vanishes, giving two independent directions, sine and cosine. Thus the normalized modes are $\sqrt{2/L}\sin(2\pi nx/L)$ and $\sqrt{2/L}\cos(2\pi nx/L)$. At zero there is only the normalized constant $L^{-1/2}$, although inserting $k=0$ into this positive-frequency matrix would again give two coefficient directions. This checks both endpoint accumulation and separate zero-mode handling. It is a consistency test, in addition to our three main examples.
+
+\subsection{Changing references and reversing edges preserves the same problem}
+Fix a vertex and let $p_a$ be one reference. The value differences $\mathbf v_p-\mathbf v_{p_a}$, for $p\ne p_a$, express all its continuity conditions. With a second reference $p_b$, each required difference satisfies
+\begin{equation}
+ \mathbf v_p-\mathbf v_{p_b}
+ =(\mathbf v_p-\mathbf v_{p_a})-(\mathbf v_{p_b}-\mathbf v_{p_a}).
+ \label{eq:as-reference-change}
+\end{equation}
+The same argument in reverse recovers the old differences. The two lists are related by invertible row operations, while the flux row is unchanged. Row ordering and nonzero sign changes are also invertible operations. This explains precisely the row equivalences used in recovering our three matrices.
+
+For an edge reversal put $y=L_e-x$. The angle subtraction identities give
+\begin{align}
+ w_e(L_e-y)
+ &=(A_es_e+B_ec_e)\cos(ky)
+   +(-A_ec_e+B_es_e)\sin(ky).
+ \label{eq:as-reversal-derivation}
+\end{align}
+This proves \eqref{eq:as-reversal}. Since $s_e^2+c_e^2=1$, $T_e^2=I$ and $T_e$ is invertible. If $T$ applies that two-by-two transformation to the reversed edge columns and is the identity on the other columns, old and new coefficient vectors satisfy $X=T\widetilde X$. The new assembly has the same equations as $M_\Gamma(k)T\widetilde X=0$, up to the reference and row changes just proved. Edge permutation similarly permutes coefficient blocks. These are exact equivalences, not assumptions based on a drawing.
+
+Substitution $x=L_e-y$ in an edge integral proves that reversal preserves the physical inner product. In coefficient terms, if $G$ is the old graph Gram matrix then the Gram matrix in reversed coordinates is $T^*GT$. Hence normalization and data projection are preserved after transforming the input functions and edge attachments consistently. A fixed numerical tolerance applied to differently scaled matrices will require its own analysis later, even though the exact problems are equivalent.
+
+\subsection{Derive the graph Gram matrix and the normalization of a nullspace}
+For two edge functions with coefficient pairs $(A,B)$ and $(C,D)$, expansion gives
+\begin{equation}
+ \int_0^{L_e}\overline{A\sin(kx)+B\cos(kx)}
+                  (C\sin(kx)+D\cos(kx))\dd x
+ =\begin{pmatrix}\overline A&\overline B\end{pmatrix}
+ G_e(k)\begin{pmatrix}C\\D\end{pmatrix}.
+ \label{eq:as-edge-gram-proof}
+\end{equation}
+The three required integrals follow from double-angle identities:
+\begin{align}
+ \int_0^{L_e}\sin^2(kx)\dd x
+ &=\left[\frac x2-\frac{\sin(2kx)}{4k}\right]_0^{L_e}
+ =\frac{L_e}{2}-\frac{\sin(2kL_e)}{4k},\\
+ \int_0^{L_e}\cos^2(kx)\dd x
+ &=\frac{L_e}{2}+\frac{\sin(2kL_e)}{4k},\\
+ \int_0^{L_e}\sin(kx)\cos(kx)\dd x
+ &=\left[\frac{\sin^2(kx)}{2k}\right]_0^{L_e}
+ =\frac{\sin^2(kL_e)}{2k}.
+ \label{eq:as-gram-integrals}
+\end{align}
+Summing edge integrals gives \eqref{eq:as-gram-identity}. Because coefficient reconstruction is injective for $k>0$, $X^*GX=\norm{W_X}^2$ is positive for every $X\ne0$. Thus $G$ is positive definite. If $Z$ has independent columns and $z\ne0$, then $Zz\ne0$, giving $z^*Qz=(Zz)^*G(Zz)>0$ and positive definiteness of $Q$.
+
+The finite-dimensional Gram normalization can be seen directly without assuming a particular factorization algorithm. Applying Gram--Schmidt to the independent functions represented by $Z$ yields orthonormal functions spanning the same space \cite[Section 8C]{Axler2020}. Equivalently, factor $Q=R^*R$ as in \eqref{eq:as-normalized-nullspace}. Then
+\begin{equation}
+ \widehat Z^*G\widehat Z
+ =(R^{-1})^*Z^*GZR^{-1}
+ =(R^{-1})^*R^*RR^{-1}=I_r.
+ \label{eq:as-normalization-proof}
+\end{equation}
+Every column remains in the matrix kernel because it is a linear combination of the original kernel columns. This proves preservation of the full eigenspace and graph orthonormality.
+
+The formulas contain $1/k$ and nearly cancelling trigonometric terms when $k$ is small. They are exact for $k>0$, but evaluating them accurately near zero will require stable formulas or series expansions in a numerical implementation. This numerical issue is distinct from the exact positivity just proved.
+
+\subsection{Projection and independence from the basis of a repeated eigenspace}
+Let $z_i$ be column $i$ of $\widehat Z$ and $\Phi_{k,i}=W_{z_i}$. Substituting the edge formula into \eqref{eq:as-space}, conjugating the coefficients in its first slot, gives
+\begin{equation}
+ \ip{\Phi_{k,i}}{H}=z_i^*b_k[H],
+ \label{eq:as-projection-proof}
+\end{equation}
+which proves \eqref{eq:as-projection}. Orthogonal projection of $H$ onto that eigenspace is $\sum_{i=1}^r\Phi_{k,i}\ip{\Phi_{k,i}}{H}$.
+
+If a second normalized basis has coefficient matrix $\widehat ZJ$ for a unitary $r$-by-$r$ matrix $J$ with $J^*J=JJ^*=I_r$, its coefficient column is $J^*\widehat Z^*b_k[H]$. The change of basis multiplies the reconstruction by $J$ and the coefficient column by $J^*$, so the reconstructed projection is identical. The squared coefficient sum is also preserved. This explains why future validation must compare repeated eigenspaces or their projections, rather than requiring particular eigenvectors to match entry by entry.
+
+Together with the component constants, these normalized positive eigenspaces give the expansion \eqref{eq:as-complete-expansion} and Parseval's identity
+\begin{equation}
+ \norm{H}^2=\sum_{c=1}^C|h_{0,c}[H]|^2
+       +\sum_{q\geq1}|\ip{\phi_q}{H}|^2.
+ \label{eq:as-parseval}
+\end{equation}
+Convergence here is in graph $L^2$. Additional domain regularity is needed for statements involving endpoint derivative traces or termwise differential equations, as explained for the examples. For an auxiliary Poisson problem, compatibility must hold separately on every connected component, because it must be orthogonal to every $\phi_{0,c}$.
+
+\section{Notation for the common spatial construction}
+\label{app:assembly-notation}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}X@{}}
+\toprule
+Symbol & Meaning in Section~\ref{sec:assembly} and Appendix~\ref{app:assembly}\\\midrule
+$\Gamma=(V,E)$, $m$ & General finite metric multigraph and number of distinct edges.\\
+$e$, $L_e$, $x$ & Edge identity, positive edge length and its coordinate interval.\\
+$\mathcal P$, $p$, $\nu(p)$ & Endpoint records, one such record and its attached vertex.\\
+$\mathcal P_v$, $d_v$, $p_v$ & Endpoint records at vertex $v$, their number and a chosen reference record.\\
+$\HH$, $\Op$, $\VV$ & Edge $L^2$ space, standard operator $-\Delta$ and continuous edgewise $H^1$ form space.\\
+$k$, $\lambda$, $s_e$, $c_e$ & Positive frequency, eigenvalue $k^2$ and endpoint sine/cosine factors.\\
+$A_e$, $B_e$, $X$ & Sine/cosine amplitudes and their ordered $2m$-entry column.\\
+$\mathbf v_p$, $\mathbf f_p$ & Value row and outgoing-derivative row divided by $k$.\\
+$M_\Gamma(k)$ & Square matrix assembled from all vertex rows.\\
+$C$, $\Gamma_c$, $E_c$, $\LL_c$, $\phi_{0,c}$ & Number of components containing edges, component $c$, its edge set, its length and its normalized constant.\\
+$G_e$, $G$, $Z$, $r$ & One edge Gram block, the full Gram matrix, a kernel basis matrix and its number of columns.\\
+$Q$, $R$, $\widehat Z$ & Kernel Gram matrix, upper triangular factor $Q=R^*R$ and graph-normalized kernel basis.\\
+$X^*$, $I_r$ & Conjugate transpose and $r$-dimensional identity matrix.\\
+$b_k[H]$, $\Phi_{k,i}$ & Edge-integral column of input data and normalized basis function at frequency $k$.\\
+$T_e$, $T$ & Edge reversal on one coefficient pair and on the full coefficient column.\\
+$\phi_q$, $\lambda_q$ & Global positive basis function and eigenvalue, counting multiplicity.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The letter $c$ is a component index only when it is a subscript of a component quantity. The symbol $c_e$ is the endpoint cosine factor. The vector $b_k[H]$ is built from input data, while $B_e$ is a cosine amplitude. These distinct roles are recalled at \eqref{eq:as-zero-components}, \eqref{eq:as-trace-rows} and \eqref{eq:as-projection-column}.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Brio2022}
+M. Brio, J.-G. Caputo and H. Kravitz,
+Spectral solutions of PDEs on networks,
+\emph{Applied Numerical Mathematics} \textbf{172} (2022), 99--117.
+\href{https://doi.org/10.1016/j.apnum.2021.09.021}{doi:10.1016/j.apnum.2021.09.021}.
+
+\bibitem{Berkolaiko2017}
+G. Berkolaiko,
+An elementary introduction to quantum graphs,
+in \emph{Geometric and Computational Spectral Theory},
+\emph{Contemporary Mathematics} \textbf{700},
+American Mathematical Society, 2017, pp. 41--72.
+Author manuscript: \href{https://arxiv.org/abs/1603.07356}{arXiv:1603.07356}.
+
+\bibitem{BerkolaikoKuchment2013}
+G. Berkolaiko and P. Kuchment,
+\emph{Introduction to Quantum Graphs},
+\emph{Mathematical Surveys and Monographs} \textbf{186},
+American Mathematical Society, Providence, RI, 2013.
+\href{https://doi.org/10.1090/surv/186}{doi:10.1090/surv/186}.
+\bibitem{Axler2020}
+S. Axler,
+\emph{Measure, Integration \& Real Analysis},
+\emph{Graduate Texts in Mathematics} \textbf{282},
+Springer, Cham, 2020.
+\href{https://doi.org/10.1007/978-3-030-33143-6}{doi:10.1007/978-3-030-33143-6}.
+Open-access text: \href{https://measure.axler.net/}{author's book page}.
+\end{thebibliography}
+\end{document}

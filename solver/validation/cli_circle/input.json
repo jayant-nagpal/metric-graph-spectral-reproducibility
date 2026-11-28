@@ -1,0 +1,13 @@
+{
+  "model": "kirchhoff_neumann_laplacian",
+  "method": "phase_adaptive",
+  "cutoff": 10.210176124166829,
+  "edges": [
+    {
+      "id": "loop",
+      "start": "junction",
+      "end": "junction",
+      "length": 2.0
+    }
+  ]
+}

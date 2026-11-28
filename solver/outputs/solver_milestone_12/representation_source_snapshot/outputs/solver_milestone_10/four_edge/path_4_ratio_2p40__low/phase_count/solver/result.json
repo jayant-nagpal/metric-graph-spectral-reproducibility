@@ -1,0 +1,1629 @@
+{
+  "status": "spatial_bound_not_established",
+  "stage": "spatial_assurance",
+  "task": {
+    "band": "low",
+    "case": "path_4_ratio_2p40",
+    "cutoff": 38.47981219034706,
+    "cutoff_exact": "2707776060027089/70368744177664",
+    "id": "path_4_ratio_2p40__low",
+    "realization": "base"
+  },
+  "method": "phase_count",
+  "kind": "spatial",
+  "spectrum": {
+    "edges": [
+      {
+        "id": "e0",
+        "start": 0,
+        "end": 1,
+        "length": 1.0
+      },
+      {
+        "id": "e1",
+        "start": 2,
+        "end": 1,
+        "length": 0.0001220703125
+      },
+      {
+        "id": "e2",
+        "start": 2,
+        "end": 3,
+        "length": 1.4901161193847656e-08
+      },
+      {
+        "id": "e3",
+        "start": 4,
+        "end": 3,
+        "length": 9.094947017729282e-13
+      }
+    ],
+    "cutoff": 38.47981219034706,
+    "frequency_tolerance": 2e-10,
+    "count": 12,
+    "count_evaluations": 429,
+    "global_gram_error": 1.3489920317116007e-15,
+    "coverage": {
+      "cutoff": 38.47981219034706,
+      "positive_count": 12,
+      "zero_modes": 1,
+      "cells": 83,
+      "degrees_of_freedom": 84,
+      "refinement": 0,
+      "hmax_exact": "1/77",
+      "cutoff_squared_exact": "7332051191255825491379413813921/4951760157141521099596496896",
+      "status": "band count established by rational inertia and conforming bounds",
+      "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+      "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+    },
+    "blocks": [
+      {
+        "k": 3.141209158395679,
+        "window": [
+          3.1412091582899726,
+          3.1412091584299615
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            2.208727616736248e-61
+          ],
+          [
+            1.4141272429936491
+          ],
+          [
+            6.619603290008368e-08
+          ],
+          [
+            -1.4141272429936476
+          ],
+          [
+            -6.619603290008368e-08
+          ],
+          [
+            -1.4141272429936476
+          ],
+          [
+            1.9226231855917938e-61
+          ],
+          [
+            -1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 1.8322819741613667e-16,
+          "continuity_residual": 1.5615880901597961e-16,
+          "outgoing_flux_residual": 2.99390723908903e-16,
+          "dimensionless_trace_residual": 1.5615880901597961e-16,
+          "dimensionless_flux_residual": 2.99390723908903e-16,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "3.14120915839567908998620861186481801474437899796795207438052",
+          "higher_precision_retained_singular_max": "8.79304835246e-62",
+          "block_gram_error": 2.220446049250313e-16,
+          "smallest_retained_singular_value": 4.4479248626385604e-17,
+          "largest_retained_singular_value": 4.4479248626385604e-17
+        }
+      },
+      {
+        "k": 6.282418316791358,
+        "window": [
+          6.282418316719934,
+          6.282418316859923
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            -1.0091738783737775e-62
+          ],
+          [
+            1.4141272429936491
+          ],
+          [
+            -1.323920658001672e-07
+          ],
+          [
+            1.414127242993643
+          ],
+          [
+            1.323920658001672e-07
+          ],
+          [
+            1.414127242993643
+          ],
+          [
+            -3.2219074331995374e-62
+          ],
+          [
+            1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 2.0102375246042812e-16,
+          "continuity_residual": 4.880838186224224e-17,
+          "outgoing_flux_residual": 1.1983170399605495e-15,
+          "dimensionless_trace_residual": 4.880838186224224e-17,
+          "dimensionless_flux_residual": 1.1983170399605495e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "6.28241831679135817997241722372963602948875799593590414876104",
+          "higher_precision_retained_singular_max": "0.0",
+          "block_gram_error": 1.1102230246251565e-16,
+          "smallest_retained_singular_value": 2.624314858332542e-18,
+          "largest_retained_singular_value": 2.624314858332542e-18
+        }
+      },
+      {
+        "k": 9.423627475187038,
+        "window": [
+          9.423627475149898,
+          9.423627475289887
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            7.649271236337808e-63
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            -1.9858809870025046e-07
+          ],
+          [
+            1.4141272429936351
+          ],
+          [
+            1.9858809870025046e-07
+          ],
+          [
+            1.4141272429936351
+          ],
+          [
+            -2.170413014850931e-62
+          ],
+          [
+            1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 9.187504797235363e-16,
+          "continuity_residual": 9.128521782122773e-17,
+          "outgoing_flux_residual": 8.613436042934342e-15,
+          "dimensionless_trace_residual": 9.128521782122773e-17,
+          "dimensionless_flux_residual": 8.613436042934342e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "9.42362747518703726995862583559445404423313699390385622314156",
+          "higher_precision_retained_singular_max": "0.0",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 1.3839842271880803e-16,
+          "largest_retained_singular_value": 1.3839842271880803e-16
+        }
+      },
+      {
+        "k": 12.564836633582717,
+        "window": [
+          12.564836633562358,
+          12.564836633719846
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            -1.1433375763049501e-62
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            2.647841316003333e-07
+          ],
+          [
+            -1.4141272429936242
+          ],
+          [
+            -2.647841316003333e-07
+          ],
+          [
+            -1.4141272429936242
+          ],
+          [
+            -1.1331147361283578e-61
+          ],
+          [
+            -1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 4.204784946026813e-16,
+          "continuity_residual": 1.6228483168243507e-16,
+          "outgoing_flux_residual": 4.7938674842406705e-15,
+          "dimensionless_trace_residual": 1.6228483168243507e-16,
+          "dimensionless_flux_residual": 4.7938674842406705e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "12.5648366335827163599448344474592720589775159918718082975221",
+          "higher_precision_retained_singular_max": "2.61005943207e-62",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 1.6126618008391479e-16,
+          "largest_retained_singular_value": 1.6126618008391479e-16
+        }
+      },
+      {
+        "k": 15.706045791978395,
+        "window": [
+          15.70604579186983,
+          15.706045792009819
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            -1.9826412534625905e-61
+          ],
+          [
+            -1.4141272429936493
+          ],
+          [
+            -3.3098016450041555e-07
+          ],
+          [
+            1.4141272429936105
+          ],
+          [
+            3.3098016450041555e-07
+          ],
+          [
+            1.4141272429936105
+          ],
+          [
+            1.3331754254266383e-61
+          ],
+          [
+            1.4141272429936493
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 3.1972743164422223e-16,
+          "continuity_residual": 2.53570049504316e-16,
+          "outgoing_flux_residual": 2.378291826549411e-15,
+          "dimensionless_trace_residual": 2.53570049504316e-16,
+          "dimensionless_flux_residual": 2.378291826549411e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "15.7060457919783954499310430593240900737218949898397603719026",
+          "higher_precision_retained_singular_max": "1.27734720198e-108",
+          "block_gram_error": 2.220446049250313e-16,
+          "smallest_retained_singular_value": 1.4100419726060912e-16,
+          "largest_retained_singular_value": 1.4100419726060912e-16
+        }
+      },
+      {
+        "k": 18.847254950374076,
+        "window": [
+          18.847254950299796,
+          18.847254950439783
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            3.7270503621008365e-62
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            3.97176197400497e-07
+          ],
+          [
+            -1.4141272429935934
+          ],
+          [
+            -3.97176197400497e-07
+          ],
+          [
+            -1.4141272429935934
+          ],
+          [
+            -1.152452571573124e-61
+          ],
+          [
+            -1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 1.8367029287986677e-15,
+          "continuity_residual": 1.5888676119203933e-16,
+          "outgoing_flux_residual": 3.4454925525934586e-14,
+          "dimensionless_trace_residual": 1.5888676119203933e-16,
+          "dimensionless_flux_residual": 3.4454925525934586e-14,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "18.8472549503740745399172516711889080884662739878077124462831",
+          "higher_precision_retained_singular_max": "1.32634191715e-61",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 1.6397805868630112e-16,
+          "largest_retained_singular_value": 1.6397805868630112e-16
+        }
+      },
+      {
+        "k": 21.988464108769755,
+        "window": [
+          21.988464108729758,
+          21.988464108869746
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            3.5762529080114127e-62
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            -4.633722303005777e-07
+          ],
+          [
+            1.4141272429935732
+          ],
+          [
+            4.633722303005777e-07
+          ],
+          [
+            1.4141272429935732
+          ],
+          [
+            -8.192248991531387e-62
+          ],
+          [
+            1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 1.3136123450143646e-15,
+          "continuity_residual": 2.1216451711798331e-16,
+          "outgoing_flux_residual": 2.8481337186391526e-14,
+          "dimensionless_trace_residual": 2.1216451711798331e-16,
+          "dimensionless_flux_residual": 2.8481337186391526e-14,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "21.9884641087697536299034602830537261032106529857756645206637",
+          "higher_precision_retained_singular_max": "7.03001481541e-62",
+          "block_gram_error": 4.440892098500626e-16,
+          "smallest_retained_singular_value": 2.529044213111941e-16,
+          "largest_retained_singular_value": 2.529044213111941e-16
+        }
+      },
+      {
+        "k": 25.129673267165433,
+        "window": [
+          25.129673267124716,
+          25.129673267282204
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            1.4133378994962266e-61
+          ],
+          [
+            1.4141272429936493
+          ],
+          [
+            -5.295682632006574e-07
+          ],
+          [
+            1.41412724299355
+          ],
+          [
+            5.295682632006574e-07
+          ],
+          [
+            1.41412724299355
+          ],
+          [
+            -3.395146482821142e-63
+          ],
+          [
+            1.4141272429936493
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 7.921371401268432e-16,
+          "continuity_residual": 2.050501168865944e-16,
+          "outgoing_flux_residual": 1.916496014173974e-14,
+          "dimensionless_trace_residual": 2.050501168865944e-16,
+          "dimensionless_flux_residual": 1.916496014173974e-14,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "25.1296732671654327198896688949185441179550319837436165950442",
+          "higher_precision_retained_singular_max": "9.95241202372e-62",
+          "block_gram_error": 4.440892098500626e-16,
+          "smallest_retained_singular_value": 4.741453062289379e-17,
+          "largest_retained_singular_value": 4.741453062289379e-17
+        }
+      },
+      {
+        "k": 28.270882425561112,
+        "window": [
+          28.270882425449685,
+          28.270882425589672
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            4.986574849707879e-61
+          ],
+          [
+            1.414127242993649
+          ],
+          [
+            5.957642961007357e-07
+          ],
+          [
+            -1.4141272429935234
+          ],
+          [
+            -5.957642961007357e-07
+          ],
+          [
+            -1.4141272429935234
+          ],
+          [
+            3.108086333627807e-61
+          ],
+          [
+            -1.414127242993649
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 2.7075798300451945e-16,
+          "continuity_residual": 1.2548564191337935e-16,
+          "outgoing_flux_residual": 6.5161871160655014e-15,
+          "dimensionless_trace_residual": 1.2548564191337935e-16,
+          "dimensionless_flux_residual": 6.5161871160655014e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "28.2708824255611118098758775067833621326994109817115686694247",
+          "higher_precision_retained_singular_max": "8.13815402415e-62",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 5.879912269878523e-17,
+          "largest_retained_singular_value": 5.879912269878523e-17
+        }
+      },
+      {
+        "k": 31.41209158395679,
+        "window": [
+          31.41209158387965,
+          31.412091584019638
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            -3.0719490756516485e-61
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            6.619603290008129e-07
+          ],
+          [
+            -1.4141272429934941
+          ],
+          [
+            -6.619603290008129e-07
+          ],
+          [
+            -1.4141272429934941
+          ],
+          [
+            -4.568260665277464e-61
+          ],
+          [
+            -1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 3.6047174696348934e-16,
+          "continuity_residual": 1.4745617481875382e-16,
+          "outgoing_flux_residual": 9.543017120161542e-15,
+          "dimensionless_trace_residual": 1.4745617481875382e-16,
+          "dimensionless_flux_residual": 9.543017120161542e-15,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "31.4120915839567908998620861186481801474437899796795207438052",
+          "higher_precision_retained_singular_max": "1.93312281746e-61",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 4.137116301197546e-18,
+          "largest_retained_singular_value": 4.137116301197546e-18
+        }
+      },
+      {
+        "k": 34.55330074235247,
+        "window": [
+          34.55330074230962,
+          34.5533007424496
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            3.613834296997957e-61
+          ],
+          [
+            -1.4141272429936491
+          ],
+          [
+            -7.281563619008886e-07
+          ],
+          [
+            1.4141272429934617
+          ],
+          [
+            7.281563619008886e-07
+          ],
+          [
+            1.4141272429934617
+          ],
+          [
+            -5.95205354508274e-61
+          ],
+          [
+            1.4141272429936491
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 8.412164186170669e-16,
+          "continuity_residual": 1.0498858992296341e-16,
+          "outgoing_flux_residual": 2.8838374552833845e-14,
+          "dimensionless_trace_residual": 1.0498858992296341e-16,
+          "dimensionless_flux_residual": 2.8838374552833845e-14,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "34.5533007423524699898482947305129981621881689776474728181857",
+          "higher_precision_retained_singular_max": "1.7398501027e-61",
+          "block_gram_error": 0.0,
+          "smallest_retained_singular_value": 3.447642432257494e-16,
+          "largest_retained_singular_value": 3.447642432257494e-16
+        }
+      },
+      {
+        "k": 37.69450990074815,
+        "window": [
+          37.69450990070458,
+          37.69450990087957
+        ],
+        "size": 1,
+        "coefficients": [
+          [
+            -2.301276121703961e-61
+          ],
+          [
+            1.414127242993649
+          ],
+          [
+            -7.943523948009627e-07
+          ],
+          [
+            1.4141272429934257
+          ],
+          [
+            7.943523948009627e-07
+          ],
+          [
+            1.4141272429934257
+          ],
+          [
+            -9.249275837282164e-62
+          ],
+          [
+            1.414127242993649
+          ]
+        ],
+        "diagnostics": {
+          "separation": "single-count window",
+          "matrix_residual": 3.6644240285249766e-15,
+          "continuity_residual": 2.183009169943337e-16,
+          "outgoing_flux_residual": 1.377985095672951e-13,
+          "dimensionless_trace_residual": 2.183009169943337e-16,
+          "dimensionless_flux_residual": 1.377985095672951e-13,
+          "recovery_tolerance": 1e-08,
+          "recovery_decimal_digits": 60,
+          "higher_precision_frequency": "37.6945099007481490798345033423778161769325479756154248925663",
+          "higher_precision_retained_singular_max": "2.04286445844e-62",
+          "block_gram_error": 2.220446049250313e-16,
+          "smallest_retained_singular_value": 6.347818064865193e-16,
+          "largest_retained_singular_value": 6.347818064865193e-16
+        }
+      }
+    ]
+  },
+  "spatial": {
+    "status": "all_spatial_groups_enclosed",
+    "groups": [
+      {
+        "mode_indices": [
+          1
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "0",
+          "2652515324097715/562949953421312"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "46596466079977602880202241463609451900874929188547481/4722366482869645213696000000000000000000000000000000",
+          "46596555596677568110976186519885023583019418955983769/4722366482869645213696000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "3141207649748678417713193642351/1000000000000000000000000000000",
+          "1570605333520977665326493274031/500000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          3.1412076497486785,
+          3.1412106670419555
+        ],
+        "largest_principal_angle_sine_upper_exact": "960551534381821515330539/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 9.605515343818216e-07,
+        "gram_lower_exact": "10000000000000000683013873324801911950242147994443430947837355828381710849486521/10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "4491576122972865803590649923798251991947084450121344166012813646696993/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "50032622539581630759549906586225/5070602400912917605986812821504",
+        "centre_eigenvalue_exact": "50032622539581630759549906586225/5070602400912917605986812821504",
+        "eigenvalue_radius_upper_exact": "4738974637501771696450457/500000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "50000000000000004515261497134711806250010658707961594981803399245953603125736293/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "51033913614611089582663546692449905540938716541/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "48058912351140089558556042944267771699870407714463284594/50032622539581633018653648122691901131482039220398254959895075",
+        "raw_subspace_distance_upper_display": 9.605515344137696e-07,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          2
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "2652515324097715/562949953421312",
+          "4420858873522461/562949953421312"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "9319293215995520556784680975544496284994570166293893/236118324143482260684800000000000000000000000000000",
+          "9319311119335513641451004621154398811784299462612357/236118324143482260684800000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "6282415299497356828935941904717/1000000000000000000000000000000",
+          "1256484266816782133559282448341/200000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          6.282415299497357,
+          6.282421334083911
+        ],
+        "largest_principal_angle_sine_upper_exact": "1097773182139749431018869/500000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 2.195546364279499e-06,
+        "gram_lower_exact": "500000000000000088089845559130737464455557117267565934769575825348338451938479/500000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "1796630449189873067986404371527936059935501828021098338758736497006447/1250000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "21889272361288806576434433701325/1267650600228229401496703205376",
+        "centre_eigenvalue_exact": "50032622539581630759549906586225/1267650600228229401496703205376",
+        "eigenvalue_radius_upper_exact": "7582359420019144983663043/200000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "100000000000000009030005567503095628247549913921871394766972505548595894771664997/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "65316202628629562072268507701165039737059441421/4000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "762839878608706175497675423761624309082533911508450257/347448767639504881979931589785116085533128336619340113336625",
+        "raw_subspace_distance_upper_display": 2.195546364407284e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          3
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "4420858873522461/562949953421312",
+          "6189202422942281/562949953421312"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "5242102433997480793311504099486023933788092279803869/59029581035870565171200000000000000000000000000000",
+          "5242112504626226931335029390829428284267632817852381/59029581035870565171200000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "1177952868655754459369386714243/125000000000000000000000000000",
+          "9423632001125866458321845162499/1000000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          9.423622949246036,
+          9.423632001125867
+        ],
+        "largest_principal_angle_sine_upper_exact": "785905800865348281245923/250000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 3.143623203461393e-06,
+        "gram_lower_exact": "100000000000000037442538169322300997607341805119972631638915649530962541621024961/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "45477208245140439533366304510242690003063267771991179763385725512907861/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "268729906216012097818633595825/9903520314283042199192993792",
+        "centre_eigenvalue_exact": "28143350178514669954762146562921/316912650057057350374175801344",
+        "eigenvalue_radius_upper_exact": "17060308695090338480313901/200000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "100000000000000013741638833552045860949389610400633183867117472941616059478395541/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "37436715141088295687122416675775896046019459182747/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "844785568877190318269011225627398947968057266717369291/268729906216012116282580170798694190067843446915662085602000",
+        "raw_subspace_distance_upper_display": 3.1436232043266876e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          4
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "6189202422942281/562949953421312",
+          "1989386493083137/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "46596466079977602488055703866242826061088098015685529/295147905179352825856000000000000000000000000000000",
+          "46596555596677568503122724117251649422806250128845721/295147905179352825856000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "12564830598994713617981224112811/1000000000000000000000000000000",
+          "12564842668167821375483445863017/1000000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          12.564830598994714,
+          12.564842668167822
+        ],
+        "largest_principal_angle_sine_upper_exact": "4098353213466268797278371/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 4.098353213466269e-06,
+        "gram_lower_exact": "100000000000000017615899867906452324538862508798631482039769909456233352063296727/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "2299686974965899706763973890637733629470886553166578273897729430656621731/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "366449872107094655620401534477/9903520314283042199192993792",
+        "centre_eigenvalue_exact": "50032622539581630759549906586225/316912650057057350374175801344",
+        "eigenvalue_radius_upper_exact": "151647188401385338436401291/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "100000000000000009027935861957977043653130920022926936477862093992781539225398009/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "26114971669405938806659451807915896220721733507263/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "500613670370560305477891320278240731953702644382381884/122149957369031557387277081501481935835072462462594615698451",
+        "raw_subspace_distance_upper_display": 4.098353213977297e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          5
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "1989386493083137/140737488355328",
+          "2431472380429473/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "14561395649992999885750143577390667431917149439859477/59029581035870565171200000000000000000000000000000",
+          "14561423623961739402094847930497545368108790501546773/59029581035870565171200000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "3926509562185847885385716280473/250000000000000000000000000000",
+          "3926513333802444078027379314171/250000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          15.706038248743392,
+          15.706053335209777
+        ],
+        "largest_principal_angle_sine_upper_exact": "5055534391533537130425987/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 5.055534391533537e-06,
+        "gram_lower_exact": "100000000000000034994072840913520363685036635517860417895321122179408643995256571/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "2807235076865497593806812971342505468294565413996322704493447179251207203/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "14853434816310336861033955355057/316912650057057350374175801344",
+        "centre_eigenvalue_exact": "78175972718096293640937855527361/316912650057057350374175801344",
+        "eigenvalue_radius_upper_exact": "47389746375664389090283433/200000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "25000000000000009400666367722722434405144395955891042382781910212689674172013411/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "575473379116110544561906750458179177065983177319/20000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "75092050548778106761379105851192887635072935683376082421/14853434816310339653677657812056682114194748014662456060373878",
+        "raw_subspace_distance_upper_display": 5.055534391703165e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          6
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "2431472380429473/140737488355328",
+          "5747116535571319/281474976710656"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "1048421252851105933958005915695652800824026763726841/2951479051793528258560000000000000000000000000000",
+          "1048421734873635610971300782367437642787118255804409/2951479051793528258560000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "18847252784069282403869909724847/1000000000000000000000000000000",
+          "235590713958482753325242476781/12500000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          18.847252784069283,
+          18.84725711667862
+        ],
+        "largest_principal_angle_sine_upper_exact": "287849896575810393526461/200000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 1.439249482879052e-06,
+        "gram_lower_exact": "100000000000000041191686642985361619480012092192451443584003434211469160246481029/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "666799512349368564717215311940352924240696480810591424181450986900896853/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "4495118431349198454378438332005/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "28143350178514669954762146562921/79228162514264337593543950336",
+        "eigenvalue_radius_upper_exact": "102072240988823505511133/1250000000000000000000000000",
+        "raw_mode_gram_lower_exact": "4000000000000000549784459917487732107451676505302929349383994545224948660582897/4000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "139609902743902734067030941577284463591348953154771/12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "157795046166390262007590849740462779547512062047834179/109637034910956067397480992989234666824233224235856436411425",
+        "raw_subspace_distance_upper_display": 1.4392494862210265e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          7
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "5747116535571319/281474976710656",
+          "3315644155139383/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "8918862636084084946129682105531582866962789390323041/18446744073709551616000000000000000000000000000000",
+          "8918864169213194596918555791851466263476968910458209/18446744073709551616000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "879538526553199161421300154641/40000000000000000000000000000",
+          "274855813171368618099972820239/12500000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          21.98846316382998,
+          21.98846505370949
+        ],
+        "largest_principal_angle_sine_upper_exact": "623923765984175236931593/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 6.239237659841752e-07,
+        "gram_lower_exact": "6250000000000001706604207511292896701459431974008929339861841021316731709524199/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "172686355167781893890919029740248397943300280902516488068398688244721713/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "5276878158429907628935267560083/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "9576556657966796899395250739961/19807040628566084398385987584",
+        "eigenvalue_radius_upper_exact": "41555547784603810975137449/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "50000000000000005524764164436801409066543858384968014590254114892816216162692183/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "390107281255500197082005997514241072990515175666037/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "205773106749173327185974715494829616653160284393958719/329804884901869245029396316125692846108724590010750084910159",
+        "raw_subspace_distance_upper_display": 6.239237687774074e-07,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          8
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "3315644155139383/140737488355328",
+          "3757730042486949/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "46596497281831088920464303909358975225062694762752921/73786976294838206464000000000000000000000000000000",
+          "46596524394824082070714124074135500258831653381778329/73786976294838206464000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "25129669611630434442076883903671/1000000000000000000000000000000",
+          "5025935384539980063411360756133/200000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          25.129669611630433,
+          25.1296769226999
+        ],
+        "largest_principal_angle_sine_upper_exact": "1201274737839726987965027/500000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 2.402549475679454e-06,
+        "gram_lower_exact": "10000000000000004901898076728876105519985481155032761925755117666227187041429417/10000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "3375479732529238892529994097945745522174162809055165288090657676849155789/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "6058637885541819225421276103469/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "50032622539581630759549906586225/79228162514264337593543950336",
+        "eigenvalue_radius_upper_exact": "183724786910986001842204411/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "100000000000000040431089940933176089519836560509103364788631627145399728335211867/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "23109884989390927156484959040862107056829077408393/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "4852059095630130138115917306373228046615883448602324873/2019545961847273483402647484298713135732109777076559343994295",
+        "raw_subspace_distance_upper_display": 2.4025494776023638e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          9
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "3757730042486949/140737488355328",
+          "1049953982458629/35184372088832"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "3685856454583629567963165098085975300583690885121817/4611686018427387904000000000000000000000000000000",
+          "3685857174136163999548653441505530822959094759409433/4611686018427387904000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "7067720261450372889471983384559/250000000000000000000000000000",
+          "14135441902660332523949246679161/500000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          28.27088104580149,
+          28.270883805320665
+        ],
+        "largest_principal_angle_sine_upper_exact": "28237161584577914348749/31250000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 9.035891707064933e-07,
+        "gram_lower_exact": "49999999999999989162399583806433975357020117436548087190499603318925081256364297/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "608619076552727837387747610474827290773858366965099314408248726182887093/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "1710099403205532323486379031915/19807040628566084398385987584",
+        "centre_eigenvalue_exact": "3957658618853624965041803590129/4951760157141521099596496896",
+        "eigenvalue_radius_upper_exact": "78014042104817571783345127/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "99999999999999976057494227909595060987139545654572655109562591240857970662197037/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "37616329975723894605468384895425947636082733981847/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "1545227302616996608236445609969603319941757432932527083/1710099403205532118766054871429260183321888182437371731642505",
+        "raw_subspace_distance_upper_display": 9.035891713198148e-07,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          10
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "1049953982458629/35184372088832",
+          "4641901817190703/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "72807040653671972448904365521595330014766502121277289/73786976294838206464000000000000000000000000000000",
+          "72807055716101723990320592017845733985363197585753961/73786976294838206464000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "15706044979655881823338390896693/500000000000000000000000000000",
+          "7853023302150433424401555188417/250000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          31.412089959311764,
+          31.412093208601732
+        ],
+        "largest_principal_angle_sine_upper_exact": "1060930657396307998865099/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 1.060930657396308e-06,
+        "gram_lower_exact": "50000000000000001736843358169704432911307625652140089895438657969244585136618951/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "1041767128910332950622287975449648547602029132008283722251894622906656421/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "7622157340129252755709275710337/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "78175972718096293640937855527361/79228162514264337593543950336",
+        "eigenvalue_radius_upper_exact": "51033497061035938287570037/500000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "100000000000000006201360081783105552791953684991707830497789663377114038521327357/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "81153396397375265583946048744017839923140205260103/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "8086580404507856807000762739983300263275761443283381851/7622157340129252992047987041071183084679760696135768692454355",
+        "raw_subspace_distance_upper_display": 1.0609306582971598e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          11
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "4641901817190703/140737488355328",
+          "5083987704544427/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "22024129829852015575216433365777441665667554844343113/18446744073709551616000000000000000000000000000000",
+          "22024134322004526691855069309578901722889879237688137/18446744073709551616000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "8638324745109066576595489023373/250000000000000000000000000000",
+          "6910660500853716529886795605479/200000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          34.55329898043627,
+          34.55330250426858
+        ],
+        "largest_principal_angle_sine_upper_exact": "1147896151861738494215729/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 1.1478961518617385e-06,
+        "gram_lower_exact": "99999999999999998403875023893666221088540858168229488275578730321794286985040617/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "370637670078593903585249201456935155535311680984056606762524053830006041/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "2051737565220485983045073805/19342813113834066795298816",
+        "centre_eigenvalue_exact": "23648231747224128340089225210529/19807040628566084398385987584",
+        "eigenvalue_radius_upper_exact": "121760037792221842920355707/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "50000000000000002588637737654559155322061940261200044758300176265569131568725547/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "162774094375933308639202290766998694714146160125627/20000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "2355181661600050654684464617231366870696290579333756/2051737565220486036157126695931109776268282994761800903725",
+        "raw_subspace_distance_upper_display": 1.14789615471458e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          12
+        ],
+        "dimension": 1,
+        "frequency_group_boundary_exact": [
+          "5083987704544427/140737488355328",
+          "2707776060027089/70368744177664"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "26210535571377518557192847349507753518589854704668497/18446744073709551616000000000000000000000000000000",
+          "26210539121741020066039820102069507571688770783612753/18446744073709551616000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "7538901724853043591277460759831/200000000000000000000000000000",
+          "37694511177231042147098143382691/1000000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          37.69450862426522,
+          37.69451117723104
+        ],
+        "largest_principal_angle_sine_upper_exact": "1608709551946537725454413/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 1.6087095519465377e-06,
+        "gram_lower_exact": "50000000000000004892254806724771573222454678968420246667204123243554587727508023/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "463037546834678374394185235274465988218039067786265393511928179453780073/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "1184854586508632010755508692763/19807040628566084398385987584",
+        "centre_eigenvalue_exact": "28143350178514669954762146562921/19807040628566084398385987584",
+        "eigenvalue_radius_upper_exact": "96232795536228359684868083/1000000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "99999999999999982337402349222488384930396715966736307750964767889711526172684101/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "4546353072966736417778487701586458342744852139313209/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "158840575580188059889603151016193964267088870900002109/98737882209052658843121625988404839852443827952575263982288",
+        "raw_subspace_distance_upper_display": 1.6087095654318678e-06,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      }
+    ],
+    "zero_modes": 1,
+    "zero_mode_subspace": "exact component-constant span; stored normalization factors are floating approximations",
+    "all_raw_subspaces_nontrivially_bounded": true,
+    "representation": "corrected-space enclosure plus L2 correction transfer to raw numerical mode spans",
+    "coverage_boundaries": [
+      {
+        "boundary": 0.0,
+        "certificate": {
+          "positive_count": 0,
+          "status": "known absence of positive eigenvalues below zero"
+        }
+      },
+      {
+        "boundary": 4.711813737574948,
+        "certificate": {
+          "cutoff": 4.711813737574948,
+          "positive_count": 1,
+          "zero_modes": 1,
+          "cells": 16,
+          "degrees_of_freedom": 17,
+          "refinement": 0,
+          "hmax_exact": "1/10",
+          "cutoff_squared_exact": "7035837544573206045778868221225/316912650057057350374175801344",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 7.85302289600491,
+        "certificate": {
+          "cutoff": 7.85302289600491,
+          "positive_count": 2,
+          "zero_modes": 1,
+          "cells": 22,
+          "degrees_of_freedom": 23,
+          "refinement": 0,
+          "hmax_exact": "1/16",
+          "cutoff_squared_exact": "19543993179602282824565871496521/316912650057057350374175801344",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 10.994232054426123,
+        "certificate": {
+          "cutoff": 10.994232054426123,
+          "positive_count": 3,
+          "zero_modes": 1,
+          "cells": 28,
+          "degrees_of_freedom": 29,
+          "refinement": 0,
+          "hmax_exact": "1/22",
+          "cutoff_squared_exact": "38306226632154601779697057482961/316912650057057350374175801344",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 14.135441212794838,
+        "certificate": {
+          "cutoff": 14.135441212794838,
+          "positive_count": 4,
+          "zero_modes": 1,
+          "cells": 35,
+          "degrees_of_freedom": 36,
+          "refinement": 0,
+          "hmax_exact": "1/29",
+          "cutoff_squared_exact": "3957658618861622298743993760769/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 17.27665037115481,
+        "certificate": {
+          "cutoff": 17.27665037115481,
+          "positive_count": 5,
+          "zero_modes": 1,
+          "cells": 41,
+          "degrees_of_freedom": 42,
+          "refinement": 0,
+          "hmax_exact": "1/35",
+          "cutoff_squared_exact": "5912057936791367875095927057729/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 20.41785952958477,
+        "certificate": {
+          "cutoff": 20.41785952958477,
+          "positive_count": 6,
+          "zero_modes": 1,
+          "cells": 47,
+          "degrees_of_freedom": 48,
+          "refinement": 0,
+          "hmax_exact": "1/41",
+          "cutoff_squared_exact": "33029348473437279968645735399761/79228162514264337593543950336",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 23.559068687997232,
+        "certificate": {
+          "cutoff": 23.559068687997232,
+          "positive_count": 7,
+          "zero_modes": 1,
+          "cells": 54,
+          "degrees_of_freedom": 55,
+          "refinement": 0,
+          "hmax_exact": "1/48",
+          "cutoff_squared_exact": "10993496163509952883532157620689/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 26.700277846365942,
+        "certificate": {
+          "cutoff": 26.700277846365942,
+          "positive_count": 8,
+          "zero_modes": 1,
+          "cells": 60,
+          "degrees_of_freedom": 61,
+          "refinement": 0,
+          "hmax_exact": "1/54",
+          "cutoff_squared_exact": "14120535072208967536680835328601/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 29.84148700473466,
+        "certificate": {
+          "cutoff": 29.84148700473466,
+          "positive_count": 9,
+          "zero_modes": 1,
+          "cells": 66,
+          "degrees_of_freedom": 67,
+          "refinement": 0,
+          "hmax_exact": "1/60",
+          "cutoff_squared_exact": "1102403365280735013831696559641/1237940039285380274899124224",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 32.982696163164626,
+        "certificate": {
+          "cutoff": 32.982696163164626,
+          "positive_count": 10,
+          "zero_modes": 1,
+          "cells": 72,
+          "degrees_of_freedom": 73,
+          "refinement": 0,
+          "hmax_exact": "1/66",
+          "cutoff_squared_exact": "21547252480438350693451069634209/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 36.12390532157709,
+        "certificate": {
+          "cutoff": 36.12390532157709,
+          "positive_count": 11,
+          "zero_modes": 1,
+          "cells": 79,
+          "degrees_of_freedom": 80,
+          "refinement": 0,
+          "hmax_exact": "1/73",
+          "cutoff_squared_exact": "25846930979958911963747616758329/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 38.47981219034706,
+        "certificate": {
+          "cutoff": 38.47981219034706,
+          "positive_count": 12,
+          "zero_modes": 1,
+          "cells": 83,
+          "degrees_of_freedom": 84,
+          "refinement": 0,
+          "hmax_exact": "1/77",
+          "cutoff_squared_exact": "7332051191255825491379413813921/4951760157141521099596496896",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      }
+    ],
+    "vertex_targets": [
+      [
+        {
+          "start_value": "8795556134915/8796093022208",
+          "end_value": "8795556134915/8796093022208",
+          "start_derivative": "0",
+          "end_derivative": "0"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "-282825427801363795565109896208989585871886938672705496968222647727332865418568243/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-17035122430244998659792664099318681559996546588631129103932030083928775543409/10000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "141412682704634386262865175075919964001677172293699632096370034890305523093833041/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "681404847103180716799223611456136059056493811484662249925634888820815356416801/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "282825261422453929588690141301245147984998609075114021742423440244881513323372333/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "3066321436164691400061585659696475051441209357106139873292189207907738185105613/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-70706278960233639986345700165392050767996559859085469258658350836572664386819977/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-5451237173413807246431774929625765959042553233272461172239748078341083730581861/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-3184331462300333/2251799813685248",
+          "end_value": "282824928664732118469352231398423093242712625310549778709103190149821064019399001/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "34070224817845403934414595803725041203007063540194525608950911870599504112599/800000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-141412349946937022038854697110858049246147182763899426214928120198698632977462339/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-12265277627388839924205854580722106207637655199079769646140393148705206704168167/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "282824429528394026180738539749324758052372046942862131884016492375115498268890729/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "16694400339851863537882379941805510609828403314960868356663385945310231930070493/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "3184331462300333/2251799813685248",
+          "end_value": "282824117568331871449433005144023179118366996312997024644541178409006320407270783/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "1090246151954016948563301884805859680590875532774648403891049125779455961897627/10000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "796082865575083/562949953421312",
+          "end_value": "-141411882006866663087725028463017428822495972742468408304303399643692418181199237/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-6899211055469693522224350129286533825770773632417478741819160425571557316072211/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-8838230277020330148748749662357640454706872267502419978953172349301060996691353/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-17035081092313320299016331828486128806075894099178720836816576468817933074581153/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "8838216628785675387279970604347782311912421468772719886650289833206519340326647/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "20612437511639350914758303647183546446428226593396794893584816014107155959750701/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "796082865575083/562949953421312",
+          "end_value": "70705613445817652874213581258146942426578646990984653341435479466714719839758441/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "49060980633365455614741032537766078658793028880564842961753862547913119849791227/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      [
+        {
+          "start_value": "8795556134915/8796093022208",
+          "end_value": "8795556134915/8796093022208",
+          "start_derivative": "0",
+          "end_derivative": "0"
+        },
+        {
+          "start_value": "-3184331462300329/2251799813685248",
+          "end_value": "-282825427801363795565109896208989585871886938672705496968222647727332865418568243/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "4422300810075106787602679120655/21267647932558653966460912964485513216",
+          "end_derivative": "17035122430244998659792664099318681559996546588631129103932030083928775543409/10000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600637/4503599627370496",
+          "end_value": "141412682704634386262865175075919964001677172293699632096370034890305523093833041/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-17689203240300405930288123617265/21267647932558653966460912964485513216",
+          "end_derivative": "-681404847103180716799223611456136059056493811484662249925634888820815356416801/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "3184331462300301/2251799813685248",
+          "end_value": "282825261422453929588690141301245147984998609075114021742423440244881513323372333/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-19900353645337923126680706862093/10633823966279326983230456482242756608",
+          "end_derivative": "-3066321436164691400061585659696475051441209357106139873292189207907738185105613/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600553/4503599627370496",
+          "end_value": "-70706278960233639986345700165392050767996559859085469258658350836572664386819977/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "35378406480600663319718097177045/10633823966279326983230456482242756608",
+          "end_derivative": "5451237173413807246431774929625765959042553233272461172239748078341083730581861/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600491/4503599627370496",
+          "end_value": "282824928664732118469352231398423093242712625310549778709103190149821064019399001/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-3454922507871147239329094637891/664613997892457936451903530140172288",
+          "end_derivative": "-34070224817845403934414595803725041203007063540194525608950911870599504112599/800000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-3184331462300207/2251799813685248",
+          "end_value": "-141412349946937022038854697110858049246147182763899426214928120198698632977462339/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "9950176822668863420273361428775/1329227995784915872903807060280344576",
+          "end_derivative": "12265277627388839924205854580722106207637655199079769646140393148705206704168167/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600323/4503599627370496",
+          "end_value": "282824429528394026180738539749324758052372046942862131884016492375115498268890729/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-27086592461709556147134428671779/2658455991569831745807614120560689152",
+          "end_derivative": "-16694400339851863537882379941805510609828403314960868356663385945310231930070493/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600219/4503599627370496",
+          "end_value": "282824117568331871449433005144023179118366996312997024644541178409006320407270783/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-17689203240300023968081452040875/1329227995784915872903807060280344576",
+          "end_derivative": "-1090246151954016948563301884805859680590875532774648403891049125779455961897627/10000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600099/4503599627370496",
+          "end_value": "-141411882006866663087725028463017428822495972742468408304303399643692418181199237/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "5596974462751142815754669581707/332306998946228968225951765070086144",
+          "end_derivative": "6899211055469693522224350129286533825770773632417478741819160425571557316072211/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924599967/4503599627370496",
+          "end_value": "-8838230277020330148748749662357640454706872267502419978953172349301060996691353/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "13819690031484208763453256380631/664613997892457936451903530140172288",
+          "end_derivative": "17035081092313320299016331828486128806075894099178720836816576468817933074581153/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924599821/4503599627370496",
+          "end_value": "8838216628785675387279970604347782311912421468772719886650289833206519340326647/6250000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-522557029315492656959207677241/20769187434139310514121985316880384",
+          "end_derivative": "-20612437511639350914758303647183546446428226593396794893584816014107155959750701/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924599659/4503599627370496",
+          "end_value": "70705613445817652874213581258146942426578646990984653341435479466714719839758441/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-9950176822668470848005393419689/332306998946228968225951765070086144",
+          "end_derivative": "-49060980633365455614741032537766078658793028880564842961753862547913119849791227/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      [
+        {
+          "start_value": "8795556134915/8796093022208",
+          "end_value": "8795556134915/8796093022208",
+          "start_derivative": "0",
+          "end_derivative": "0"
+        },
+        {
+          "start_value": "-3184331462300329/2251799813685248",
+          "end_value": "-282825448598729822791141242250311300277728788472618822233030866939939247346477351/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-4422300810075106787602679120655/21267647932558653966460912964485513216",
+          "end_derivative": "-158632579184623613412363061019818785132715864638734901068837463478687/12500000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600637/4503599627370496",
+          "end_value": "56565089719745964558227555927708834505096238785907557786424693551951397957702391/40000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "17689203240300405930288123617265/21267647932558653966460912964485513216",
+          "end_derivative": "158632579184623613412362413644039771436252152954659012822665266501413/3125000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "3184331462300301/2251799813685248",
+          "end_value": "56565089719745964558226401723786458587484562905437361329551158465776418527833307/40000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "19900353645337923126680706862093/10633823966279326983230456482242756608",
+          "end_derivative": "4568618280517160496869021208130459894475359526739302482729547250495197/40000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600553/4503599627370496",
+          "end_value": "-2828254485987298227911239291914756615164908157572136557284938710390279595603/2000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-35378406480600663319718097177045/10633823966279326983230456482242756608",
+          "end_derivative": "-40609940271263645033564114980076471462501710391905633698475281566626157/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600491/4503599627370496",
+          "end_value": "141412724299364933600017263181217947601057860317674406609630064316366347885074569/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "3454922507871147239329094637891/664613997892457936451903530140172288",
+          "end_derivative": "6345303167384945173998881229744352449471120014918412066182468019687817/20000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-3184331462300207/2251799813685248",
+          "end_value": "-70706362149682455697775211278257035791064324536952431647755792328882092775144329/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-9950176822668863420273361428775/1329227995784915872903807060280344576",
+          "end_derivative": "-91372365610343209937377068166570790886406702821470877071038876760810669/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600323/4503599627370496",
+          "end_value": "452520717757967716465737344739259609983172501974820647573951721294570864854929/320000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "27086592461709556147134428671779/2658455991569831745807614120560689152",
+          "end_derivative": "15545992760093114742358711433165853583201328153906022383731884124868037/25000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600219/4503599627370496",
+          "end_value": "141412724299364933599994756204731617207098597373526114645790750177469832266117959/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "17689203240300023968081452040875/1329227995784915872903807060280344576",
+          "end_derivative": "40609940271263651410086764172942276826976309385919166954960460853433459/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600099/4503599627370496",
+          "end_value": "-70706362149682444595531980232564902489202453551833207993485560397616203615482857/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-5596974462751142815754669581707/332306998946228968225951765070086144",
+          "end_derivative": "-12849238913954510265146599794589642161503473406245741590067715708350879/12500000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924599967/4503599627370496",
+          "end_value": "-282825448598729822791026976061996084460085202976828679387163806410401811062474573/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "-13819690031484208763453256380631/664613997892457936451903530140172288",
+          "end_derivative": "-126906063347698883553323111941630884835358604218398184034419993497207873/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924599821/4503599627370496",
+          "end_value": "282825448598729822791002737779626190198594613552086017680096470317686729614918577/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "522557029315492656959207677241/20769187434139310514121985316880384",
+          "end_derivative": "307112673301431291883668941046970469556757907920740533947320704207480649/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924599659/4503599627370496",
+          "end_value": "2209573817177576393609806297524608805878327194478617534954380309050126143083901/1562500000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "9950176822668470848005393419689/332306998946228968225951765070086144",
+          "end_derivative": "73097892488274556472145373826630686683729957532822093653235341474212063/40000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      [
+        {
+          "start_value": "8795556134915/8796093022208",
+          "end_value": "8795556134915/8796093022208",
+          "start_derivative": "0",
+          "end_derivative": "0"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-282825448598729822791141242250311300277728788472618822233030866939939247346477351/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "158632579184623613412363061019818785132715864638734901068837463478687/12500000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "56565089719745964558227555927708834505096238785907557786424693551951397957702391/40000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-158632579184623613412362413644039771436252152954659012822665266501413/3125000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "56565089719745964558226401723786458587484562905437361329551158465776418527833307/40000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-4568618280517160496869021208130459894475359526739302482729547250495197/40000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-2828254485987298227911239291914756615164908157572136557284938710390279595603/2000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "40609940271263645033564114980076471462501710391905633698475281566626157/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "3184331462300333/2251799813685248",
+          "end_value": "141412724299364933600017263181217947601057860317674406609630064316366347885074569/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-6345303167384945173998881229744352449471120014918412066182468019687817/20000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-70706362149682455697775211278257035791064324536952431647755792328882092775144329/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "91372365610343209937377068166570790886406702821470877071038876760810669/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "452520717757967716465737344739259609983172501974820647573951721294570864854929/320000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-15545992760093114742358711433165853583201328153906022383731884124868037/25000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "3184331462300333/2251799813685248",
+          "end_value": "141412724299364933599994756204731617207098597373526114645790750177469832266117959/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-40609940271263651410086764172942276826976309385919166954960460853433459/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-796082865575083/562949953421312",
+          "end_value": "-70706362149682444595531980232564902489202453551833207993485560397616203615482857/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "12849238913954510265146599794589642161503473406245741590067715708350879/12500000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-6368662924600665/4503599627370496",
+          "end_value": "-282825448598729822791026976061996084460085202976828679387163806410401811062474573/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "126906063347698883553323111941630884835358604218398184034419993497207873/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "6368662924600665/4503599627370496",
+          "end_value": "282825448598729822791002737779626190198594613552086017680096470317686729614918577/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-307112673301431291883668941046970469556757907920740533947320704207480649/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "796082865575083/562949953421312",
+          "end_value": "2209573817177576393609806297524608805878327194478617534954380309050126143083901/1562500000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start_derivative": "0",
+          "end_derivative": "-73097892488274556472145373826630686683729957532822093653235341474212063/40000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    ],
+    "vertex_policy": "length_aware",
+    "limits": "exact specified input-float graph; independent proof/code review still required; no exact multiplicity claim"
+  },
+  "reason": "Raw span bound exceeds declared target",
+  "seconds": {
+    "graph_setup": 0.00011970801278948784,
+    "discovery_and_recovery": 0.6242734580300748,
+    "coverage": 0.005472708027809858,
+    "spatial_assurance": 0.32048995792865753,
+    "worker_total_including_data_preparation": 0.9519072080729529,
+    "solver_total_excluding_data_preparation": 0.9519072080729529
+  },
+  "request_fingerprint": "a78825141cbfaee335964e67ba9d4ab82b3d51134e19e3f5f1762972b67fc008",
+  "parent_wall_seconds": 1.2118135408964008,
+  "worker_exit_code": 0,
+  "seal_sha256": "546a7ba2b74b7200d07effe547c08a3ceea261a8fb56861c188cb2f9da5bedaf"
+}

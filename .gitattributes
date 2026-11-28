@@ -1,0 +1,5 @@
+* text=auto
+solver/** -text
+*.npz binary
+*.pdf binary
+*.png binary

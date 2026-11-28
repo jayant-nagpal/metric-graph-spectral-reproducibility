@@ -1,0 +1,11 @@
+{
+  "digits": 80,
+  "geometry": "symbolic sqrt(2),sqrt(3),sqrt(5)",
+  "positive_modes": 101,
+  "max_primary_frequency_discrepancy": "0.0000000000000063623315255379880168615975120409612430465201093451110620792893012901489228087848",
+  "mode51_frequency": "30.218524084219707529289919944356432289931676958281835840816951300058164781361968",
+  "mode51_poisson_coefficient": "0.0000012263615816138892926161006331879324485189569712363230227041123904791479020000129",
+  "exact_basis_tail_sup_lower_diagnostic": "0.00000052860745210754122055670779888821895511346677334928037609444749817340220668112644",
+  "argument": "For exact ordered truncation, |alpha_51| <= ||tail_50||_infinity * ||phi_51||_L1 <= ||tail_50||_infinity * sqrt(total length). Constant alignment does not alter a positive-mode coordinate.",
+  "scope": "80-digit roots/quadrature support the analytical omitted-mode diagnostic; these are not validated interval endpoints."
+}

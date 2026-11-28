@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,listings,microtype}
+\definecolor{accent}{RGB}{72,122,153}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{black!15}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_{\Hh}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\title{A reproducible spectral workflow on metric graphs\\\large Algorithm and run protocol: version 1.0.0}
+\author{Research working document for Jay}\date{22 November 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We describe the frozen implementation used to compute a finite spatial spectrum and a checked ordinary-wave reconstruction. Numerical discovery is separated from acceptance. Repeated levels are handled as subspaces, and inconclusive checks are reported rather than converted into successful answers. The source, examples, proof notes and commands accompany this document. This is a reproducibility record for a scientific prototype. Independent mathematical and code review remain pending.
+\end{abstract}
+\section{The problem and the objects returned}
+A metric graph is a collection of intervals joined at endpoints. Its drawing helps us see the connections, while each interval's arclength is the coordinate used in the equation. Write $m$ for the number of edges, $L_e>0$ for edge $e$'s length, and $c$ for the number of edge-bearing connected components. Parallel edges are separate intervals. A self-loop has two endpoint incidences at the same vertex. Reversing a coordinate changes signs and coefficients, not the physical problem.
+
+For edge functions $u=(u_e)$ and $v=(v_e)$ define
+\begin{equation}\label{eq:inner}
+ \Hh=\bigoplus_e L^2(0,L_e),\qquad
+ \ip{u}{v}=\sum_e\int_0^{L_e}\overline{u_e(x)}v_e(x)\,dx,
+ \qquad \norm{u}^2=\ip{u}{u}.
+\end{equation}
+Thus the squared graph norm is the sum of the squared edge norms. A coefficient vector's Euclidean norm is a different quantity. We normalize functions using \eqref{eq:inner}.
+
+The nonnegative operator is $Au=(-u_e'')_e$. Its domain consists of edgewise $H^2$ functions with a common value at every vertex and with the sum of outgoing derivatives equal to zero. An outgoing derivative is $+u'_e(0)$ at a start and $-u'_e(L_e)$ at an end. A degree-one vertex therefore has a Neumann condition. We solve $A\phi=\lambda\phi$, writing $\lambda=k^2$ for positive frequencies $k$.
+
+Given a cutoff $K>0$, the spatial output covers $0<k<K$, counting multiplicity, together with the $c$ zero modes. Each zero mode is constant on one component and zero elsewhere, with normalization $1/\sqrt{\sum_{e\text{ in component}}L_e}$. Positive outputs are numerical frequencies and sine/cosine coefficient blocks. Error reports concern counted spectral groups and their function spaces. They do not declare every rounded value exact.
+
+The optional temporal problem is $u_{tt}+Au=0$, with $u(0)=f$ and $u_t(0)=g$. The release's checked route accepts real edgewise polynomials and finite sine/cosine expressions. The returned finite reconstruction is compared to the exact mild solution in the norm \eqref{eq:inner} over a requested interval $[0,T]$. Fractional time evolution is outside this release.
+\section{From graph input to candidate modes}
+\subsection{Relation to the source paper}
+Brio, Caputo and Kravitz describe matrix assembly, graphical spacing estimation, interval subdivision, reciprocal-condition minimization and SVD nullspace recovery in Sections 3--3.2 \cite{brio}. We retain the edge representation and modal construction but replace the primary search and add acceptance checks. Our labelled reciprocal-condition baselines are reconstructions, not the authors' executable.
+
+\subsection{Assembly and optional reduction}
+For $k>0$ write
+\begin{equation}\label{eq:shape}
+ \phi_e(x)=a_e\sin(kx)+b_e\cos(kx),\qquad
+ z=(a_1,b_1,\ldots,a_m,b_m)^\mathsf T.
+\end{equation}
+At a vertex of degree $d$, use $d-1$ independent value equalities and one signed flux equation. Divide the flux row by $k$ only for positive $k$. Altogether this produces $M(k)z=0$ with $M(k)\in\mathbb R^{2m\times2m}$. Keeping endpoint incidences, rather than only neighbouring vertex names, preserves both loop endpoints and parallel edges. Zero modes are constructed separately because \eqref{eq:shape} degenerates at $k=0$.
+
+On the primary route, transparent degree-two vertices may first be removed and their intervals concatenated. This preserves the operator up to the coordinate identification \cite{kennedy}. The implementation performs this contraction only when every exact sum of stored lengths is again representable in binary64. Otherwise it declines the reduction. Pullback and verification are always interpreted on the original graph.
+
+\subsection{Count-driven discovery}
+To find candidates we use the endpoint scattering matrix $S$, with local weights $2/d-\delta_{ij}$ composed with reversal of endpoint direction. Let
+\[
+ U(k)=S\,\operatorname{diag}(e^{ik\ell_1},\ldots,e^{ik\ell_{2m}}),
+\]
+where each physical length appears twice. A positive resonance has an eigenvalue $1$ of $U(k)$. Monotone unitary families provide the theoretical setting \cite{grieser}. With eigenphases $\theta_j(k)\in[0,2\pi)$, the implementation evaluates the count proposal
+\begin{equation}\label{eq:proposal}
+ \widetilde N(k)=\frac{2k\sum_eL_e-\sum_{j=1}^{2m}\theta_j(k)
+                  +\pi(2m-\nu)}{2\pi},\qquad
+ \nu=m-|V|+2c.
+\end{equation}
+Away from cuts at a resonance this represents the positive count. Floating evaluation of \eqref{eq:proposal} is only a proposal, not its own certificate.
+
+Start with $(0,K)$ and its proposed count. Split occupied intervals and discard intervals with zero count change. Use the midpoint, then split fractions $7/16,9/16,3/8,5/8$ if a cut is unresolved. A binary64 eigenvalue too close to $1$, or an inconsistent integer count, triggers independent calculations at 60 and 90 decimal digits. Both must agree. The floating guard is $128\epsilon(2m)\max(1,|k|L_{\max})$, with an additional integer-consistency guard. These are engineering safeguards. Agreement at two precisions is not a proof of a count.
+
+Stop subdividing when a physical window is no wider than $2\cdot10^{-10}/L_{\max}$. Its count change requests that many directions. Safeguarded local SVD/Newton refinement (at most eight steps) and nullspace recovery produce candidates. Short-edge or close-window triggers use 60-digit local recovery. The graph Gram matrix of the recovered functions is factored to normalize their span. All requested directions are retained. A binary64 dense $2m$ eigensolve or SVD costs $O(m^3)$ arithmetic operations. The total search also depends on the number of queries and precision escalation. Exact rational verification has additional mesh and integer-size costs, so this is not an end-to-end $O(m^3)$ claim. A close group may contain distinct levels, so its dimension is not a declaration of exact degeneracy.
+\section{What makes a spatial answer acceptable?}
+A small singular value says that the vertex equations are nearly satisfied. It does not alone prove that all levels were found or that the eigenfunctions have small forward error. The following checks have distinct jobs.
+
+\subsection{Independent counts}
+Build continuous piecewise-linear finite elements with consistent mass on the same graph. Cell interiors stay private to their edges. Graph finite elements are established background \cite{arioli}, while the particular bound below is derived in \texttt{docs/count\_argument.md}.
+
+Let $h$ be the maximum cell length, $C=h/3$, $E$ an eigenvalue threshold, $n_h$ the number of positive discrete modes, and $N_h(E)$ the positive discrete count. A Ritz-projection error argument yields
+\[
+ \frac{\lambda_{h,j}}{1+C^2\lambda_{h,j}}\leq\lambda_j\leq\lambda_{h,j},
+ \qquad \lambda_{n_h+1}\geq C^{-2}.
+\]
+For $C^2E<1$ this gives
+\begin{equation}\label{eq:count}
+ N_h(E)\leq N_\Gamma(E)\leq N_h\!\left(\frac{E}{1-C^2E}\right).
+\end{equation}
+Equal endpoints establish the count. Every finite-element entry and comparison threshold is rational. Exact symmetric elimination of the stiffness-minus-threshold-times-mass pencil gives its inertia, with component zeros removed explicitly. No rounded eigensolver sign determines this count. Singular comparisons and exhausted mesh budgets remain unresolved.
+
+Apply \eqref{eq:count} to the whole band and boundaries between returned groups. The sum of recovered dimensions must agree. This detects missing directions even when their matrix residuals would otherwise look small. It does not ensure that the finite budget can resolve every graph or every very narrow gap.
+
+\subsection{Eigenvalue and subspace bounds}
+Raw functions \eqref{eq:shape} can have tiny endpoint defects and still lie outside $D(A)$. Add an edgewise cubic Hermite correction to impose common vertex values and exactly balanced fluxes. Rational intervals enclose the exact correction. Write $\psi_j$ for the corrected functions in a counted group of dimension $q$, $\Psi z=\sum_jz_j\psi_j$, and $P$ for the exact spectral projection onto that group.
+
+Choose an eigenvalue centre $\mu$ and a certified distance $d>0$ from $\mu$ to every eigenvalue outside the group. Enclosed Gram integrals establish $\norm{\Psi z}^2\geq g\norm{z}_2^2$ with $g>0$. Let $r^2$ bound $\sum_j\norm{(A-\mu)\psi_j}^2$. Then
+\begin{equation}\label{eq:span}
+ \norm{(I-P)\Psi z}\leq\frac r d\norm{z}_2,\qquad
+ \operatorname{dist}(\operatorname{ran}\Psi,\operatorname{ran}P)
+ \leq\frac r{d\sqrt g}.
+\end{equation}
+Here distance means the operator norm of the difference of the two orthogonal projectors. If $g_P=g-r^2/d^2>0$, every eigenvalue in the group satisfies
+\[
+ |\lambda-\mu|\leq r/\sqrt{g_P}.
+\]
+The result is intersected with the count interval and converted to outward frequency bounds. A correction/Gram transfer also bounds the original raw numerical span. Default acceptance requires every raw-span bound to be at most $10^{-8}$.
+
+The optimized route first attempts direct verification. Where available it can use a higher-precision retained helper and a complete coefficient/frequency Lipschitz transfer to the unchanged public modes. If this bound is insufficient it falls back to full integration. The helper's existence is not acceptance. All count, gap, Gram and original-graph transfer obligations still apply. Details are in the spatial and transfer proof notes. These are working mathematical arguments, not externally reviewed software certificates.
+\section{From accepted modes to a checked wave}
+Let $\widehat\phi_j$ denote the graph-normalized numerical modes, with positive frequencies $k_j$ and the component zero modes. Compute $c_j=\ip{\widehat\phi_j}{f}$ and $d_j=\ip{\widehat\phi_j}{g}$ using the inner product \eqref{eq:inner}. These are numerical projections onto the returned basis. For positive frequencies set
+\begin{equation}\label{eq:time}
+ a_j(t)=c_j\cos(k_jt)+d_j\frac{\sin(k_jt)}{k_j}.
+\end{equation}
+For zero modes use $a_j(t)=c_j+td_j$. No division by a tiny replacement for zero is used.
+
+For the full-wave check construct
+\[
+ V(t)=\sum_j a_j(t)\psi_j,
+\]
+where $\psi_j=\widehat\phi_j+p_j$ is the conforming correction described above. These corrected functions are verification functions, generally not exact eigenfunctions. In particular, they must not be passed into a future fractional spectral formula as if their residual vanished.
+
+The defect is $R(t)=V_{tt}+AV$. Since the uncorrected shape solves its edge equation exactly as a function of its stored parameters,
+\[
+ R(t)=\sum_j a_j(t)(-p_j''-k_j^2p_j).
+\]
+Validated integration bounds $\varepsilon_f\geq\norm{f-V(0)}$, $\varepsilon_g\geq\norm{g-V_t(0)}$, and $\rho\geq\sup_{0\leq t\leq T}\norm{R(t)}$. The wave propagator has norms $\norm{\cos(t\sqrt A)}\leq1$ and $\norm{\sin(t\sqrt A)/\sqrt A}\leq t$, with the continuous value $t$ at zero. Variation of constants therefore gives
+\begin{equation}\label{eq:wave}
+ \boxed{\sup_{0\leq t\leq T}\norm{u(t)-V(t)}
+ \leq B:=\varepsilon_f+T\varepsilon_g+\tfrac12T^2\rho.}
+\end{equation}
+This includes omitted modes through the initial mismatch. It does not infer a negligible tail from a few small coefficients.
+
+The target is $\mathrm{atol}+\mathrm{rtol}(\norm f+T\norm g)$. Acceptance uses an upper enclosure for $B$ and a lower enclosure for this target. Endpoints are rational, so their comparison introduces no rounded acceptance sign. Ordinary numerical samples of $V$ are convenient visual outputs. A graph-$L^2$ bound does not become a pointwise error bound for those samples.
+
+\subsection{The locked arithmetic optimizations}
+Exact interval multiplication uses point/sign information to avoid redundant rational products. Only identically zero interval coefficients are skipped. Larger trigonometric arguments use quadrant identities \cite{dlmf}: choose an integer $q$, enclose $r=z-q\pi/2$, evaluate the existing Taylor enclosure near its midpoint, and enlarge by the full residual uncertainty using the derivative bound $1$. Restore the quadrant and sign. The original frequency is never snapped to a multiple of $\pi$.
+
+The Taylor target remains $10^{-42}$ with at most 256 terms. This internal target is distinct from the $10^{-8}$ spatial/wave acceptance scale and from machine epsilon. Huge arguments may amplify the enclosure of $\pi$ enough to make the result inconclusive. Optimizations preserve that uncertainty rather than silently removing it.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm, every node/.style={draw=black!25,rounded corners,inner sep=5pt,font=\small}, >=Stealth]
+\node (a) {Graph};\node[right=of a] (b) {Propose};\node[right=of b] (c) {Recover};\node[right=of c,draw=accent] (d) {Check};\node[right=of d] (e) {Reconstruct};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\emph{Workflow.} Checked counts and subspaces support the spatial result. Equation \eqref{eq:wave} is an additional requirement for a checked full-wave result.
+\section{Run protocol and recorded settings}
+\subsection{Environment and integrity}
+Extract \texttt{metric\_graph\_solver\_v1.0.0.zip}, then open a terminal in that folder. The recorded environment is Python 3.11.7, NumPy 1.26.4, SciPy 1.11.4, mpmath 1.3.0 and Matplotlib 3.8.0. Jay's existing Python is \texttt{/Users/jnagpal/anaconda3/bin/python}. On another machine use Python 3.11 and the following commands. Installation requires internet access.
+\begin{lstlisting}
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r metric_graph_solver/requirements-visual.txt
+.venv/bin/python verify_release.py
+.venv/bin/python -m unittest discover -s tests -v
+\end{lstlisting}
+The manifest fixes recorded source, documentation, examples and fixtures. Generated runs and validation logs are separate. A hash check detects changed bytes, not a mathematical error. Floating outputs and timings can differ across platforms or BLAS libraries, especially the basis within a repeated eigenspace.
+
+\subsection{A complete example}
+The bundled JSON examples specify all lengths, connections, initial expressions, cutoff, horizon and tolerances. Run each with a fresh output directory:
+\begin{lstlisting}
+.venv/bin/python run_graph.py --input examples/star.json --out runs/star_01 --timeout 120
+.venv/bin/python run_graph.py --input examples/pumpkin.json --out runs/pumpkin_01 --timeout 120
+.venv/bin/python run_graph.py --input examples/tadpole.json --out runs/tadpole_01 --timeout 120
+.venv/bin/python -m metric_graph_solver.visual_check --out runs/textbook_01
+\end{lstlisting}
+The last command recomputes the textbook-style report, including exact-reference comparisons and figures. It is a fixed example report, while \texttt{run\_graph.py} accepts a graph JSON file. A one-loop spatial-only input is also supplied as \texttt{examples/circle\_spatial.json}.
+
+For these three worked graphs $K$ is the stored binary64 value of $3.25\pi$. The star and pumpkin edges have length $1$. The tadpole has tail length $1$ and loop length $2$. Each band has nine positive directions plus one constant. Wave examples use $g=0$, $T=10$, $\mathrm{atol}=10^{-12}$ and $\mathrm{rtol}=10^{-8}$. Initial expressions are transcribed from the saved analytical draft. Rational strings encode exact stored parameters. A string encoding a binary64 approximation to $\pi$ does not mean symbolic mathematical $\pi$.
+
+The graph file may contain integer/string vertex labels, unique edge IDs and positive finite numeric lengths. Edge data contain increasing-order polynomial coefficients and sine/cosine pairs \texttt{[amplitude,frequency]}. Both $f$ and $g$ must name every edge. Unknown keys/backends are refused. Lengths and cutoff are interpreted as their supplied binary64 values. Bounds do not automatically include geometry measurement error or a difference from an intended exact radical.
+
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Setting & Locked default\\\midrule
+Scaled discovery window & $2\cdot10^{-10}$\\
+Local recovery diagnostic tolerance & $10^{-8}$\\
+Discovery eigensolve budget & $20{,}000$\\
+Independent coverage budget & $4096$ cells, five refinements\\
+Scaled grouping gap & $10^{-5}$\\
+Raw subspace target & $10^{-8}$\\
+Baseline acceptance / rank diagnostic & $10^{-10}$ / $10^{-9}$\\
+Taylor enclosure target / term budget & $10^{-42}$ / $256$\\\bottomrule
+\end{tabular}\end{center}
+Phase fallback uses 60/90 digits. These are our policies, not tolerances attributed to Brio. A narrow search window is not itself a proved frequency enclosure. User overrides must be reported with the experiment.
+\section{Interpreting and reproducing the result}
+\texttt{result.json} is the authoritative attempt record. It contains the input/source-manifest hashes, graph, selected verification path, diagnostics, timings, coefficient blocks and spatial certificate. Coefficient rows alternate sine/cosine per edge as in \eqref{eq:shape}. Each block column represents one function. Zero modes precede positive modes in the projection arrays. Wave runs also save projections, corrected expressions and the complete certificate from \eqref{eq:wave}. \texttt{samples.npz} contains optional rounded samples and can be loaded with \texttt{numpy.load(path,allow\_pickle=False)}.
+
+A successful spatial-only run has status \texttt{spatial\_only\_resolved}. A checked wave run has status \texttt{spatial\_and\_wave\_resolved}. Both have \texttt{accepted=True} and exit code 0. The former makes no temporal claim. Inconclusive calculations, invalid worker input and deadline exhaustion have \texttt{accepted=False} and exit code 1. File/usage/integrity errors can instead terminate with an error. Existing output directories are never overwritten.
+
+The parent runner applies a 120-second default worker deadline covering setup, discovery, recovery, checking, wave projection/verification and requested samples, including worker startup. Hash checks and input copying occur before the worker timer. The result records parent wall time separately from solver stage timings. Partial worker files left by an interrupted attempt are not accepted evidence. Read the parent-written \texttt{result.json}.
+
+\subsection{Reproducing the performance experiment}
+The archive includes the unchanged before/after sources for the last arithmetic optimization. Run from the release root:
+\begin{lstlisting}
+.venv/bin/python benchmarks/quadrant/compare.py --out runs/quadrant_comparison_01
+\end{lstlisting}
+The archived runner checks hashes and uses sequential fresh processes, one BLAS thread, rotated condition order, one warmup and three measured attempts per graph/version/backend. Both phase and reciprocal-condition backends receive the same arithmetic optimization. Each worker has a 120-second deadline. Timed stages include setup, spatial work, projection and wave verification, and consistently exclude startup, oracle checks and plotting. This timing is a different scope from the generic runner's parent wall time.
+
+The original 36 measured attempts and 12 warmups all resolved. Phase medians before/after the last optimization were $415.13/303.86$ ms (star), $305.72/276.55$ ms (pumpkin) and $460.73/216.71$ ms (tadpole). Optimized reciprocal-condition medians were $315.61$, $268.14$ and $215.75$ ms respectively. Public modes/projections were unchanged for each method. Thus the optimization helped its own predecessor, while comparisons between optimized methods were mixed. These observations do not establish dominance over the authors' code or a general complexity improvement.
+
+\subsection{Evidence and limits}
+Main-example exact frequencies were enclosed, with a recorded frequency-reference upper error below $5.83\cdot10^{-16}$. Uniform phase-wave bounds were approximately $2.38\cdot10^{-13}$, $4.37\cdot10^{-12}$ and $3.30\cdot10^{-13}$ on the star, pumpkin and tadpole pilot. These are distinct from a universal machine-epsilon solution guarantee. Saved pre-release evidence is in \texttt{validation/pre\_release}. The release suite passes 126 test methods, including seven runner checks. Fresh star, pumpkin and tadpole CLI runs pass the same spatial and full-wave targets. Release-specific extraction and example checks are recorded separately in \texttt{validation}.
+
+The algorithm is formulated for finite Kirchhoff--Neumann metric multigraphs. Reliable completion has been tested on specified examples and stress cases, not every such graph. Extreme length ratios, large cutoffs, almost coincident levels, restrictive budgets and conservative enclosures can lead to refusal. A counted group need not resolve its internal eigenvalue ordering. No random-graph evidence is claimed here. The next experiment must use this frozen v1, a recorded seed and an unchanged acceptance policy, retaining both failures and successes.
+
+\begin{thebibliography}{9}\small
+\bibitem{brio} M. Brio, J.-G. Caputo and H. Kravitz, Spectral solutions of PDEs on networks, \emph{Applied Numerical Mathematics} 172 (2022), 99--117. \href{https://doi.org/10.1016/j.apnum.2021.09.021}{doi:10.1016/j.apnum.2021.09.021}. Edgewise spectral construction and comparison framework.
+\bibitem{grieser} D. Grieser, Monotone unitary families, \emph{Proceedings of the American Mathematical Society} 141 (2013), 997--1005. \href{https://doi.org/10.1090/S0002-9939-2012-11552-7}{doi:10.1090/S0002-9939-2012-11552-7}. Theoretical unitary-family context, not certification of floating phase counts.
+\bibitem{arioli} M. Arioli and M. Benzi, A finite element method for quantum graphs, \emph{IMA Journal of Numerical Analysis} 38 (2018), 1119--1163. \href{https://doi.org/10.1093/imanum/drx029}{doi:10.1093/imanum/drx029}. Graph finite-element background, not attribution of our particular count proof.
+\bibitem{kennedy} J. B. Kennedy, P. Kurasov, G. Malenov\'a and D. Mugnolo, On the spectral gap of a quantum graph, \emph{Annales Henri Poincar\'e} 17 (2016), 2439--2473. \href{https://doi.org/10.1007/s00023-016-0460-2}{doi:10.1007/s00023-016-0460-2}. Invariance under insertion/removal of degree-two vertices.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/4.19}{Section 4.19} and \href{https://dlmf.nist.gov/4.21}{Section 4.21}, accessed 22 November 2026. Sine/cosine series and addition identities. The enclosure propagation is explained in the accompanying proof note.
+\end{thebibliography}
+\end{document}

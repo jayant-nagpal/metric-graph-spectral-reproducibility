@@ -1,0 +1,14 @@
+{
+  "base_graphs": 36,
+  "analytic_reference_graphs": 33,
+  "mixed_fem_reference_graphs": 3,
+  "spatial_points_per_method": 80,
+  "wave_points_per_method": 48,
+  "timing_points_per_method": 12,
+  "methods": 3,
+  "spatial_attempts": 240,
+  "wave_attempts": 144,
+  "timing_attempts_including_warmups": 144,
+  "status": "predeclared; no solver or benchmark execution",
+  "solver_imported": false
+}

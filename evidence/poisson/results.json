@@ -1,0 +1,237 @@
+{
+  "status": "completed",
+  "scope": "fresh frozen-v1 adaptive discovery, exact band count, Gaussian Poisson projection and independent floating parity/reference checks; not a full per-group spatial or continuous-sup certificate",
+  "lengths": [
+    1.4142135623730951,
+    1.7320508075688772,
+    2.23606797749979
+  ],
+  "cutoff": 60,
+  "positive_directions": 101,
+  "band_count": {
+    "cutoff": 60.0,
+    "positive_count": 101,
+    "zero_modes": 1,
+    "cells": 2588,
+    "degrees_of_freedom": 2587,
+    "refinement": 2,
+    "hmax_exact": "3900231685776981/1873497444986126336",
+    "cutoff_squared_exact": "3600",
+    "status": "band count established by rational inertia and conforming bounds",
+    "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+    "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+  },
+  "max_frequency_difference_parity": 1.0658141036401503e-13,
+  "projection_240_360_difference": 1.887379141862766e-14,
+  "fifty_positive": {
+    "positive_modes": 50,
+    "mean_aligned_sampled_max": 3.0365395640503945e-05,
+    "equal_edge_sample_LS_max": 3.0364892195718085e-05,
+    "h001_grid_LS_max_on_fine_grid": 3.036483309092064e-05,
+    "h001_grid_LS_max_on_coarse_grid": 3.0035173206557908e-05,
+    "best_global_constant_sampled_max": 3.0210512091885522e-05,
+    "mean_aligned_sampled_max_per_edge": [
+      8.541271590063737e-06,
+      3.0365395640503945e-05,
+      8.336062757845208e-06
+    ],
+    "mean_aligned_graph_L2": 2.3599635438785485e-05,
+    "mean_aligned_graph_L2_relative": 0.00020537235556294635,
+    "primary_grid_points_per_edge": 16001,
+    "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+  },
+  "independent_parity_fifty": {
+    "positive_modes": 50,
+    "mean_aligned_sampled_max": 3.036539563966434e-05,
+    "equal_edge_sample_LS_max": 3.0364892194947868e-05,
+    "h001_grid_LS_max_on_fine_grid": 3.0364833090150423e-05,
+    "h001_grid_LS_max_on_coarse_grid": 3.003517320572524e-05,
+    "best_global_constant_sampled_max": 3.0210512091094488e-05,
+    "mean_aligned_sampled_max_per_edge": [
+      8.541271589598831e-06,
+      3.036539563966434e-05,
+      8.336062757477447e-06
+    ],
+    "mean_aligned_graph_L2": 2.359963543879239e-05,
+    "mean_aligned_graph_L2_relative": 0.00020537235556300636,
+    "primary_grid_points_per_edge": 16001,
+    "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+  },
+  "cutoff_fifty": {
+    "positive_modes": 84,
+    "mean_aligned_sampled_max": 2.3515693350906197e-09,
+    "equal_edge_sample_LS_max": 2.3514120719991816e-09,
+    "h001_grid_LS_max_on_fine_grid": 2.351201476569198e-09,
+    "h001_grid_LS_max_on_coarse_grid": 2.3505340521201568e-09,
+    "best_global_constant_sampled_max": 2.3510157848294355e-09,
+    "mean_aligned_sampled_max_per_edge": [
+      4.6475024523262576e-10,
+      2.3515693350906197e-09,
+      1.332664277542417e-09
+    ],
+    "mean_aligned_graph_L2": 2.214726216877671e-09,
+    "mean_aligned_graph_L2_relative": 1.9273329084552495e-08,
+    "primary_grid_points_per_edge": 16001,
+    "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+  },
+  "printed_exact_solution_difference_after_constant": 1.0408340855860843e-16,
+  "removed_forcing_mean": -9.801225779793627e-17,
+  "errors": [
+    {
+      "positive_modes": 10,
+      "mean_aligned_sampled_max": 0.03663568965620936,
+      "equal_edge_sample_LS_max": 0.03663524625069902,
+      "h001_grid_LS_max_on_fine_grid": 0.03663577985662571,
+      "h001_grid_LS_max_on_coarse_grid": 0.03663076607119892,
+      "best_global_constant_sampled_max": 0.036625834529880774,
+      "mean_aligned_sampled_max_per_edge": [
+        0.008921564607012142,
+        0.03663568965620936,
+        0.008598977031477342
+      ],
+      "mean_aligned_graph_L2": 0.02507919249564731,
+      "mean_aligned_graph_L2_relative": 0.21824798306754956,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 20,
+      "mean_aligned_sampled_max": 0.009718266481846809,
+      "equal_edge_sample_LS_max": 0.009718545012109309,
+      "h001_grid_LS_max_on_fine_grid": 0.009718125236191956,
+      "h001_grid_LS_max_on_coarse_grid": 0.009717873978862583,
+      "best_global_constant_sampled_max": 0.009701658926909967,
+      "mean_aligned_sampled_max_per_edge": [
+        0.0023174119084296008,
+        0.009718266481846809,
+        0.0010106208694714292
+      ],
+      "mean_aligned_graph_L2": 0.006427424042648632,
+      "mean_aligned_graph_L2_relative": 0.055933712134926254,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 30,
+      "mean_aligned_sampled_max": 0.0019734984946630924,
+      "equal_edge_sample_LS_max": 0.001973538413362126,
+      "h001_grid_LS_max_on_fine_grid": 0.00197350541779346,
+      "h001_grid_LS_max_on_coarse_grid": 0.0019732154169670654,
+      "best_global_constant_sampled_max": 0.0019714732645003605,
+      "mean_aligned_sampled_max_per_edge": [
+        0.0006339726521804034,
+        0.0019734984946630924,
+        0.0005506099765607911
+      ],
+      "mean_aligned_graph_L2": 0.0014080967703502978,
+      "mean_aligned_graph_L2_relative": 0.012253754986179076,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 40,
+      "mean_aligned_sampled_max": 0.0003478003679423594,
+      "equal_edge_sample_LS_max": 0.00034778620522887826,
+      "h001_grid_LS_max_on_fine_grid": 0.0003477894263641326,
+      "h001_grid_LS_max_on_coarse_grid": 0.0003475116258430874,
+      "best_global_constant_sampled_max": 0.0003477437146347309,
+      "mean_aligned_sampled_max_per_edge": [
+        7.521162017368188e-05,
+        0.0003478003679423594,
+        0.00010922738525822456
+      ],
+      "mean_aligned_graph_L2": 0.000258473952263877,
+      "mean_aligned_graph_L2_relative": 0.00224933154314598,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 49,
+      "mean_aligned_sampled_max": 6.160207960034109e-05,
+      "equal_edge_sample_LS_max": 6.16026012191101e-05,
+      "h001_grid_LS_max_on_fine_grid": 6.160264207075161e-05,
+      "h001_grid_LS_max_on_coarse_grid": 6.158839077903544e-05,
+      "best_global_constant_sampled_max": 6.158906662353386e-05,
+      "mean_aligned_sampled_max_per_edge": [
+        2.4114698371303922e-05,
+        6.160207960034109e-05,
+        2.2941428572030576e-05
+      ],
+      "mean_aligned_graph_L2": 4.946504655153546e-05,
+      "mean_aligned_graph_L2_relative": 0.00043046229036635737,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 50,
+      "mean_aligned_sampled_max": 3.03652108497518e-05,
+      "equal_edge_sample_LS_max": 3.0364689230934216e-05,
+      "h001_grid_LS_max_on_fine_grid": 3.0364648379292702e-05,
+      "h001_grid_LS_max_on_coarse_grid": 3.0035173206557908e-05,
+      "best_global_constant_sampled_max": 3.021023284752178e-05,
+      "mean_aligned_sampled_max_per_edge": [
+        8.541271669187944e-06,
+        3.03652108497518e-05,
+        8.336009976669945e-06
+      ],
+      "mean_aligned_graph_L2": 2.3599635670374762e-05,
+      "mean_aligned_graph_L2_relative": 0.00020537235746654248,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 60,
+      "mean_aligned_sampled_max": 3.486162114332836e-06,
+      "equal_edge_sample_LS_max": 3.4860570209682695e-06,
+      "h001_grid_LS_max_on_fine_grid": 3.4858928029748992e-06,
+      "h001_grid_LS_max_on_coarse_grid": 3.485863272811862e-06,
+      "best_global_constant_sampled_max": 3.48553672410018e-06,
+      "mean_aligned_sampled_max_per_edge": [
+        1.073245045016269e-06,
+        3.486162114332836e-06,
+        1.892370570563684e-06
+      ],
+      "mean_aligned_graph_L2": 3.0834155329245348e-06,
+      "mean_aligned_graph_L2_relative": 2.6832970046253677e-05,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 80,
+      "mean_aligned_sampled_max": 5.5992283240491325e-09,
+      "equal_edge_sample_LS_max": 5.5990574052144915e-09,
+      "h001_grid_LS_max_on_fine_grid": 5.600077936096515e-09,
+      "h001_grid_LS_max_on_coarse_grid": 5.5979151106222425e-09,
+      "best_global_constant_sampled_max": 5.58706059888836e-09,
+      "mean_aligned_sampled_max_per_edge": [
+        2.6266173888678246e-09,
+        5.5992283240491325e-09,
+        3.663440190093681e-09
+      ],
+      "mean_aligned_graph_L2": 5.6305145165985735e-09,
+      "mean_aligned_graph_L2_relative": 4.899872422501151e-08,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    },
+    {
+      "positive_modes": 100,
+      "mean_aligned_sampled_max": 4.296403510739566e-12,
+      "equal_edge_sample_LS_max": 4.294078981281757e-12,
+      "h001_grid_LS_max_on_fine_grid": 4.294259392523259e-12,
+      "h001_grid_LS_max_on_coarse_grid": 4.240774398311942e-12,
+      "best_global_constant_sampled_max": 4.29012381175653e-12,
+      "mean_aligned_sampled_max_per_edge": [
+        2.0830698277407578e-12,
+        4.296403510739566e-12,
+        2.451129577085709e-12
+      ],
+      "mean_aligned_graph_L2": 4.3641846020421485e-12,
+      "mean_aligned_graph_L2_relative": 3.797867444477996e-11,
+      "primary_grid_points_per_edge": 4001,
+      "interpretation": "sampled maxima and quadrature estimates; no continuous-sup certificate"
+    }
+  ],
+  "seconds": 3.8629211249935906,
+  "source_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+  "conclusion": "Fifty-positive-mode1e-8 assertion not reproduced; cause not established. Frequency cutoff50 is a different experiment."
+}

@@ -1,0 +1,500 @@
+{
+  "scope": "One fixed threshold per mesh, includes each counting routine but excludes common mesh construction; not complete coverage/certification or pipeline speed",
+  "warmup": 1,
+  "repetitions": 7,
+  "python": "3.11.7",
+  "manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+  "rows": [
+    {
+      "graph": "star",
+      "cells": 48,
+      "full_pencil_dimension": 49,
+      "vertex_schur_dimension": 4,
+      "exact_integer_equality": true,
+      "counts_per_edge": [
+        16,
+        16,
+        16
+      ],
+      "times": {
+        "full": {
+          "min": 0.0033023329960997216,
+          "median": 0.0033740829967428,
+          "max": 0.0035046669945586473
+        },
+        "condensed": {
+          "min": 0.001240374993358273,
+          "median": 0.0012493749964050949,
+          "max": 0.0012868330013589002
+        }
+      },
+      "speedup": 2.7006167135177677,
+      "runs": [
+        {
+          "repetition": -1,
+          "method": "condensed",
+          "seconds": 0.0013032499991822988,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": -1,
+          "method": "full",
+          "seconds": 0.0034372089940006845,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "full",
+          "seconds": 0.0033023329960997216,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "condensed",
+          "seconds": 0.001240374993358273,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "condensed",
+          "seconds": 0.00127795799926389,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "full",
+          "seconds": 0.0033602499970584176,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "full",
+          "seconds": 0.0033855000001494773,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "condensed",
+          "seconds": 0.0012467920023482293,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "condensed",
+          "seconds": 0.0012493749964050949,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "full",
+          "seconds": 0.0033740829967428,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "full",
+          "seconds": 0.0033724999957485124,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "condensed",
+          "seconds": 0.0012868330013589002,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "condensed",
+          "seconds": 0.0012427920009940863,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "full",
+          "seconds": 0.0035046669945586473,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "full",
+          "seconds": 0.0034153750020777807,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "condensed",
+          "seconds": 0.001281124998058658,
+          "count_with_zeros": 10
+        }
+      ]
+    },
+    {
+      "graph": "pumpkin",
+      "cells": 48,
+      "full_pencil_dimension": 47,
+      "vertex_schur_dimension": 2,
+      "exact_integer_equality": true,
+      "counts_per_edge": [
+        16,
+        16,
+        16
+      ],
+      "times": {
+        "full": {
+          "min": 0.002227332995971665,
+          "median": 0.0023140409975894727,
+          "max": 0.002394791998085566
+        },
+        "condensed": {
+          "min": 0.000174374996277038,
+          "median": 0.0001784170017344877,
+          "max": 0.00019329200586071238
+        }
+      },
+      "speedup": 12.969845783156508,
+      "runs": [
+        {
+          "repetition": -1,
+          "method": "condensed",
+          "seconds": 0.000185958000656683,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": -1,
+          "method": "full",
+          "seconds": 0.0023150409979280084,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "full",
+          "seconds": 0.0023140409975894727,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "condensed",
+          "seconds": 0.00019329200586071238,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "condensed",
+          "seconds": 0.00017750000552041456,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "full",
+          "seconds": 0.0023257909997482784,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "full",
+          "seconds": 0.002318957995157689,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "condensed",
+          "seconds": 0.0001903750016936101,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "condensed",
+          "seconds": 0.000174374996277038,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "full",
+          "seconds": 0.002394791998085566,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "full",
+          "seconds": 0.002245625000796281,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "condensed",
+          "seconds": 0.00018699999782256782,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "condensed",
+          "seconds": 0.00017474999913247302,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "full",
+          "seconds": 0.002227332995971665,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "full",
+          "seconds": 0.0022303750010905787,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "condensed",
+          "seconds": 0.0001784170017344877,
+          "count_with_zeros": 10
+        }
+      ]
+    },
+    {
+      "graph": "tadpole",
+      "cells": 32,
+      "full_pencil_dimension": 32,
+      "vertex_schur_dimension": 2,
+      "exact_integer_equality": true,
+      "counts_per_edge": [
+        16,
+        16
+      ],
+      "times": {
+        "full": {
+          "min": 0.0015083329999470152,
+          "median": 0.0015103750047273934,
+          "max": 0.001563707999594044
+        },
+        "condensed": {
+          "min": 0.00018479199934517965,
+          "median": 0.00018670800636755303,
+          "max": 0.0001912079969770275
+        }
+      },
+      "speedup": 8.089503145109225,
+      "runs": [
+        {
+          "repetition": -1,
+          "method": "condensed",
+          "seconds": 0.0001940000001923181,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": -1,
+          "method": "full",
+          "seconds": 0.0015074999973876402,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "full",
+          "seconds": 0.001508499997726176,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "condensed",
+          "seconds": 0.0001912079969770275,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "condensed",
+          "seconds": 0.00018533300317358226,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "full",
+          "seconds": 0.0015102500037755817,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "full",
+          "seconds": 0.0015083329999470152,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "condensed",
+          "seconds": 0.00019062499632127583,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "condensed",
+          "seconds": 0.00018479199934517965,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "full",
+          "seconds": 0.001563707999594044,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "full",
+          "seconds": 0.001538917000289075,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "condensed",
+          "seconds": 0.00018808300228556618,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "condensed",
+          "seconds": 0.0001858749965322204,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "full",
+          "seconds": 0.0015140420000534505,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "full",
+          "seconds": 0.0015103750047273934,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "condensed",
+          "seconds": 0.00018670800636755303,
+          "count_with_zeros": 10
+        }
+      ]
+    },
+    {
+      "graph": "star",
+      "cells": 192,
+      "full_pencil_dimension": 193,
+      "vertex_schur_dimension": 4,
+      "exact_integer_equality": true,
+      "counts_per_edge": [
+        64,
+        64,
+        64
+      ],
+      "times": {
+        "full": {
+          "min": 0.08555749999504769,
+          "median": 0.08627216700551799,
+          "max": 0.08726425000349991
+        },
+        "condensed": {
+          "min": 0.015749208003398962,
+          "median": 0.016050792000896763,
+          "max": 0.01626866700098617
+        }
+      },
+      "speedup": 5.3749476661773405,
+      "runs": [
+        {
+          "repetition": -1,
+          "method": "condensed",
+          "seconds": 0.015577083002426662,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": -1,
+          "method": "full",
+          "seconds": 0.08615712499886286,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "full",
+          "seconds": 0.08665625000139698,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 0,
+          "method": "condensed",
+          "seconds": 0.015967917002853937,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "condensed",
+          "seconds": 0.016126667003845796,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 1,
+          "method": "full",
+          "seconds": 0.08726425000349991,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "full",
+          "seconds": 0.08672654200199759,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 2,
+          "method": "condensed",
+          "seconds": 0.016050792000896763,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "condensed",
+          "seconds": 0.01626866700098617,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 3,
+          "method": "full",
+          "seconds": 0.08616379199520452,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "full",
+          "seconds": 0.08627216700551799,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 4,
+          "method": "condensed",
+          "seconds": 0.015749208003398962,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "condensed",
+          "seconds": 0.01610383299703244,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 5,
+          "method": "full",
+          "seconds": 0.08555749999504769,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "full",
+          "seconds": 0.08615458400163334,
+          "count_with_zeros": 10
+        },
+        {
+          "repetition": 6,
+          "method": "condensed",
+          "seconds": 0.015936499999952503,
+          "count_with_zeros": 10
+        }
+      ]
+    }
+  ]
+}

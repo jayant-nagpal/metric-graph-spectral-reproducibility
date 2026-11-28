@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "saved table/array reconstruction, root-sample agreement, decisions, source hashes and HTML local links; not an external proof audit",
+  "checks": {
+    "star": {
+      "raw_basis_reconstruction_max": 0.0,
+      "corrected_wave_reconstruction_max": 2.220446049250313e-16,
+      "maximum_aligned_shape_discrepancy": 4.440892098500626e-16
+    },
+    "pumpkin": {
+      "raw_basis_reconstruction_max": 0.0,
+      "corrected_wave_reconstruction_max": 8.881784197001252e-16,
+      "maximum_aligned_shape_discrepancy": 1.1102230246251565e-15
+    },
+    "tadpole": {
+      "raw_basis_reconstruction_max": 0.0,
+      "corrected_wave_reconstruction_max": 4.440892098500626e-16,
+      "maximum_aligned_shape_discrepancy": 2.220446049250313e-16
+    }
+  }
+}

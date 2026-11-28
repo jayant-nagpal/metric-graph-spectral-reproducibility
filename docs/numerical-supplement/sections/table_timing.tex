@@ -1,0 +1,8 @@
+\begin{table}[tb]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Graph & Before (ms) & After (ms) & Reduction & Comparator after (ms)\\\midrule
+Star & 415.13 & 303.86 & 26.8\% & 315.61\\
+Equal-edge pumpkin & 305.72 & 276.55 & 9.5\% & 268.14\\
+Tadpole & 460.73 & 216.71 & 53.0\% & 215.75\\
+\bottomrule\end{tabular}
+\caption{Matched medians for the complete timed stages. Comparator means the labelled reciprocal-condition reconstruction with shared downstream checks, not original author software. Optimized methods have mixed relative timings, so these data do not establish consistent superiority.}\label{tab:timing}\end{table}

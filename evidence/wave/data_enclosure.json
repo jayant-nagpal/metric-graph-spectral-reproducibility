@@ -1,0 +1,10 @@
+{
+  "root_intervals": [
+    "[1.748474309442922574547335890280734904214994922326933653092949709772129, 1.748474309442922574547335890280734904214994922326933655092949709778165]",
+    "[1.547901237053889990715317130639982171968043279527183546090009830855435, 1.547901237053889990715317130639982171968043279527183548090009830861471]"
+  ],
+  "data_rounding_bound": 1.5e-15,
+  "combined_continuous_graph_L2_bound": 2.3e-13,
+  "reference_geometry": "Exact binary64 interval lengths in the solver input",
+  "method": "Pole-free sign brackets, interval amplitudes and sine/cosine Lipschitz bound. Wave stability transfers the displacement-data error."
+}

@@ -1,0 +1,9 @@
+\begin{table}[tb]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Graph & Frequency error & Raw-span bound & Wave bound & Wave target & Measured error\\\midrule
+Star & $3.674\times10^{-16}$ & $9.246\times10^{-15}$ & $2.377\times10^{-13}$ & $1.581\times10^{-8}$ & $8.561\times10^{-16}$\\
+Equal-edge pumpkin & $3.674\times10^{-16}$ & $9.574\times10^{-15}$ & $4.369\times10^{-12}$ & $2.916\times10^{-8}$ & $3.555\times10^{-15}$\\
+Tadpole & $5.820\times10^{-16}$ & $1.703\times10^{-14}$ & $3.297\times10^{-13}$ & $2.345\times10^{-8}$ & $1.322\times10^{-15}$\\
+\bottomrule\end{tabular}
+\caption{Existing v1 results at the fixed cutoff and $T=10$. Frequency error is a reference upper bound against exact families, while raw-span and wave columns are the computed acceptance bounds. The final column is the maximum measured graph-$L^2$ discrepancy in the saved reference comparison. All numbers are rounded displays; exact rational endpoints remain authoritative. The wave target uses the initial-data scale in \eqref{eq:wave-target}.}\label{tab:accuracy}\end{table}

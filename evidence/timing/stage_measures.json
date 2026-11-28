@@ -1,0 +1,1201 @@
+{
+  "sensitivity": [
+    {
+      "graph": "star",
+      "variant": "default",
+      "times": {
+        "setup": {
+          "min": 0.00015050000365590677,
+          "median": 0.0001630000042496249,
+          "max": 0.0001710840006126091
+        },
+        "search_excluding_recovery": {
+          "min": 0.002519499001209624,
+          "median": 0.0025497490059933625,
+          "max": 0.0025762089935597032
+        },
+        "recovery": {
+          "min": 0.002094666997436434,
+          "median": 0.0021205410012044013,
+          "max": 0.0021604169960482977
+        },
+        "independent_band_count": {
+          "min": 0.004293082994990982,
+          "median": 0.00431150000076741,
+          "max": 0.004316333004680928
+        },
+        "spatial_verification": {
+          "min": 0.08003091599675827,
+          "median": 0.08006391700473614,
+          "max": 0.08031325000047218
+        },
+        "spatial_total": {
+          "min": 0.08899979199486552,
+          "median": 0.08909424999728799,
+          "max": 0.08935449999989942
+        },
+        "projection": {
+          "min": 0.009589917004632298,
+          "median": 0.009616333001758903,
+          "max": 0.009621082994272001
+        },
+        "wave_verification": {
+          "min": 0.05404837499372661,
+          "median": 0.05425854200439062,
+          "max": 0.054344208001566585
+        },
+        "total": {
+          "min": 0.1529300419933861,
+          "median": 0.15304241699777776,
+          "max": 0.1534391250097542
+        }
+      },
+      "queries": 206,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.24597119980734e-15,
+      "wave_bound": 2.376833300770999e-13,
+      "wave_target": 1.5812388300841897e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "star",
+      "variant": "coarse_window",
+      "times": {
+        "setup": {
+          "min": 0.00015595799777656794,
+          "median": 0.00016679200052749366,
+          "max": 0.00019745800091186538
+        },
+        "search_excluding_recovery": {
+          "min": 0.0020879590083495714,
+          "median": 0.0021492499945452437,
+          "max": 0.002221166003437247
+        },
+        "recovery": {
+          "min": 0.0020918749942211434,
+          "median": 0.0021627090027322993,
+          "max": 0.002246958996693138
+        },
+        "independent_band_count": {
+          "min": 0.004220709000946954,
+          "median": 0.004376583005068824,
+          "max": 0.004483292002987582
+        },
+        "spatial_verification": {
+          "min": 0.07862949999980628,
+          "median": 0.0790183330027503,
+          "max": 0.07993887500197161
+        },
+        "spatial_total": {
+          "min": 0.08706024999992223,
+          "median": 0.08800241699645994,
+          "max": 0.08866587500233436
+        },
+        "projection": {
+          "min": 0.00953770899650408,
+          "median": 0.009602582998923026,
+          "max": 0.009656792004534509
+        },
+        "wave_verification": {
+          "min": 0.05390800000168383,
+          "median": 0.0539345829965896,
+          "max": 0.054239459001109935
+        },
+        "total": {
+          "min": 0.150703416999022,
+          "median": 0.15205462599988095,
+          "max": 0.15236983299837448
+        }
+      },
+      "queries": 164,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.24597117338869e-15,
+      "wave_bound": 2.376833300770999e-13,
+      "wave_target": 1.5812388300841897e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "star",
+      "variant": "fine_window",
+      "times": {
+        "setup": {
+          "min": 0.00016512499860255048,
+          "median": 0.000167417005286552,
+          "max": 0.00017537499661557376
+        },
+        "search_excluding_recovery": {
+          "min": 0.08814970900129993,
+          "median": 0.08858937500190223,
+          "max": 0.08901937500195345
+        },
+        "recovery": {
+          "min": 0.0022961249997024424,
+          "median": 0.002316999998583924,
+          "max": 0.0023359999977401458
+        },
+        "independent_band_count": {
+          "min": 0.00417925000510877,
+          "median": 0.004269334000127856,
+          "max": 0.004425917002663482
+        },
+        "spatial_verification": {
+          "min": 0.08056125000439351,
+          "median": 0.0806109999975888,
+          "max": 0.08095279099507025
+        },
+        "spatial_total": {
+          "min": 0.1753094170053373,
+          "median": 0.17597470799955772,
+          "max": 0.17651650000334485
+        },
+        "projection": {
+          "min": 0.009279500001866836,
+          "median": 0.009743292001076043,
+          "max": 0.009782665998500306
+        },
+        "wave_verification": {
+          "min": 0.05842887500330107,
+          "median": 0.05895120800414588,
+          "max": 0.05895237500226358
+        },
+        "total": {
+          "min": 0.2431931670071208,
+          "median": 0.24487599900749046,
+          "max": 0.24537729200528702
+        }
+      },
+      "queries": 264,
+      "mp_eigensolves": 16,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.245971200066649e-15,
+      "wave_bound": 2.376833300770999e-13,
+      "wave_target": 1.5812388300841897e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "star",
+      "variant": "taylor_1e30",
+      "times": {
+        "setup": {
+          "min": 0.00014604200259782374,
+          "median": 0.00015879200509516522,
+          "max": 0.00016224999853875488
+        },
+        "search_excluding_recovery": {
+          "min": 0.002538208005717024,
+          "median": 0.0025514580047456548,
+          "max": 0.0026473749967408367
+        },
+        "recovery": {
+          "min": 0.0021421249984996393,
+          "median": 0.0021437920004245825,
+          "max": 0.0023570000048493966
+        },
+        "independent_band_count": {
+          "min": 0.0041881249999278225,
+          "median": 0.004307875002268702,
+          "max": 0.004339999999501742
+        },
+        "spatial_verification": {
+          "min": 0.07818008399772225,
+          "median": 0.07889654199971119,
+          "max": 0.07896266700117849
+        },
+        "spatial_total": {
+          "min": 0.08721404199604876,
+          "median": 0.0880129159995704,
+          "max": 0.08812374999979511
+        },
+        "projection": {
+          "min": 0.009379917006299365,
+          "median": 0.00944408299983479,
+          "max": 0.009581833000993356
+        },
+        "wave_verification": {
+          "min": 0.053789750003488734,
+          "median": 0.0538063330022851,
+          "max": 0.05392716600181302
+        },
+        "total": {
+          "min": 0.15073166700312868,
+          "median": 0.15135795801325003,
+          "max": 0.15165724899998168
+        }
+      },
+      "queries": 206,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.245971199807347e-15,
+      "wave_bound": 2.376833300770999e-13,
+      "wave_target": 1.5812388300841897e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "pumpkin",
+      "variant": "default",
+      "times": {
+        "setup": {
+          "min": 0.00013691699859919026,
+          "median": 0.00015370899927802384,
+          "max": 0.00015970800450304523
+        },
+        "search_excluding_recovery": {
+          "min": 0.0013416239962680265,
+          "median": 0.0013585839988081716,
+          "max": 0.0013927089967182837
+        },
+        "recovery": {
+          "min": 0.0012895830004708841,
+          "median": 0.001290084001084324,
+          "max": 0.0013340000004973263
+        },
+        "independent_band_count": {
+          "min": 0.0006917499995324761,
+          "median": 0.000709832995198667,
+          "max": 0.0007430830009980127
+        },
+        "spatial_verification": {
+          "min": 0.07638891699753003,
+          "median": 0.07658854100009194,
+          "max": 0.07676341700425837
+        },
+        "spatial_total": {
+          "min": 0.07975954100402305,
+          "median": 0.07995941599801881,
+          "max": 0.08026779200008605
+        },
+        "projection": {
+          "min": 0.01661295799567597,
+          "median": 0.016761291000875644,
+          "max": 0.01688487499632174
+        },
+        "wave_verification": {
+          "min": 0.040706665997277014,
+          "median": 0.04073358300229302,
+          "max": 0.040876416001992766
+        },
+        "total": {
+          "min": 0.13721608199557522,
+          "median": 0.13773758200113662,
+          "max": 0.13805920800223248
+        }
+      },
+      "queries": 106,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.573564232257459e-15,
+      "wave_bound": 4.368733122520421e-12,
+      "wave_target": 2.9155759474226502e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "pumpkin",
+      "variant": "coarse_window",
+      "times": {
+        "setup": {
+          "min": 0.00014170799840940163,
+          "median": 0.0001422909990651533,
+          "max": 0.00014729200483998284
+        },
+        "search_excluding_recovery": {
+          "min": 0.001018416995066218,
+          "median": 0.0011254999990342185,
+          "max": 0.0011413749962230213
+        },
+        "recovery": {
+          "min": 0.001236208001500927,
+          "median": 0.0013217500018072315,
+          "max": 0.0013777090061921626
+        },
+        "independent_band_count": {
+          "min": 0.0006680830047116615,
+          "median": 0.0007027089959592558,
+          "max": 0.0007455410013790242
+        },
+        "spatial_verification": {
+          "min": 0.07632899999589426,
+          "median": 0.07671816700167255,
+          "max": 0.0772021670054528
+        },
+        "spatial_total": {
+          "min": 0.07962475000385894,
+          "median": 0.07966987499821698,
+          "max": 0.08038241600297624
+        },
+        "projection": {
+          "min": 0.01665095800126437,
+          "median": 0.016845999998622574,
+          "max": 0.016878667003766168
+        },
+        "wave_verification": {
+          "min": 0.0405975829999079,
+          "median": 0.04078941699845018,
+          "max": 0.041301207995275036
+        },
+        "total": {
+          "min": 0.1372100410007988,
+          "median": 0.13748024999949848,
+          "max": 0.13848187400435563
+        }
+      },
+      "queries": 85,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.573564232257459e-15,
+      "wave_bound": 4.368733122520421e-12,
+      "wave_target": 2.9155759474226502e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "pumpkin",
+      "variant": "fine_window",
+      "times": {
+        "setup": {
+          "min": 0.00014583300071535632,
+          "median": 0.00015424999583046883,
+          "max": 0.0001626250013941899
+        },
+        "search_excluding_recovery": {
+          "min": 0.032471459002408665,
+          "median": 0.03287187500245636,
+          "max": 0.033375374994648155
+        },
+        "recovery": {
+          "min": 0.0012661660002777353,
+          "median": 0.0013881250051781535,
+          "max": 0.001392624995787628
+        },
+        "independent_band_count": {
+          "min": 0.0006774580033379607,
+          "median": 0.0007282080041477457,
+          "max": 0.000789625002653338
+        },
+        "spatial_verification": {
+          "min": 0.07630533300107345,
+          "median": 0.07706729100027587,
+          "max": 0.07725079199735774
+        },
+        "spatial_total": {
+          "min": 0.11075170799449552,
+          "median": 0.11215441599779297,
+          "max": 0.11278704200231005
+        },
+        "projection": {
+          "min": 0.016675875005603302,
+          "median": 0.016963207999651786,
+          "max": 0.01696579100098461
+        },
+        "wave_verification": {
+          "min": 0.04093500000453787,
+          "median": 0.04108029200142482,
+          "max": 0.04128020899952389
+        },
+        "total": {
+          "min": 0.16850841600535205,
+          "median": 0.17055466599413194,
+          "max": 0.17099316700478084
+        }
+      },
+      "queries": 137,
+      "mp_eigensolves": 10,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.573564232257459e-15,
+      "wave_bound": 4.368733122520421e-12,
+      "wave_target": 2.9155759474226502e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "pumpkin",
+      "variant": "taylor_1e30",
+      "times": {
+        "setup": {
+          "min": 0.00013620800018543378,
+          "median": 0.00013949999993201345,
+          "max": 0.00014904099953128025
+        },
+        "search_excluding_recovery": {
+          "min": 0.001348958001472056,
+          "median": 0.001388792006764561,
+          "max": 0.0013991669984534383
+        },
+        "recovery": {
+          "min": 0.0012732920004054904,
+          "median": 0.0013209159951657057,
+          "max": 0.0013257919999887235
+        },
+        "independent_band_count": {
+          "min": 0.0007084579992806539,
+          "median": 0.0007147919968701899,
+          "max": 0.000759208996896632
+        },
+        "spatial_verification": {
+          "min": 0.07517404099780833,
+          "median": 0.07544941599917365,
+          "max": 0.07561179099866422
+        },
+        "spatial_total": {
+          "min": 0.07867495900427457,
+          "median": 0.07880829100031406,
+          "max": 0.07908479199977592
+        },
+        "projection": {
+          "min": 0.016553790999751072,
+          "median": 0.016588042002695147,
+          "max": 0.016643125003611203
+        },
+        "wave_verification": {
+          "min": 0.04055099999823142,
+          "median": 0.040835749998223037,
+          "max": 0.04098362500371877
+        },
+        "total": {
+          "min": 0.13592879100178834,
+          "median": 0.1365161660069134,
+          "max": 0.13670316700154217
+        }
+      },
+      "queries": 106,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 9.573564232257484e-15,
+      "wave_bound": 4.368733122520421e-12,
+      "wave_target": 2.9155759474226502e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "tadpole",
+      "variant": "default",
+      "times": {
+        "setup": {
+          "min": 0.00013566599955083802,
+          "median": 0.00013666599988937378,
+          "max": 0.000146416001371108
+        },
+        "search_excluding_recovery": {
+          "min": 0.002467416998115368,
+          "median": 0.0024991660029627383,
+          "max": 0.002644957996380981
+        },
+        "recovery": {
+          "min": 0.0016743750020395964,
+          "median": 0.001715583995974157,
+          "max": 0.0017713750057737343
+        },
+        "independent_band_count": {
+          "min": 0.0011831669980892912,
+          "median": 0.0012057920030201785,
+          "max": 0.0012600829941220582
+        },
+        "spatial_verification": {
+          "min": 0.05315600000176346,
+          "median": 0.05325791599898366,
+          "max": 0.05382787500275299
+        },
+        "spatial_total": {
+          "min": 0.058605500002158806,
+          "median": 0.05896187500184169,
+          "max": 0.059179000003496185
+        },
+        "projection": {
+          "min": 0.009850207999988925,
+          "median": 0.009869290995993651,
+          "max": 0.009915417002048343
+        },
+        "wave_verification": {
+          "min": 0.04276866600412177,
+          "median": 0.043102625000756234,
+          "max": 0.04311095899902284
+        },
+        "total": {
+          "min": 0.11172716500732349,
+          "median": 0.11176020800485276,
+          "max": 0.11229491599806352
+        }
+      },
+      "queries": 212,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 5.82016719913287e-16,
+      "raw_span_bound": 1.7032631193447286e-14,
+      "wave_bound": 3.2973768635409135e-13,
+      "wave_target": 2.3453078799117147e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "tadpole",
+      "variant": "coarse_window",
+      "times": {
+        "setup": {
+          "min": 0.00012733300536638126,
+          "median": 0.00013837499864166602,
+          "max": 0.00013941700308350846
+        },
+        "search_excluding_recovery": {
+          "min": 0.0020067500008735806,
+          "median": 0.0020108339958824217,
+          "max": 0.002096958000038285
+        },
+        "recovery": {
+          "min": 0.001860083000792656,
+          "median": 0.0018636669992702082,
+          "max": 0.0019249169999966398
+        },
+        "independent_band_count": {
+          "min": 0.0011781249995692633,
+          "median": 0.0011995839959126897,
+          "max": 0.0012065829942002892
+        },
+        "spatial_verification": {
+          "min": 0.05294379200495314,
+          "median": 0.05296575000102166,
+          "max": 0.053231833000609186
+        },
+        "spatial_total": {
+          "min": 0.05801795799925458,
+          "median": 0.0582219999996596,
+          "max": 0.05832887499855133
+        },
+        "projection": {
+          "min": 0.009756416999152862,
+          "median": 0.009824624998145737,
+          "max": 0.009971291001420468
+        },
+        "wave_verification": {
+          "min": 0.03920020900113741,
+          "median": 0.03941516700433567,
+          "max": 0.03956037500029197
+        },
+        "total": {
+          "min": 0.10753029100305866,
+          "median": 0.10753300100623164,
+          "max": 0.10763874999975087
+        }
+      },
+      "queries": 170,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 1.7032631252265166e-14,
+      "wave_bound": 3.2973162521037966e-13,
+      "wave_target": 2.3453078799117147e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "tadpole",
+      "variant": "fine_window",
+      "times": {
+        "setup": {
+          "min": 0.00012941600289195776,
+          "median": 0.0001330419981968589,
+          "max": 0.0001402909983880818
+        },
+        "search_excluding_recovery": {
+          "min": 0.06747312499646796,
+          "median": 0.06763512500037905,
+          "max": 0.06802191699534887
+        },
+        "recovery": {
+          "min": 0.0018774170021060854,
+          "median": 0.0019497920002322644,
+          "max": 0.0019600000014179386
+        },
+        "independent_band_count": {
+          "min": 0.0011712499981513247,
+          "median": 0.0011987500038230792,
+          "max": 0.0012016670007142238
+        },
+        "spatial_verification": {
+          "min": 0.05326920800143853,
+          "median": 0.053384040998935234,
+          "max": 0.0537472500000149
+        },
+        "spatial_total": {
+          "min": 0.1239263339957688,
+          "median": 0.12409583399858093,
+          "max": 0.1249484170039068
+        },
+        "projection": {
+          "min": 0.009833916999923531,
+          "median": 0.009908959000313189,
+          "max": 0.010015874999226071
+        },
+        "wave_verification": {
+          "min": 0.03952487499918789,
+          "median": 0.03973412499908591,
+          "max": 0.0399442080015433
+        },
+        "total": {
+          "min": 0.17349320999346673,
+          "median": 0.173986124995281,
+          "max": 0.1748559580082656
+        }
+      },
+      "queries": 282,
+      "mp_eigensolves": 28,
+      "frequency_error_upper": 3.6739403974420594e-16,
+      "raw_span_bound": 1.7032631193700252e-14,
+      "wave_bound": 3.2973162521037966e-13,
+      "wave_target": 2.3453078799117147e-08,
+      "all_analytical_containment": true
+    },
+    {
+      "graph": "tadpole",
+      "variant": "taylor_1e30",
+      "times": {
+        "setup": {
+          "min": 0.00012941600289195776,
+          "median": 0.00013395800488069654,
+          "max": 0.0001543749967822805
+        },
+        "search_excluding_recovery": {
+          "min": 0.0024410000041825697,
+          "median": 0.002477750000252854,
+          "max": 0.002507957993657328
+        },
+        "recovery": {
+          "min": 0.0016767079941928387,
+          "median": 0.00168041700089816,
+          "max": 0.0017185840042657219
+        },
+        "independent_band_count": {
+          "min": 0.0011964169971179217,
+          "median": 0.0011992500003543682,
+          "max": 0.0012322080001467839
+        },
+        "spatial_verification": {
+          "min": 0.05275358299695654,
+          "median": 0.052754084004845936,
+          "max": 0.052765332999115344
+        },
+        "spatial_total": {
+          "min": 0.05810774999554269,
+          "median": 0.05813320900051622,
+          "max": 0.05824020800355356
+        },
+        "projection": {
+          "min": 0.00989691599534126,
+          "median": 0.009914458001730964,
+          "max": 0.010057125000457745
+        },
+        "wave_verification": {
+          "min": 0.04281250000349246,
+          "median": 0.04315291700186208,
+          "max": 0.04317150000133552
+        },
+        "total": {
+          "min": 0.1109720410022419,
+          "median": 0.11145175000274321,
+          "max": 0.11148054100340232
+        }
+      },
+      "queries": 212,
+      "mp_eigensolves": 0,
+      "frequency_error_upper": 5.82016719913287e-16,
+      "raw_span_bound": 1.7032631193447697e-14,
+      "wave_bound": 3.2973768635409135e-13,
+      "wave_target": 2.3453078799117147e-08,
+      "all_analytical_containment": true
+    }
+  ],
+  "count_reduction": {
+    "scope": "One fixed threshold per mesh, includes each counting routine but excludes common mesh construction; not complete coverage/certification or pipeline speed",
+    "warmup": 1,
+    "repetitions": 7,
+    "python": "3.11.7",
+    "manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+    "rows": [
+      {
+        "graph": "star",
+        "cells": 48,
+        "full_pencil_dimension": 49,
+        "vertex_schur_dimension": 4,
+        "exact_integer_equality": true,
+        "counts_per_edge": [
+          16,
+          16,
+          16
+        ],
+        "times": {
+          "full": {
+            "min": 0.0033023329960997216,
+            "median": 0.0033740829967428,
+            "max": 0.0035046669945586473
+          },
+          "condensed": {
+            "min": 0.001240374993358273,
+            "median": 0.0012493749964050949,
+            "max": 0.0012868330013589002
+          }
+        },
+        "speedup": 2.7006167135177677,
+        "runs": [
+          {
+            "repetition": -1,
+            "method": "condensed",
+            "seconds": 0.0013032499991822988,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": -1,
+            "method": "full",
+            "seconds": 0.0034372089940006845,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "full",
+            "seconds": 0.0033023329960997216,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "condensed",
+            "seconds": 0.001240374993358273,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "condensed",
+            "seconds": 0.00127795799926389,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "full",
+            "seconds": 0.0033602499970584176,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "full",
+            "seconds": 0.0033855000001494773,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "condensed",
+            "seconds": 0.0012467920023482293,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "condensed",
+            "seconds": 0.0012493749964050949,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "full",
+            "seconds": 0.0033740829967428,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "full",
+            "seconds": 0.0033724999957485124,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "condensed",
+            "seconds": 0.0012868330013589002,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "condensed",
+            "seconds": 0.0012427920009940863,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "full",
+            "seconds": 0.0035046669945586473,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "full",
+            "seconds": 0.0034153750020777807,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "condensed",
+            "seconds": 0.001281124998058658,
+            "count_with_zeros": 10
+          }
+        ]
+      },
+      {
+        "graph": "pumpkin",
+        "cells": 48,
+        "full_pencil_dimension": 47,
+        "vertex_schur_dimension": 2,
+        "exact_integer_equality": true,
+        "counts_per_edge": [
+          16,
+          16,
+          16
+        ],
+        "times": {
+          "full": {
+            "min": 0.002227332995971665,
+            "median": 0.0023140409975894727,
+            "max": 0.002394791998085566
+          },
+          "condensed": {
+            "min": 0.000174374996277038,
+            "median": 0.0001784170017344877,
+            "max": 0.00019329200586071238
+          }
+        },
+        "speedup": 12.969845783156508,
+        "runs": [
+          {
+            "repetition": -1,
+            "method": "condensed",
+            "seconds": 0.000185958000656683,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": -1,
+            "method": "full",
+            "seconds": 0.0023150409979280084,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "full",
+            "seconds": 0.0023140409975894727,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "condensed",
+            "seconds": 0.00019329200586071238,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "condensed",
+            "seconds": 0.00017750000552041456,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "full",
+            "seconds": 0.0023257909997482784,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "full",
+            "seconds": 0.002318957995157689,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "condensed",
+            "seconds": 0.0001903750016936101,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "condensed",
+            "seconds": 0.000174374996277038,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "full",
+            "seconds": 0.002394791998085566,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "full",
+            "seconds": 0.002245625000796281,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "condensed",
+            "seconds": 0.00018699999782256782,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "condensed",
+            "seconds": 0.00017474999913247302,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "full",
+            "seconds": 0.002227332995971665,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "full",
+            "seconds": 0.0022303750010905787,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "condensed",
+            "seconds": 0.0001784170017344877,
+            "count_with_zeros": 10
+          }
+        ]
+      },
+      {
+        "graph": "tadpole",
+        "cells": 32,
+        "full_pencil_dimension": 32,
+        "vertex_schur_dimension": 2,
+        "exact_integer_equality": true,
+        "counts_per_edge": [
+          16,
+          16
+        ],
+        "times": {
+          "full": {
+            "min": 0.0015083329999470152,
+            "median": 0.0015103750047273934,
+            "max": 0.001563707999594044
+          },
+          "condensed": {
+            "min": 0.00018479199934517965,
+            "median": 0.00018670800636755303,
+            "max": 0.0001912079969770275
+          }
+        },
+        "speedup": 8.089503145109225,
+        "runs": [
+          {
+            "repetition": -1,
+            "method": "condensed",
+            "seconds": 0.0001940000001923181,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": -1,
+            "method": "full",
+            "seconds": 0.0015074999973876402,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "full",
+            "seconds": 0.001508499997726176,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "condensed",
+            "seconds": 0.0001912079969770275,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "condensed",
+            "seconds": 0.00018533300317358226,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "full",
+            "seconds": 0.0015102500037755817,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "full",
+            "seconds": 0.0015083329999470152,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "condensed",
+            "seconds": 0.00019062499632127583,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "condensed",
+            "seconds": 0.00018479199934517965,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "full",
+            "seconds": 0.001563707999594044,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "full",
+            "seconds": 0.001538917000289075,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "condensed",
+            "seconds": 0.00018808300228556618,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "condensed",
+            "seconds": 0.0001858749965322204,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "full",
+            "seconds": 0.0015140420000534505,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "full",
+            "seconds": 0.0015103750047273934,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "condensed",
+            "seconds": 0.00018670800636755303,
+            "count_with_zeros": 10
+          }
+        ]
+      },
+      {
+        "graph": "star",
+        "cells": 192,
+        "full_pencil_dimension": 193,
+        "vertex_schur_dimension": 4,
+        "exact_integer_equality": true,
+        "counts_per_edge": [
+          64,
+          64,
+          64
+        ],
+        "times": {
+          "full": {
+            "min": 0.08555749999504769,
+            "median": 0.08627216700551799,
+            "max": 0.08726425000349991
+          },
+          "condensed": {
+            "min": 0.015749208003398962,
+            "median": 0.016050792000896763,
+            "max": 0.01626866700098617
+          }
+        },
+        "speedup": 5.3749476661773405,
+        "runs": [
+          {
+            "repetition": -1,
+            "method": "condensed",
+            "seconds": 0.015577083002426662,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": -1,
+            "method": "full",
+            "seconds": 0.08615712499886286,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "full",
+            "seconds": 0.08665625000139698,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 0,
+            "method": "condensed",
+            "seconds": 0.015967917002853937,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "condensed",
+            "seconds": 0.016126667003845796,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 1,
+            "method": "full",
+            "seconds": 0.08726425000349991,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "full",
+            "seconds": 0.08672654200199759,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 2,
+            "method": "condensed",
+            "seconds": 0.016050792000896763,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "condensed",
+            "seconds": 0.01626866700098617,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 3,
+            "method": "full",
+            "seconds": 0.08616379199520452,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "full",
+            "seconds": 0.08627216700551799,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 4,
+            "method": "condensed",
+            "seconds": 0.015749208003398962,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "condensed",
+            "seconds": 0.01610383299703244,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 5,
+            "method": "full",
+            "seconds": 0.08555749999504769,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "full",
+            "seconds": 0.08615458400163334,
+            "count_with_zeros": 10
+          },
+          {
+            "repetition": 6,
+            "method": "condensed",
+            "seconds": 0.015936499999952503,
+            "count_with_zeros": 10
+          }
+        ]
+      }
+    ]
+  },
+  "substeps": 33
+}

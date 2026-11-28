@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "source_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+  "candidate_archive_sha256": "d269045f7b1d5409101d27e94254bddbed1fae492e0626356ee5ca7c64fc6e05",
+  "manifest_verification": "Verified v1.0.0: 324 recorded files. Generated runs are not part of the source seal.",
+  "extracted_test_methods": 126,
+  "checks": [
+    {
+      "graph": "star",
+      "status": "spatial_and_wave_resolved",
+      "exact_mathematical_replay": true
+    },
+    {
+      "graph": "pumpkin",
+      "status": "spatial_and_wave_resolved",
+      "exact_mathematical_replay": true
+    },
+    {
+      "graph": "tadpole",
+      "status": "spatial_and_wave_resolved",
+      "exact_mathematical_replay": true
+    },
+    {
+      "graph": "circle_spatial",
+      "status": "spatial_only_resolved",
+      "exact_mathematical_replay": true
+    }
+  ],
+  "scope": "Same-machine fresh extraction with original project absent from import path; not external independent review. Final archive may add validation logs only."
+}

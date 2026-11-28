@@ -1,0 +1,185 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage{booktabs,tabularx,enumitem,graphicx,xcolor,tikz,listings,seqsplit}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{refblue}{HTML}{7295AB}
+\definecolor{edgeblue}{HTML}{507F9A}
+\definecolor{edgegray}{HTML}{626970}
+\definecolor{edgegold}{HTML}{BA8655}
+\usepackage[colorlinks=true,linkcolor=refblue,citecolor=refblue,urlcolor=refblue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{algorithm}[proposition]{Algorithm}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle_\Gamma}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\normtwo}[1]{\left\lVert#1\right\rVert_2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=.25em,topsep=.4em}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{black!15}}
+\setcounter{topnumber}{2}\setcounter{bottomnumber}{2}\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\title{Numerical Supplement\\Verified spectral solutions on Kirchhoff--Neumann metric graphs}
+\author{Jayant Nagpal \and Vaibhav Mehandiratta}\date{}
+\begin{document}\maketitle
+This document accompanies the article on Kirchhoff--Neumann spectral solutions. It contains numerical coordinates, extra multiplicity calibrations, arithmetic experiments and reproduction instructions. The proofs of the count, subspace and full-wave acceptance statements are in the article. This supplement compiles independently and does not require the article's auxiliary files.
+
+\section{Numerical conventions and additional calibration}
+The graph inner product is $\ip uv=\sum_e\int_0^{L_e}\overline{u_e}v_e\,\mathrm dx$. Its norm is written $\norm u$. A numerical positive mode has edge representation
+\begin{equation}\label{eq:edge-ansatz}
+ \widehat\phi_{j,e}(x)=a_{j,e}\sin(\widehat k_jx)+b_{j,e}\cos(\widehat k_jx).
+\end{equation}
+The listed coefficients are graph-normalized, rather than normalized by Euclidean coefficient length. An eigenvalue is $\widehat\lambda_j=\widehat k_j^2$. The wave target in the saved runs is
+\begin{equation}\label{eq:wave-target}
+ \tau_{\rm w}=10^{-12}+10^{-8}(\norm f+T\norm g),\qquad T=10.
+\end{equation}
+The three calibration graphs have star lengths $1,1,1$, equal-pumpkin lengths $1,1,1$, and tadpole tail length1 with circumference2. The equal-pumpkin case is an additional exact multiplicity test. It must not be interpreted as Brio et al.'s radical-length geometry or assigned that geometry's Poisson results. The latter experiment is treated separately below.
+
+\subsection{Equal-edge pumpkin: a multiplicity calibration}
+\label{subsec:pumpkin}
+Our equal-edge analytical pumpkin has two vertices joined by three distinct edges of length $L$, each oriented from the first vertex to the second. Continuity holds separately at both ends and both outgoing derivative sums vanish. Equal endpoint names do not make the three edge functions identical.
+
+The common direction again has Neumann conditions at $0,L$. Each contrast direction now vanishes at both endpoints, so its frequencies are integer multiples of $\pi/L$. At every $k_n=n\pi/L$, $n\geq1$, the following three independent functions occur:
+\begin{align}
+ \phi_n^c(x)&=\sqrt{\frac2{3L}}\cos(k_nx)\mathbf1,\notag\\
+ \phi_n^1(x)&=\frac{\sin(k_nx)}{\sqrt L}(1,-1,0)^{\mathsf T},\label{eq:pumpkin-basis}\\
+ \phi_n^2(x)&=\frac{\sin(k_nx)}{\sqrt{3L}}(1,1,-2)^{\mathsf T}.\notag
+\end{align}
+The zero mode is $(3L)^{-1/2}\mathbf1$. Every positive eigenvalue $k_n^2$ has multiplicity three, and there are no additional levels. The displacement and velocity coordinates are their graph inner products with these modes. Write $F_k(t;a,b)=a\cos(kt)+b\sin(kt)/k$.
+
+In the notation just introduced, the general pumpkin wave is
+\begin{equation}\label{eq:pumpkin-full-series}
+ u(t)=(f_0+t g_0)\phi_0+
+ \sum_{n=1}^{\infty}\left[F_{k_n}(t;f_n^c,g_n^c)\phi_n^c+
+ \sum_{r=1}^{2}F_{k_n}(t;f_n^r,g_n^r)\phi_n^r\right].
+\end{equation}
+All three coordinates at each level are retained. The following benchmark makes only four of the infinitely many displacement coordinates nonzero.
+
+Choose $g=0$ and
+\[
+ f(x)=\mathbf1+\cos(\pi x/L)\mathbf1
+ +\sin(\pi x/L)(1,-1,0)^{\mathsf T}
+ +\sin(2\pi x/L)(1,1,-2)^{\mathsf T}.
+\]
+Its nonzero coordinates are $f_0=\sqrt{3L}$, $f_1^c=\sqrt{3L/2}$, $f_1^1=\sqrt L$, and $f_2^2=\sqrt{3L}$. Hence
+\begin{align}\label{eq:pumpkin-wave}
+ u(x,t)={}&\mathbf1+\cos(\pi t/L)
+ [\cos(\pi x/L)\mathbf1+\sin(\pi x/L)(1,-1,0)^{\mathsf T}]\notag\\
+ &+\cos(2\pi t/L)\sin(2\pi x/L)(1,1,-2)^{\mathsf T}.
+\end{align}
+Its initial squared norm is $17L/2$. Each contrast has a zero sum of edge amplitudes, so both derivative sums cancel. A comparison that keeps only one direction at a positive level cannot reproduce these general contrasts.
+
+
+The amplitude splitting into the common direction and the two zero-sum contrasts reduces the operator to a Neumann--Neumann interval and two Dirichlet--Dirichlet intervals. Their complete scalar bases prove completeness of the displayed list.
+
+\section{Saved spatial coordinates and wave comparisons}
+All three calibration runs have nine positive directions and one constant mode below the stored cutoff $3.25\pi$. Initial velocity is zero. The star displacement is $(\cos\pi x+\sin(\pi x/2),\cos\pi x-\sin(\pi x/2),\cos\pi x)$. The tadpole displacement is $(\cos\pi x+2\cos(\pi x/2),-\cos\pi s+\sin\pi s-\sin(\pi s/2))$. The equal-pumpkin displacement is given above. Stored trigonometric parameters are binary64 representations of these symbolic frequencies.
+
+Tables report rounded coordinates from the recorded numerical bases. A repeated block may be orthogonally rotated, with the inverse rotation applied to its coordinate vector. Individual coefficient signs or columns therefore need not coincide with a chosen analytical basis. Their graph functions and complete block spaces are the comparison objects.
+\input{sections/table_accuracy}
+\input{sections/table_coordinates}
+\input{sections/table_blocks}
+\begin{figure}[tb]\centering
+\includegraphics[width=\textwidth]{images/pumpkin_accuracy.png}
+\caption{Additional equal-pumpkin calibration. Each positive level has three independent modes. The raw-span bounds and uniform wave bound test this deliberately repeated spectrum. This is not the radical-length Poisson experiment.}\label{fig:pumpkin-calibration}
+\end{figure}
+\begin{figure}[tb]\centering
+\includegraphics[width=\textwidth]{images/tadpole_mode_families.png}
+\caption{Analytical unit-norm tadpole families for tail length1 and circumference2. Solid blue shows the tail, dashed grey the loop. Their intervals have different lengths. The mode shapes agree with the supplied Bolin--Simas--Wallin preprint up to signs, with the integer-symmetric normalization correction established in the article.}
+\end{figure}
+\section{Stored-parameter discrepancy}\label{app:wave}
+\subsection{A bound relating stored data to symbolic \texorpdfstring{$\pi$}{pi}}\label{app:pi}
+The saved benchmark input uses rational parameters obtained from binary64 approximations to $\pi$. Let $f_{\rm in}$ be that datum and $f_\pi$ the symbolic datum of the benchmark formulas above. Rewrite the tadpole's shifted cosines using the exact symbolic identities, giving coefficients $-\cos(\pi s)$ and $-\sin(\pi s/2)$ on its loop. This is the same chosen expanded expression represented in the input file with its stored frequency parameters.
+
+For each term of amplitude $a$ and frequency $k_{\rm in}$ corresponding to $q\pi$, the derivative bound1 gives
+\[
+ |a\,\mathrm{trig}(k_{\rm in}x)-a\,\mathrm{trig}(q\pi x)|
+ \leq |a|\,|k_{\rm in}-q\pi|\,x.
+\]
+If $D_e$ is the sum of these coefficient-weighted frequency-discrepancy upper bounds on edge $e$, then
+\begin{equation}\label{eq:pi-mismatch}
+ \norm{f_{\rm in}-f_\pi}\leq
+ \left(\sum_eD_e^2L_e^3/3\right)^{1/2}=:\Delta_f.
+\end{equation}
+A rational enclosure of $\pi$ and an outward square-root bound make the right side computable. The polynomial coefficients agree exactly and every benchmark has $g=0$. Wave stability therefore gives
+\[
+ \sup_{0\leq t\leq T}\norm{u_\pi(t)-V(t)}\leq B_{\rm in}+\Delta_f.
+\]
+This is an explicitly derived postprocessing bound, not another solver experiment. The saved exact rational values and rounded displays are retained in the machine-readable records.
+\input{sections/table_pi.tex}
+
+
+\section{Matched arithmetic experiments}
+The latest matched experiment compares the implementation before and after verified trigonometric quadrant reduction. Large internal arguments are reduced using integer multiples of $\pi/2$. The full uncertainty of the rational $\pi$ enclosure is propagated using the derivative bound1. Public frequencies and coefficients are not snapped or rounded to obtain a faster cache hit. The Taylor target and final acceptance targets remain fixed. Addition identities and series are standard \cite{DLMF}; the enclosure propagation is described in Section~\ref{app:arithmetic}.
+
+Each graph/version/backend has one warmup and three measured fresh-process repetitions. Order is rotated, one BLAS thread is used and each worker has a120-second deadline. The timed total includes setup, spatial work, projection and wave verification, consistently excluding process startup, analytical oracle checks and plotting.36 measured attempts and12 warmups resolved. Timing ranges are descriptive, not confidence intervals. Host load and clock effects are not isolated into an asymptotic model.
+\input{sections/table_timing.tex}
+\begin{figure}[tb]\centering
+\includegraphics[width=.9\textwidth]{images/matched_optimization.png}
+\caption{Matched before/after phase-workflow timings for the quadrant optimization. Bars are medians and whiskers show measured minima/maxima over three repetitions. Both the phase method and the reconstructed reciprocal-condition comparator receive the same arithmetic change. These gains are against each method's own preceding implementation.}\label{fig:optimization}
+\end{figure}
+Public modes and projections were unchanged within each graph/backend. Interval endpoints can change when an enclosure is evaluated differently. All requested bounds passed, and the analytical group containment checks passed.
+
+\subsection{Settings sensitivity and the cost of assurance}
+A separate controlled study varied the scaled discovery width from $2\times10^{-10}$ to $2\times10^{-8}$ or $2\times10^{-12}$. Another variant changed only the spatial Taylor target to $10^{-30}$, retaining the default wave integration. All48 attempts, consisting of12 warmups and36 measured runs, passed the same external error targets and analytical group containment.
+
+Wider windows reduced phase queries from206/106/212 to164/85/170 for star/pumpkin/tadpole. Narrower windows triggered16/10/28 higher-precision eigensolves instead of zero. The exact default widths and spatial integration target are therefore not necessary on these examples. That observation does not validate a globally relaxed setting or an adaptive controller for arbitrary graphs.
+\begin{figure}[tb]\centering
+\includegraphics[width=.9\textwidth]{images/settings_sensitivity.png}
+\caption{The separate settings-sensitivity batch. All variants met the same declared spatial and wave targets. Medians and min/max ranges use three measured repeats. The narrower window incurs additional high-precision queries. The spatial-$10^{-30}$ variant does not change the full-wave integrator. Absolute times are not compared with Figure~\ref{fig:optimization}, which comes from another batch.}\label{fig:sensitivity}
+\end{figure}
+Count, spatial verification and wave verification accounted for approximately90.6\%,85.7\%,87.3\% of the default timed pipeline in this batch. Thus the main measured opportunity on these small graphs lies in reducing verified-arithmetic work, not only root-search evaluations.
+
+A further subroutine experiment compared full rational FEM elimination with integer edge Sturm counts and a vertex Schur complement on identical pencils. One warmup and seven measured repetitions per method gave exactly equal integers on every attempt. Measured median speedups were2.70,12.97,8.09 for the48-cell star,48-cell pumpkin and32-cell tadpole. A192-cell star gave5.37. The final vertex matrix dimensions were4,2,2,4 versus full dimensions49,47,32,193. Edge recurrence work still contributes to the reduced calculation. These are counting-subroutine gains, not whole-solver or original-Brio speedups.
+
+\begin{figure}[tb]\centering
+\includegraphics[width=.9\textwidth]{images/stage_costs.png}
+\caption{Cost allocation in the default settings-sensitivity runs. Each segment is a three-repeat stage median, so stacked heights need not equal the median total exactly. Search excludes the separately timed recovery call. On these small examples most time is spent establishing count, spatial and full-wave bounds. This is not a prediction of the same fractions on larger graphs.}\label{fig:costs}
+\end{figure}
+\begin{figure}[tb]\centering
+\includegraphics[width=.85\textwidth]{images/count_reduction.png}
+\caption{Exact FEM count subroutine: full rational elimination versus edge-interior elimination with a vertex Schur complement. Bars show medians over seven measured repetitions and use a logarithmic time axis. Counts agree exactly for each tested pencil. Common mesh construction is excluded. These are not end-to-end solver timings and are not a comparison with Brio's implementation.}\label{fig:count-cost}
+\end{figure}
+
+\section{Verified arithmetic and conditional adaptation}
+\label{app:arithmetic}
+Exact interval multiplication can use known signs and point intervals to omit redundant endpoint products while retaining the same extrema. A norm-expression term is omitted only when its coefficient interval is exactly zero. A zero midpoint with nonzero interval width is not sufficient for omission.
+
+For a rational trigonometric argument $z$, choose an integer $q$ near $2z/\pi_{\rm mid}$. If $\Pi$ encloses $\pi$, then $[z,z]-q\Pi/2$ encloses the true residual. Evaluate the appropriate signed sine/cosine at its rational midpoint with a Taylor remainder enclosure, enlarge by the full residual radius using the derivative bound1, and restore quadrant/sign. Every integer $q$ preserves the identity, so correctness does not require the nearest-integer choice to be exact. Large $q$ can enlarge $\pi$ uncertainty enough to make a bound uninformative. That uncertainty is retained.
+
+Precision escalation, mesh refinement and helper selection may adapt the work needed to establish a fixed final target. They may not redefine an unsuccessful result as successful by lowering the cutoff, dropping a group or loosening the target. Any future unified controller must include its own overhead and unsuccessful retries in timing and completion comparisons. The current sensitivity study is not evidence that such a controller is already implemented.
+
+
+\section{Radical-length pumpkin reproduction}
+This experiment uses edge lengths $\sqrt2,\sqrt3,\sqrt5$, the Gaussian derivative forcing centred at0.865 with width0.15, and the explicit zero-mean compatibility correction described in the article. It uses adaptive discovery from the frozen v1 source up to $K=60$. It establishes101 positive directions by a whole-band rational-inertia count. It does not run the full per-group spatial acceptance gate or certify a continuous maximum error for the Gaussian Poisson solution.
+
+The saved \path{arrays.npz} contains frequencies, edge sine/cosine coefficients, forcing projections, Poisson coordinates and independently assembled parity-reference data. \path{first_modes.json} lists the first eight modes in a readable form. \path{results.json} records the whole-band count, projection refinement, gauge comparisons and sampled errors for10,20,30,40,49,50,60,80,100 positive modes. \path{tadpole_normalization_check.json} independently checks the graph integrals for six integer modes of the supplied preprint. The article gives the exact integral establishing the normalization discrepancy.
+
+An additional 80-digit check uses symbolic radical lengths. It gives a maximum frequency discrepancy near $6.37\times10^{-15}$ and evaluates the first omitted Poisson coordinate. Its script and output are \path{experiments/pumpkin_radical_roots.py} and \path{evidence/poisson/high_precision_check.json}. The article's continuous lower bound uses the separate interval calculation for mode 54 in \path{experiments/omitted_mode.py}.
+
+The first-fifty result is stable under240/360-node projection and4001/16001-point sampling checks. Optimizing a common constant does not reduce it to $10^{-8}$. The frequency-cutoff50 variant retains84 positive directions and is a separate result, not a replication of fifty terms. All these distinctions are preserved in the JSON records.
+
+\section{Reproduction and provenance}\label{app:reproduce}
+The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility}{reproduction repository} contains the solver, inputs, records and figure scripts. The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility/blob/main/docs/reproduce.md}{reproduction guide} includes instructions for macOS, Linux and Windows. From the repository root, after activating a Python 3.11 environment, run
+\begin{lstlisting}
+python -m pip install -r requirements.txt
+python reproduce.py quick
+python reproduce.py all
+\end{lstlisting}
+The quick command solves one star instance. The full command recomputes the wave and Poisson studies, runs the timing comparisons, generates the numerical figures and runs the tests. Replays use new output directories. For a general graph attempt, the final \path{result.json} contains the status and error checks. The separate monitor also records its verdict in \path{contract.json}.
+
+The SHA-256 of the frozen solver manifest is
+\begin{quote}\ttfamily\footnotesize
+\seqsplit{e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c}.
+\end{quote}
+The manifest identifies the frozen files. The stage-timing and exact-inertia experiments use separate batches from the matched arithmetic comparison. Wall-clock values depend on the host.
+
+\begin{thebibliography}{9}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Sections4.19 and4.21. \url{https://dlmf.nist.gov/4.19}; \url{https://dlmf.nist.gov/4.21}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,67 @@
+{
+  "status": "requested_accuracy_established",
+  "uniform_graph_L2_bound_exact": "2245279059765162117779694131463002216325800563005935343324707944992036878638054097493071384607162601397234977156717345049085912469759100105034002292702212011183533659494338969423513978672359952163819/9827569225853901677725763567882867001970232962372529122208748808753634632031574348233901785428385057052702144196645728203888748651038700089108331723402140773980448646124186875461632000000000000000000000000000000",
+  "uniform_graph_L2_bound_display": 2.2846738681406476e-13,
+  "conservative_target_exact": "10150508331730901724780012583066393588064776579/151115727451828646838272000000000000000000000000000000",
+  "conservative_target_display": 6.717042959652623e-08,
+  "requested_atol_exact": "4951760157141521/4951760157141521099596496896",
+  "requested_rtol_exact": "3022314549036573/302231454903657293676544",
+  "initial_data_scale_lower_exact": "3358471479826311261523337249823/500000000000000000000000000000",
+  "data_norm_enclosures": {
+    "displacement": {
+      "lower_exact": "1099239384997790551463665180579/250000000000000000000000000000",
+      "upper_exact": "4396957539991162205854660722317/1000000000000000000000000000000",
+      "lower_display": 4.3969575399911625,
+      "upper_display": 4.3969575399911625,
+      "authoritative": "exact rational endpoints; display values rounded"
+    },
+    "velocity": {
+      "lower_exact": "231998541966146031719201377733/1000000000000000000000000000000",
+      "upper_exact": "115999270983073015859600688867/500000000000000000000000000000",
+      "lower_display": 0.23199854196614603,
+      "upper_display": 0.23199854196614603,
+      "authoritative": "exact rational endpoints; display values rounded"
+    }
+  },
+  "time_horizon_exact": "10",
+  "initial_displacement_error": {
+    "lower_exact": "2593545579725453/1000000000000000000000000000000",
+    "upper_exact": "2593545579734387/1000000000000000000000000000000",
+    "lower_display": 2.593545579725453e-15,
+    "upper_display": 2.593545579734387e-15,
+    "authoritative": "exact rational endpoints; display values rounded"
+  },
+  "initial_velocity_error": {
+    "lower_exact": "112803055537777/1000000000000000000000000000000",
+    "upper_exact": "56401527768889/500000000000000000000000000000",
+    "lower_display": 1.12803055537777e-16,
+    "upper_display": 1.12803055537778e-16,
+    "authoritative": "exact rational endpoints; display values rounded"
+  },
+  "equation_residual_uniform_upper_exact": "88348200506722459333675084564185256811750817139590775633728517098524755366773776595857393228986403230230035270116693964741780741087557417862040531762313606753070349797285402812729037609749909091491/19655138451707803355451527135765734003940465924745058244417497617507269264063148696467803570856770114105404288393291456407777497302077400178216663446804281547960897292248373750923264000000000000000000000000000000",
+  "equation_residual_uniform_upper_display": 4.494916213579052e-15,
+  "residual_contribution_display": 2.2474581067895257e-13,
+  "relative_scale": "initial displacement norm + horizon * initial velocity norm",
+  "scope": "vertex-conforming lifted mathematical reconstruction for exact specified real expressions/input-float graph",
+  "output_evaluation": "evaluate_interval gives rational sample enclosures; ordinary midpoint samples are rounded",
+  "assumptions": "fixed nonnegative self-adjoint Kirchhoff-Neumann Laplacian; residual stability and lift proof in milestone 3",
+  "coverage": {
+    "cutoff": 8.0,
+    "positive_count": 12,
+    "zero_modes": 1,
+    "cells": 87,
+    "degrees_of_freedom": 86,
+    "refinement": 0,
+    "hmax_exact": "629397181890197/10133099161583616",
+    "cutoff_squared_exact": "64",
+    "status": "band count established by rational inertia and conforming bounds",
+    "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+    "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+  },
+  "coverage_record_origin": "stored discovery record; not recomputed by wave verification and not a premise of its residual bound",
+  "precision": {
+    "taylor_remainder_tolerance_exact": "1/1000000000000000000000000000000000000000000",
+    "max_taylor_terms": 256
+  },
+  "vertex_policy": "length_aware"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "pumpkin",
+  "cutoff": 8.0,
+  "rtol": 1e-08,
+  "horizon": 10.0,
+  "edges": [
+    {
+      "id": "e0",
+      "start": 0,
+      "end": 1,
+      "length": 1.4142135623730951
+    },
+    {
+      "id": "e1",
+      "start": 0,
+      "end": 1,
+      "length": 1.7320508075688772
+    },
+    {
+      "id": "e2",
+      "start": 0,
+      "end": 1,
+      "length": 2.23606797749979
+    }
+  ],
+  "spatial_status": "resolved",
+  "spatial_reason": null,
+  "discovery": {
+    "discovery_completed": true,
+    "positive_count": 12,
+    "implementation": "experimental adaptive-precision phase discovery",
+    "eigensolve_evaluations": 408,
+    "float_eigensolves": 408,
+    "higher_precision_eigensolves": 0,
+    "fallback_queries": 0,
+    "precision_levels": [
+      60,
+      90
+    ],
+    "fallback_records": [],
+    "assurance": "cross-precision stability only; phase counts/windows not certified by this calculation"
+  },
+  "spatial_wall_seconds": 0.34429341700160876,
+  "reference": "Analytical parity modes on stored sqrt(2), sqrt(3), sqrt(5) binary64 lengths; roots evaluated at 75 decimal digits",
+  "parity_frequencies": [
+    "1.748474309442922574547335890280734904214994922326933654092949709774343",
+    "1.547901237053889990715317130639982171968043279527183547090009830858086"
+  ],
+  "data_rounding_L2_estimate": 1.488414936417932e-15,
+  "positive_modes": 12,
+  "max_space_bound": 3.333139361243703e-14,
+  "projection_seconds": 0.026754624996101484,
+  "wave_verify_seconds": 1.6957579160225578,
+  "wave_status": "requested_accuracy_established",
+  "wave_bound": 2.2846738681406476e-13,
+  "wave_target": 6.717042959652623e-08,
+  "max_sampled_L2": 7.885406624910868e-15,
+  "max_quadrature_change": 1.225364093880645e-16,
+  "max_sampled_pointwise": 5.995204332975845e-15
+}

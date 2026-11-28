@@ -1,0 +1,17 @@
+{
+  "count_below_frequency_32": 53,
+  "even_odd_counts": [
+    27,
+    26
+  ],
+  "omitted_root_bracket": [
+    "32.02048410298",
+    "32.02048410300"
+  ],
+  "sector": "odd",
+  "abs_coefficient_whole_line": "[0.0000198166809133323377288141421037648036601902783, 0.0000198166809151047360797823784401994520457585553]",
+  "exterior_coefficient_error_bound": "[4.98642616984557500849689194998507272719295048e-18, 4.98642617017972663298561557525042873061439749e-18]",
+  "conservative_sup_lower_bound": 8.54e-06,
+  "interval_for_single_mode_inequality": "[0.00000854172648904796344457538996803442079498065027, 0.00000854172648981193305229266800765806538003553122]",
+  "scope": "mpmath.iv interval check for exact radicals and decimal forcing parameters. Applies to every approximation in the first-50 mode space plus any constant."
+}

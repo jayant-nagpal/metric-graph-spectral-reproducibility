@@ -1,0 +1,400 @@
+{
+  "version": "1.0.0",
+  "accepted": true,
+  "model": "kirchhoff_neumann_laplacian",
+  "method": "phase_adaptive",
+  "cutoff": 10.210176124166829,
+  "graph": [
+    {
+      "id": "loop",
+      "start": "junction",
+      "end": "junction",
+      "length": 2.0,
+      "length_exact": "2"
+    }
+  ],
+  "spatial_status": "resolved",
+  "reason": null,
+  "spatial": {
+    "status": "all_spatial_groups_enclosed",
+    "groups": [
+      {
+        "mode_indices": [
+          1,
+          2
+        ],
+        "dimension": 2,
+        "frequency_group_boundary_exact": [
+          "0",
+          "1326419578506941/281474976710656"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "728248265982611098148165873153576288555004807233713/73786976294838206464000000000000000000000000000000",
+          "728248265982611465077801262173360552456042556047537/73786976294838206464000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "1570796326794896360136607601607/500000000000000000000000000000",
+          "1570796326794896755861355866937/500000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          3.1415926535897927,
+          3.1415926535897936
+        ],
+        "largest_principal_angle_sine_upper_exact": "251926199160893/1000000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 2.51926199160893e-16,
+        "gram_lower_exact": "99999999999999973064181043398520359769747162482709969884532191255011065279906569/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "123644885114999814931275300432458063588293727812459/20000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "781950621441006189802102638025/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "781950621441006189802102638025/79228162514264337593543950336",
+        "eigenvalue_radius_upper_exact": "1243205961994029/500000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "49999999999999998050914083740312200739099861957468170919235065572016943522091423/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "8967525678472960020573217828043472993284211243767/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "431155430027983397773088211233507008121448527/781950621441006174561213203413146341996696135474203890049075",
+        "raw_subspace_distance_upper_display": 5.513844713537473e-16,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          3,
+          4
+        ],
+        "dimension": 2,
+        "frequency_group_boundary_exact": [
+          "1326419578506941/281474976710656",
+          "4421398595016167/562949953421312"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "728248265982610639618991204270610265056288244383921/18446744073709551616000000000000000000000000000000",
+          "728248265982611923606975931056326575954759118897329/18446744073709551616000000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "3141592653589791731247937777597/500000000000000000000000000000",
+          "3141592653589794500747989159491/500000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          6.283185307179584,
+          6.283185307179589
+        ],
+        "largest_principal_angle_sine_upper_exact": "62968517581723/31250000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 2.014992562615136e-15,
+        "gram_lower_exact": "99999999999999976786660940400877077381739054158957737952232079578134498135213763/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "60560923265008441859303421461865317371550541690940863/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "1368413587517493740369625374619/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "781950621441006189802102638025/19807040628566084398385987584",
+        "eigenvalue_radius_upper_exact": "8700641015537911/250000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "99999999999999996101828167480624401478199723913479695520744927412676605096331991/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "90003262033795980954348582233202501535451443730041/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "1351852614290308374575873377250925714640914007/456137862505831237899356288043808461163698079199638414024819",
+        "raw_subspace_distance_upper_display": 2.9636930529375347e-15,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      },
+      {
+        "mode_indices": [
+          5,
+          6
+        ],
+        "dimension": 2,
+        "frequency_group_boundary_exact": [
+          "4421398595016167/562949953421312",
+          "1436954543380777/140737488355328"
+        ],
+        "status": "spatial_group_enclosed",
+        "eigenvalue_enclosure_exact": [
+          "1310846878768697760997676590718485931630979888031653/14757395258967641292800000000000000000000000000000",
+          "1310846878768702852809064252870000382188905365874597/14757395258967641292800000000000000000000000000000"
+        ],
+        "frequency_enclosure_exact": [
+          "1884955592153874039133583248079/200000000000000000000000000000",
+          "9424777960769388500319864570861/1000000000000000000000000000000"
+        ],
+        "frequency_enclosure_display": [
+          9.42477796076937,
+          9.424777960769388
+        ],
+        "largest_principal_angle_sine_upper_exact": "5593489611174687/500000000000000000000000000000",
+        "largest_principal_angle_sine_upper_display": 1.1186979222349373e-14,
+        "gram_lower_exact": "24999999999999994506871893183807258101145294080410519728994508375450565277149633/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "residual_frobenius_squared_upper_exact": "595244239781185843015368265046209483940283049931134861/20000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "outside_gap_lower_exact": "1221797846001573608520328752691/79228162514264337593543950336",
+        "centre_eigenvalue_exact": "7037555592969055708218923742225/79228162514264337593543950336",
+        "eigenvalue_radius_upper_exact": "4312932006554481/25000000000000000000000000000",
+        "raw_mode_gram_lower_exact": "24999999999999999025457041870156100369549930977771909447142217502854204313007913/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "correction_frobenius_squared_upper_exact": "101376671756420371354373306495919419658649975049297/25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "raw_subspace_distance_upper_exact": "16128585460529730482834696323993023649164065761/1221797846001573584706439011109950651891209623073954229701473",
+        "raw_subspace_distance_upper_display": 1.3200698882643928e-14,
+        "raw_subspace_nontrivial_bound": true,
+        "interpretation": "all exact eigenvalues in this counted group enclosed; exact degeneracy not asserted"
+      }
+    ],
+    "zero_modes": 1,
+    "zero_mode_subspace": "exact component-constant span; stored normalization factors are floating approximations",
+    "all_raw_subspaces_nontrivially_bounded": true,
+    "representation": "corrected-space enclosure plus L2 correction transfer to raw numerical mode spans",
+    "coverage_boundaries": [
+      {
+        "boundary": 0.0,
+        "certificate": {
+          "positive_count": 0,
+          "status": "known absence of positive eigenvalues below zero"
+        }
+      },
+      {
+        "boundary": 4.712388980390404,
+        "certificate": {
+          "cutoff": 4.712388980390404,
+          "positive_count": 2,
+          "zero_modes": 1,
+          "cells": 19,
+          "degrees_of_freedom": 19,
+          "refinement": 0,
+          "hmax_exact": "2/19",
+          "cutoff_squared_exact": "1759388898246531018838785177481/79228162514264337593543950336",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 7.853981633971626,
+        "certificate": {
+          "cutoff": 7.853981633971626,
+          "positive_count": 4,
+          "zero_modes": 1,
+          "cells": 32,
+          "degrees_of_freedom": 32,
+          "refinement": 0,
+          "hmax_exact": "1/16",
+          "cutoff_squared_exact": "19548765536010935527170991371889/316912650057057350374175801344",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      },
+      {
+        "boundary": 10.210176124166829,
+        "certificate": {
+          "cutoff": 10.210176124166829,
+          "positive_count": 6,
+          "zero_modes": 1,
+          "cells": 41,
+          "degrees_of_freedom": 41,
+          "refinement": 0,
+          "hmax_exact": "2/41",
+          "cutoff_squared_exact": "2064838359742657329184813123729/19807040628566084398385987584",
+          "status": "band count established by rational inertia and conforming bounds",
+          "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+          "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+        }
+      }
+    ],
+    "vertex_targets": [
+      [
+        {
+          "start_value": "1592262918131443/2251799813685248",
+          "end_value": "1592262918131443/2251799813685248",
+          "start_derivative": "0",
+          "end_derivative": "0"
+        },
+        {
+          "start_value": "0",
+          "end_value": "0",
+          "start_derivative": "-628318530717958623199592693708818185780853794708607447258090710033158331278055099/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-628318530717958623199592693708818185780853794708607447258090710033158331278055099/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-1",
+          "end_value": "-1",
+          "start_derivative": "-153893655497743180306387477142516479792355061072108984872213202499/200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-153893655497743180306387477142516479792355061072108984872213202499/200000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "0",
+          "end_value": "0",
+          "start_derivative": "-314159265358979311599796346854380823084534737854714894516181420066316662556110199/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-314159265358979311599796346854380823084534737854714894516181420066316662556110199/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-1",
+          "end_value": "-1",
+          "start_derivative": "-307787310995486360612774954285032959584710122145297623859157577333/100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-307787310995486360612774954285032959584710122145297623859157577333/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "0",
+          "end_value": "0",
+          "start_derivative": "-471238898038468967399694520281500560112071708033100268992112292723818736126871921/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-471238898038468967399694520281500560112071708033100268992112292723818736126871921/50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "start_value": "-1",
+          "end_value": "-1",
+          "start_derivative": "-277008579895937724551497458856529663626239109932387342645338578103/40000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "end_derivative": "-277008579895937724551497458856529663626239109932387342645338578103/40000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    ],
+    "vertex_policy": "length_aware",
+    "limits": "exact specified input-float graph; independent proof/code review still required; no exact multiplicity claim"
+  },
+  "discovery_diagnostics": {
+    "discovery_completed": true,
+    "positive_count": 6,
+    "implementation": "experimental adaptive-precision phase discovery",
+    "eigensolve_evaluations": 109,
+    "float_eigensolves": 109,
+    "higher_precision_eigensolves": 0,
+    "fallback_queries": 0,
+    "precision_levels": [
+      60,
+      90
+    ],
+    "fallback_records": [],
+    "assurance": "cross-precision stability only; phase counts/windows not certified by this calculation"
+  },
+  "selected_verifier": "direct",
+  "spatial_stage_seconds": {
+    "discovery_and_shared_recovery": 0.004167457998846658,
+    "independent_coverage": 0.0019150840016664006,
+    "adaptive_verification": 0.05294591700294404,
+    "verification_direct": 0.05288375000236556,
+    "pipeline_total_excluding_graph_setup": 0.05903670800034888
+  },
+  "spectrum": {
+    "status": "independent band count established; see separate spatial certificate",
+    "cutoff": 10.210176124166829,
+    "frequency_window_target": 1e-10,
+    "zero_modes": 1,
+    "positive_count_estimate": 6,
+    "count_evaluations": 109,
+    "discovery_evaluation_kind": "float_and_higher_precision_unitary_eigensolves",
+    "global_analytic_gram_error": 2.9003194037892194e-16,
+    "independent_band_count": {
+      "cutoff": 10.210176124166829,
+      "positive_count": 6,
+      "zero_modes": 1,
+      "cells": 41,
+      "degrees_of_freedom": 41,
+      "refinement": 0,
+      "hmax_exact": "2/41",
+      "cutoff_squared_exact": "2064838359742657329184813123729/19807040628566084398385987584",
+      "status": "band count established by rational inertia and conforming bounds",
+      "scope": "exact input float lengths/cutoff; no eigenfunction or per-window certificate",
+      "arithmetic_method": "integer edge Sturm counts and rational vertex Schur inertia"
+    },
+    "omitted_tail": "not estimated",
+    "blocks": [
+      {
+        "k": 3.141592653589793,
+        "window": [
+          3.141592653544077,
+          3.141592653618366
+        ],
+        "size": 2,
+        "separation": "numerical cluster; exact degeneracy unproved",
+        "matrix_residual": 2.4492935982947064e-16,
+        "continuity_residual": 2.4492935982947064e-16,
+        "outgoing_flux_residual": 7.694682774887159e-16,
+        "dimensionless_trace_residual": 3.4638242249419736e-16,
+        "dimensionless_flux_residual": 2.1763849476808124e-15,
+        "recovery_tolerance": 1e-08,
+        "recovery_decimal_digits": 16,
+        "block_gram_error": 0.0,
+        "smallest_retained_singular_value": 2.4492935982947064e-16,
+        "largest_retained_singular_value": 2.4492935982947064e-16,
+        "coefficients": [
+          [
+            -1.0,
+            9.547767314442451e-33
+          ],
+          [
+            -0.0,
+            -1.0
+          ]
+        ]
+      },
+      {
+        "k": 6.283185307179586,
+        "window": [
+          6.283185307162443,
+          6.283185307236732
+        ],
+        "size": 2,
+        "separation": "numerical cluster; exact degeneracy unproved",
+        "matrix_residual": 4.898587196589413e-16,
+        "continuity_residual": 4.898587196589413e-16,
+        "outgoing_flux_residual": 3.0778731099548636e-15,
+        "dimensionless_trace_residual": 6.927648449883947e-16,
+        "dimensionless_flux_residual": 8.70553979072325e-15,
+        "recovery_tolerance": 1e-08,
+        "recovery_decimal_digits": 16,
+        "block_gram_error": 0.0,
+        "smallest_retained_singular_value": 4.898587196589413e-16,
+        "largest_retained_singular_value": 4.898587196589413e-16,
+        "coefficients": [
+          [
+            -1.0,
+            1.9095534628884902e-32
+          ],
+          [
+            -0.0,
+            -1.0
+          ]
+        ]
+      },
+      {
+        "k": 9.42477796076938,
+        "window": [
+          9.424777960706521,
+          9.424777960780808
+        ],
+        "size": 2,
+        "separation": "numerical cluster; exact degeneracy unproved",
+        "matrix_residual": 7.347880794884119e-16,
+        "continuity_residual": 7.347880794884119e-16,
+        "outgoing_flux_residual": 6.925214497398443e-15,
+        "dimensionless_trace_residual": 1.039147267482592e-15,
+        "dimensionless_flux_residual": 1.958746452912731e-14,
+        "recovery_tolerance": 1e-08,
+        "recovery_decimal_digits": 16,
+        "block_gram_error": 0.0,
+        "smallest_retained_singular_value": 7.347880794884119e-16,
+        "largest_retained_singular_value": 7.347880794884119e-16,
+        "coefficients": [
+          [
+            -1.0,
+            2.8643301943327353e-32
+          ],
+          [
+            -0.0,
+            -1.0
+          ]
+        ]
+      }
+    ],
+    "frequencies": [
+      0.0,
+      3.141592653589793,
+      3.141592653589793,
+      6.283185307179586,
+      6.283185307179586,
+      9.42477796076938,
+      9.42477796076938
+    ],
+    "zero_edge_values": {
+      "loop": [
+        0.7071067811865475
+      ]
+    }
+  },
+  "status": "spatial_only_resolved",
+  "solver_and_requested_samples_seconds": 0.05940425000153482,
+  "worker_exit_code": 0,
+  "input_sha256": "42c1247bc11e916ba682c9027d9ae499d9f3dc5fcb3245f7f58b0c055abea1c6",
+  "timeout_seconds": 120.0,
+  "parent_wall_seconds": 0.7891370420002204,
+  "source_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c"
+}

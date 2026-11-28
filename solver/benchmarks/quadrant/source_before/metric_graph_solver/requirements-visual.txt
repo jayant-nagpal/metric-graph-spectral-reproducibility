@@ -1,0 +1,3 @@
+# Optional plotting dependencies, matching the tested local environment.
+-r requirements.txt
+matplotlib==3.8.0

@@ -1,0 +1,25 @@
+{
+  "status": "discovery_unresolved",
+  "stage": "discovery_and_recovery",
+  "task": {
+    "band": "high",
+    "case": "path_4_ratio_2p40",
+    "cutoff": 151.5633418925915,
+    "cutoff_exact": "2666330508087899/17592186044416",
+    "id": "path_4_ratio_2p40__high",
+    "realization": "base"
+  },
+  "method": "phase_count",
+  "kind": "spatial",
+  "reason": "Cannot resolve frequency window [150.77803960284658, 150.77803960323428]",
+  "failure_origin": "frozen legacy exception message classification; combined stage and original reason retained",
+  "seconds": {
+    "graph_setup": 0.00012079207226634026,
+    "worker_total_including_data_preparation": 0.002019957988522947,
+    "solver_total_excluding_data_preparation": 0.002019957988522947
+  },
+  "request_fingerprint": "9aa19ac66cb3308ca0aa372cd00d7d44b892cb594495673bf50628a6ef2d3987",
+  "parent_wall_seconds": 0.29236237495206296,
+  "worker_exit_code": 0,
+  "seal_sha256": "546a7ba2b74b7200d07effe547c08a3ceea261a8fb56861c188cb2f9da5bedaf"
+}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated article when using the reproduction package."
+title: "Verified spectral solutions on Kirchhoff–Neumann metric graphs: reproduction package"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Nagpal
+    given-names: Jayant
+  - family-names: Mehandiratta
+    given-names: Vaibhav
+repository-code: "https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility"

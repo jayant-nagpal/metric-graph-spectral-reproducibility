@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "graph": "star",
+      "method": "phase_adaptive",
+      "status": "identical mathematical fields"
+    },
+    {
+      "graph": "star",
+      "method": "rcond_10",
+      "status": "identical mathematical fields"
+    },
+    {
+      "graph": "pumpkin",
+      "method": "phase_adaptive",
+      "status": "identical mathematical fields"
+    },
+    {
+      "graph": "pumpkin",
+      "method": "rcond_10",
+      "status": "identical mathematical fields"
+    },
+    {
+      "graph": "tadpole",
+      "method": "phase_adaptive",
+      "status": "identical mathematical fields"
+    },
+    {
+      "graph": "tadpole",
+      "method": "rcond_10",
+      "status": "identical mathematical fields"
+    }
+  ]
+}
