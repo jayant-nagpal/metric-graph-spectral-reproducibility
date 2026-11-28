@@ -257,11 +257,11 @@
   },
   "selected_verifier": "direct",
   "spatial_stage_seconds": {
-    "discovery_and_shared_recovery": 0.004167457998846658,
-    "independent_coverage": 0.0019150840016664006,
-    "adaptive_verification": 0.05294591700294404,
-    "verification_direct": 0.05288375000236556,
-    "pipeline_total_excluding_graph_setup": 0.05903670800034888
+    "discovery_and_shared_recovery": 0.001964583992958069,
+    "independent_coverage": 0.000469833001261577,
+    "adaptive_verification": 0.18633104098262265,
+    "verification_direct": 0.18631983301020227,
+    "pipeline_total_excluding_graph_setup": 0.18876770898350514
   },
   "spectrum": {
     "status": "independent band count established; see separate spatial certificate",
@@ -391,10 +391,10 @@
     }
   },
   "status": "spatial_only_resolved",
-  "solver_and_requested_samples_seconds": 0.05940425000153482,
+  "solver_and_requested_samples_seconds": 0.18891154197626747,
   "worker_exit_code": 0,
   "input_sha256": "42c1247bc11e916ba682c9027d9ae499d9f3dc5fcb3245f7f58b0c055abea1c6",
   "timeout_seconds": 120.0,
-  "parent_wall_seconds": 0.7891370420002204,
-  "source_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c"
+  "parent_wall_seconds": 0.593343124986859,
+  "source_manifest_sha256": "7f8579188a1310b2b8b89a8589b07aa82da1612d150c46d4093e751d4b7384d9"
 }

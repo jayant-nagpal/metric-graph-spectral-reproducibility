@@ -1,6 +1,6 @@
 # Clean-environment replay
 
-The full reproduction command ran on macOS arm64 with Python 3.11.7 in a new virtual environment installed from PyPI. All 126 solver tests and 23 monitor tests passed.
+The full reproduction command ran in a fresh Python 3.11.7 virtual environment with the pinned dependencies installed from PyPI. All 126 solver tests and 23 monitor tests passed.
 
 | Check | Fresh replay |
 | --- | --- |
@@ -13,3 +13,5 @@ The full reproduction command ran on macOS arm64 with Python 3.11.7 in a new vir
 | Figures | The numerical panels, timing chart and first-mode table were regenerated from the new runs. |
 
 The article reports the publication records, which retain their original rounded values. A replay generates its own values and timing ranges.
+
+Version 1.0.1 generalizes the setup instructions and removes machine-specific paths. Its manifest verifies the portable package, including the copies of the benchmark sources needed for replay. The recorded numerical tables and figures retain the manuscript's original values.

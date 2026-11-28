@@ -7,4 +7,3 @@ pumpkin: PASS; spatial <= 9.574e-15; wave bound 4.369e-12
 tadpole: current H spatial search and bounds
 tadpole: verifying complete wave on [0,10]
 tadpole: PASS; spatial <= 1.703e-14; wave bound 3.297e-13
-All three graphs passed. Open: /Users/jnagpal/Documents/Codex/2026-10-12/you/outputs/metric_graph_solver_v1.0.0/validation/textbook/report.html

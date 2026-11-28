@@ -1,21 +1,12 @@
-# Publish on GitHub
+# Publish a repository update
 
-The manuscript points to `https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility`. Create an empty GitHub repository of that name under `jayant-nagpal`. Confirm the visibility and choose a license with your co-author if you want to grant reuse rights.
+Work in a Git clone and check that the remote points to a repository you maintain.
 
-Open a terminal in the repository folder. If you received the ZIP, initialize Git and commit the files.
+    git remote -v
+    git status
 
-    git init -b main
-    git add .
-    git commit -m "Add metric-graph spectral reproduction package"
+Run the [reproduction checks](reproduce.md) before committing an update. If the solver package changes, verify the source manifest and keep the runtime monitor pinned to the matching digest. Keep the recorded publication outputs distinct from fresh runs.
 
-Connect the local repository and push the commit.
+After committing, push the branch to the authorized remote. For a version cited in a manuscript, create and push a new annotated tag. Use that tag for the manuscript's links and verify the setup guide and Numerical Supplement from a signed-out browser when the repository is public.
 
-    git remote add origin https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility.git
-    git push -u origin main
-
-Create and push the tag corresponding to the manuscript citation.
-
-    git tag -a v1.0.0 -m "Paper reproduction package"
-    git push origin v1.0.0
-
-If the repository will be public, verify the URL from a signed-out browser. Download a copy and follow the quick-start guide to check the published files.
+GitHub's [guide to pushing commits](https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository) describes remote setup and push commands.

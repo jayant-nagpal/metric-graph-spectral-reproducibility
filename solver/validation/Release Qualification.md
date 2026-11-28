@@ -1,6 +1,6 @@
 # v1.0.0 qualification — 22 November 2026
 
-- Source seal:324 recorded files; manifest SHA256 `e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c`.
+- Original release record with 324 files. Its source manifest SHA-256 is `e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c`.
 - Numerical identity:44 numerical/study Python modules match milestone24 frozen-after hashes. The graph-file runner, packaging tests, pinned dependency files and algorithm documentation are release additions.
 - Full suite:126 methods pass in the release directory and again after fresh extraction to a temporary folder. Seven runner checks include unknown/missing input, refusal to overwrite, timeout discarding partial success and sample-export failure revoking acceptance.
 - Fresh CLI:star/pumpkin/tadpole return spatial_and_wave_resolved; circle returns spatial_only_resolved. Extracted runs reproduce complete mathematical outputs exactly on this machine, including the final manifest hash. Full result/input/sample records are in extracted_runs.

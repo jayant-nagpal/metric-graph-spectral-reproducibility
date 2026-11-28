@@ -73,6 +73,6 @@ To run a graph directly, first use the bundled input:
 
 Copy the example JSON before editing. Each edge has a unique ID, a start vertex, an end vertex and a positive length. Parallel edges keep distinct IDs. A loop has the same start and end vertex. Leaves have Neumann conditions. For a spatial-only run, remove the `wave` object and the comma preceding it. To specify wave data, use a polynomial coefficient list in increasing powers and optional sine or cosine `[amplitude, frequency]` pairs.
 
-## 6. Compile the numerical supplement
+## 6. Read the Numerical Supplement
 
-Upload the contents of `docs/numerical-supplement/` as an Overleaf project with `main.tex` as the main document. With a local TeX installation, you can run `latexmk -pdf main.tex` from inside that directory.
+The [Numerical Supplement](numerical-supplement/README.md) is part of this repository. It contains the rendered PDF, editable LaTeX and supporting evidence. The manuscript is a separate TeX project.

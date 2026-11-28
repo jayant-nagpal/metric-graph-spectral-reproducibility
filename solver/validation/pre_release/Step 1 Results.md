@@ -37,8 +37,7 @@ NIST DLMF4.21 and4.19 provide the adopted identities/series. Existing exact degr
 Sequential fresh processes, one BLAS thread, rotated condition order, one warmup and three measured repeats per case/version/backend; external deadline120s. Three main graph geometries, cutoff3.25*pi, nine positive directions plus constant, wave horizon10, atol1e-12, rtol1e-8 and spatial target1e-8. Sum setup/spatial/projection/wave-verification stage times. Exclude process startup, independent oracle calculations and plotting consistently. All outcomes and ranges retained.
 
 ```sh
-cd '/Users/jnagpal/Documents/Codex/2026-10-12/you'
-/Users/jnagpal/anaconda3/bin/python outputs/solver_milestone_24/compare.py --out outputs/quadrant_speed_rerun_01
+python solver/benchmarks/quadrant/compare.py --out runs/quadrant_speed_rerun_01
 ```
 
 Choose a new directory; frozen hashes are checked and overwrites refused. Normal visual command uses the new code: `python -m metric_graph_solver.visual_check`.

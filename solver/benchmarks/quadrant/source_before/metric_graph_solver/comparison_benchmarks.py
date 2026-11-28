@@ -159,7 +159,7 @@ def main():
     for p in sources:
         target=snapshot/p.relative_to(root);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
         manifest[str(target.relative_to(snapshot))]=hashlib.sha256(target.read_bytes()).hexdigest()
-    paper_candidates=[root/'inputs/brio_published.pdf',Path('/Users/jnagpal/Documents/Academics/Mathematics/SOP - Vaibhav Mehandiratta/Spectral solutions of PDEs on networks.pdf')]
+    paper_candidates=[root/'inputs/brio_published.pdf']
     for paper in paper_candidates:
         if paper.exists():
             target=snapshot/'inputs/brio_published.pdf';target.parent.mkdir(exist_ok=True);shutil.copyfile(paper,target)

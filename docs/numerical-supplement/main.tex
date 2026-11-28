@@ -165,7 +165,7 @@ An additional 80-digit check uses symbolic radical lengths. It gives a maximum f
 The first-fifty result is stable under240/360-node projection and4001/16001-point sampling checks. Optimizing a common constant does not reduce it to $10^{-8}$. The frequency-cutoff50 variant retains84 positive directions and is a separate result, not a replication of fifty terms. All these distinctions are preserved in the JSON records.
 
 \section{Reproduction and provenance}\label{app:reproduce}
-The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility}{reproduction repository} contains the solver, inputs, records and figure scripts. The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility/blob/main/docs/reproduce.md}{reproduction guide} includes instructions for macOS, Linux and Windows. From the repository root, after activating a Python 3.11 environment, run
+The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility}{reproduction repository} contains the solver, inputs, records and figure scripts. The \href{https://github.com/jayant-nagpal/metric-graph-spectral-reproducibility/blob/v1.0.1/docs/reproduce.md}{reproduction guide} includes instructions for macOS, Linux and Windows. From the repository root, after activating a Python 3.11 environment, run
 \begin{lstlisting}
 python -m pip install -r requirements.txt
 python reproduce.py quick
@@ -173,11 +173,11 @@ python reproduce.py all
 \end{lstlisting}
 The quick command solves one star instance. The full command recomputes the wave and Poisson studies, runs the timing comparisons, generates the numerical figures and runs the tests. Replays use new output directories. For a general graph attempt, the final \path{result.json} contains the status and error checks. The separate monitor also records its verdict in \path{contract.json}.
 
-The SHA-256 of the frozen solver manifest is
+The SHA-256 of the original solver manifest used for the recorded experiments is
 \begin{quote}\ttfamily\footnotesize
 \seqsplit{e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c}.
 \end{quote}
-The manifest identifies the frozen files. The stage-timing and exact-inertia experiments use separate batches from the matched arithmetic comparison. Wall-clock values depend on the host.
+The portability release provides its own manifest. The mathematical solver and recorded numerical results are unchanged. The stage-timing and exact-inertia experiments use separate batches from the matched arithmetic comparison. Wall-clock values depend on the host.
 
 \begin{thebibliography}{9}
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, Sections4.19 and4.21. \url{https://dlmf.nist.gov/4.19}; \url{https://dlmf.nist.gov/4.21}.

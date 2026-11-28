@@ -31,12 +31,12 @@ The first command checks one star input. The second recomputes the study, redraw
 | Path | Contents |
 | --- | --- |
 | [docs/reproduce.md](docs/reproduce.md) | Download, setup and replay instructions for macOS, Linux and Windows |
-| [docs/numerical-supplement/main.tex](docs/numerical-supplement/main.tex) | Numerical supplement and additional benchmark tables |
+| [Numerical Supplement](docs/numerical-supplement/README.md) | PDF, LaTeX source and additional benchmark tables |
 | [docs/claim-to-replay.md](docs/claim-to-replay.md) | Map from manuscript claims to replay commands and output files |
 | [docs/reference-audit.md](docs/reference-audit.md) | Bibliography verification and the role of each source |
 | [experiments/](experiments/) | Portable experiment and plotting scripts |
 | [evidence/](evidence/) | Recorded numerical results and manuscript figures |
-| [solver/](solver/) | Frozen v1.0.0 solver, fixtures and tests |
+| [solver/](solver/) | Versioned solver, fixtures and tests |
 | [docs/replay-validation.md](docs/replay-validation.md) | Fresh-environment replay checks |
 | [CITATION.cff](CITATION.cff) | Citation metadata |
 

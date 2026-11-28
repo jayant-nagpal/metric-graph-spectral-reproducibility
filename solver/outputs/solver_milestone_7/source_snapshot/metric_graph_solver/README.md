@@ -6,14 +6,14 @@ The implementation now connects every stage of a **finite-band** solve. It does 
 
 ## Run
 
-From `/Users/jnagpal/Documents/Codex/2026-10-12/you`:
+From the solver directory, with the project Python environment active:
 
 ```sh
-/Users/jnagpal/anaconda3/bin/python -m unittest discover -s tests -v
-/Users/jnagpal/anaconda3/bin/python -m metric_graph_solver.benchmarks
-/Users/jnagpal/anaconda3/bin/python -m metric_graph_solver.assurance_benchmarks
-/Users/jnagpal/anaconda3/bin/python -m metric_graph_solver.stopping_benchmarks
-/Users/jnagpal/anaconda3/bin/python -m metric_graph_solver.stress_benchmarks
+python -m unittest discover -s tests -v
+python -m metric_graph_solver.benchmarks
+python -m metric_graph_solver.assurance_benchmarks
+python -m metric_graph_solver.stopping_benchmarks
+python -m metric_graph_solver.stress_benchmarks
 ```
 
 Tested environment: Python 3.11.7, NumPy 1.26.4, SciPy 1.11.4 and mpmath 1.3.0. No additional installation was needed on this machine. A version snapshot is in requirements.txt. mpmath is used for local close-mode recovery.

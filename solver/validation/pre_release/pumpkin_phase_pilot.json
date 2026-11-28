@@ -1,7 +1,7 @@
 {
   "graph": "pumpkin",
   "method": "phase_adaptive",
-  "source": "/Users/jnagpal/Documents/Codex/2026-10-12/you/outputs/solver_milestone_24/source_after",
+  "source": "solver/benchmarks/quadrant/source_after",
   "spatial_status": "resolved",
   "spatial_stage_times": {
     "discovery_and_shared_recovery": 0.006412541999452515,

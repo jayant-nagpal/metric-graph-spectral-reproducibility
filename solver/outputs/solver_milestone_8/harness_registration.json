@@ -13,7 +13,7 @@
     "tests/test_baseline.py": "961ebfb234debc4463a2aef37b47f18b585e98987874e1d5f48cb32c5931677a",
     "tests/test_study_harness.py": "527299d25f546133723348a6fcf8caeb0b4154cbaa522c11fc4e7bba795785d8",
     "tests/test_solver.py": "62071eb88df4ffa2aa867b44fa8b491b82c7ade9970c530dac043d9c568fc633",
-    "metric_graph_solver/comparison_benchmarks.py": "8d891c22e68849364210f253aaca1b86c4f736ac3182371b3b264c7fb0ce33cc",
+    "metric_graph_solver/comparison_benchmarks.py": "dbf25b18dd461372eaabb86cdc6b49b1cc23baf33b6b72ac0d15717d9887f56b",
     "metric_graph_solver/baseline.py": "e0d878a3bde691faec8abbb64ccbf8df63c664efe82be1a7919ad48d6cdfd53a",
     "metric_graph_solver/__init__.py": "fa0c4831b8a7833901f656da6e94f480e5394b3604be84e347503fe8e541629d",
     "metric_graph_solver/core.py": "912416b7be97cf3afe8ea828eeefb9b0bf4545b51bcf658ff113851cf3f75c2b",
@@ -29,15 +29,15 @@
     "metric_graph_solver/assurance_benchmarks.py": "6255c269647cd0ffa0c48fb8cda9931445e69c32b6d02672aaa516617223764f",
     "outputs/solver_milestone_7/study_manifest.json": "afee15adf85f970dfd0614a470222b1a4b14d9aaf06a86bf17a53e74529fb4ba",
     "outputs/solver_milestone_7/Study Protocol.md": "061c177f10f1ebb65ecad64e7224df7f6972521c15b5eeff41f3fab3bdeadac9",
-    "outputs/solver_milestone_7/registration_sha256.json": "f4d5a05d2eb626425b234d28e305bbbc2f3600529fedddff2af3c098a790d765",
+    "outputs/solver_milestone_7/registration_sha256.json": "4f2fe2f881a803f8cfc93fbfce78bfecd2e36f5a85c34e168428d19f428250c9",
     "outputs/solver_milestone_8/Execution and Reference Details.md": "ee36f919b40c7bb1557572f26ec3ad6da13f637d0e17eb9deb41bfdf33f44967",
     "outputs/solver_milestone_8/README.md": "36c1af3dfb421e3f2246ac6ec43d7b3e507d2291f25c6ca623006e4d6837e9bc",
-    "metric_graph_solver/README.md": "557644c180656e87d08a83e071123ab1020bd55b40245578f533e652b1c1a2a0",
+    "metric_graph_solver/README.md": "7fa5bd84edc2bd185837d1b7f8d119da5621e7093932667fc3508ce08e37e132",
     "metric_graph_solver/requirements.txt": "7853b3b59f4c193484d1e3018850ec4f3ed054715a173ec1cad9495b8372db25",
     "outputs/solver_milestone_7/README.md": "50fa79ddb9748ac250615e95cd784f7320769fc6af5dcc0c8868d2bdec2b4932",
     "outputs/solver_milestone_7/preparation_checks.json": "f47929ad9bb0e651ceeef15a679e3d85bcc54c5de4324464f0a25efb667eebd5",
     "outputs/solver_milestone_7/prepare_study.py": "745b9ece25d42c9061b113c60377c241c60d7e54b38b41385760ba8abec11a28",
     "tests/README.md": "f306a4798315b33eae1e179d6fad79861243921e245641e49f9af6fa51bf1603"
   },
-  "original_registration_sha256": "f4d5a05d2eb626425b234d28e305bbbc2f3600529fedddff2af3c098a790d765"
+  "original_registration_sha256": "4f2fe2f881a803f8cfc93fbfce78bfecd2e36f5a85c34e168428d19f428250c9"
 }

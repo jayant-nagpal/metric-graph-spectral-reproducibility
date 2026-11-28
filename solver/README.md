@@ -8,15 +8,15 @@ The fixed scalar unweighted operator A=-d²/dx² on finite undirected metric mul
 
 Compute a requested finite band 0<k<K with lambda=k², multiplicity-aware numerical eigenfunctions and spatial error checks. Optionally solve u_tt+A u=0 with supported real polynomial/finite-trigonometric initial expressions and verify a graph-L2 error bound over [0,T]. Resource limits can produce an unresolved result. Arbitrary graph completion, arbitrary data, alternate vertex laws, potentials, nonlinear/fractional PDEs and universal machine precision are not promised. Gaussian callables in older APIs do not receive this release's complete verified-wave status.
 
-## Quick start on Jay's Mac
+## Quick start
 
-From this extracted release folder, use the already tested Python environment:
+Set up Python 3.11 using the [repository guide](../docs/reproduce.md). Then open a terminal in this directory with that environment active:
 
 ```sh
-/Users/jnagpal/anaconda3/bin/python verify_release.py
-/Users/jnagpal/anaconda3/bin/python run_graph.py --input examples/star.json --out runs/star_01 --timeout 120
-/Users/jnagpal/anaconda3/bin/python run_graph.py --input examples/pumpkin.json --out runs/pumpkin_01 --timeout 120
-/Users/jnagpal/anaconda3/bin/python run_graph.py --input examples/tadpole.json --out runs/tadpole_01 --timeout 120
+python verify_release.py
+python run_graph.py --input examples/star.json --out runs/star_01 --timeout 120
+python run_graph.py --input examples/pumpkin.json --out runs/pumpkin_01 --timeout 120
+python run_graph.py --input examples/tadpole.json --out runs/tadpole_01 --timeout 120
 ```
 
 A completed wave run prints `spatial_and_wave_resolved; accepted=True`. A spatial-only run prints `spatial_only_resolved; accepted=True`. Both exit0. Unresolved/deadline outputs have accepted=False and exit1. Missing files, invalid release hashes or command-line usage may exit with an error. Never treat a leftover `_worker_result.json` or sample file as accepted evidence: read `result.json`.
@@ -37,7 +37,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m metric_graph_solver.visual_check --out runs/textbook_01
 ```
 
-The plotting command freshly recomputes the three examples and produces `report.html`, PNG/PDF figures, JSON certificates and NPZ arrays. It needs Matplotlib; the non-plotting runner needs only requirements.txt. Tests include preserved thin historical fixtures so old seals can be checked without access to Jay's workspace. The source hashes protect against accidental changes; this is not a digital signature or a mathematical proof.
+The plotting command freshly recomputes the three examples and produces `report.html`, PNG/PDF figures, JSON certificates and NPZ arrays. It needs Matplotlib; the non-plotting runner needs only requirements.txt. Tests include preserved thin historical fixtures so old seals can be checked. The source hashes protect against accidental changes; this is not a digital signature or a mathematical proof.
 
 ## Inputs and settings
 

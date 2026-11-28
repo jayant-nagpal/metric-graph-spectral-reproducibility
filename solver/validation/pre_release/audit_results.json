@@ -40,7 +40,6 @@
   "deterministic_control_pairs": 2,
   "environment": {
     "python": "3.11.7 (main, Dec 15 2023, 12:09:56) [Clang 14.0.6 ]",
-    "platform": "macOS-26.7.3-arm64-arm-64bit",
     "packages": {
       "numpy": "1.26.4",
       "scipy": "1.11.4",

@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RELEASE = HERE.parent / "solver"
-MANIFEST_SHA256 = "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c"
+MANIFEST_SHA256 = "7f8579188a1310b2b8b89a8589b07aa82da1612d150c46d4093e751d4b7384d9"
 POLICY = dict(
     version="monitor-0.1",
     solver_version="1.0.0",
@@ -80,7 +80,7 @@ def verify_payload(root, expected=MANIFEST_SHA256):
     need(
         digest(raw) == expected,
         "source_manifest_changed",
-        "The release manifest differs from the pinned v1.",
+        "The release manifest differs from the pinned public package.",
         digest(raw),
         expected,
     )
