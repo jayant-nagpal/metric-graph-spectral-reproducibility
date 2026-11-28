@@ -1,0 +1,33 @@
+{
+  "status": "UNRESOLVED",
+  "accepted": false,
+  "solver_status": "discovery_unresolved",
+  "message": "Adaptive phase eigensolve budget exhausted",
+  "next_action": "Keep the same accuracy target. Inspect the failed stage; refine only the relevant work in a separately recorded attempt.",
+  "stage": "discovery_unresolved",
+  "obligations": {
+    "original_model": "not_established_by_this_monitor",
+    "whole_band_count": "not_established_by_this_monitor",
+    "group_counts": "not_established_by_this_monitor",
+    "independence_and_normalization": "not_established_by_this_monitor",
+    "spatial_error_bounds": "not_established_by_this_monitor",
+    "public_output_transfer": "not_established_by_this_monitor"
+  },
+  "solver_result_sha256": "07b6cf4b5254aad1b1a1def53c34cfebfde1bffbc22565d9670e460910b5631d",
+  "verified_release_files": 324,
+  "monitor_version": "monitor-0.1",
+  "policy": {
+    "version": "monitor-0.1",
+    "solver_version": "1.0.0",
+    "model": "kirchhoff_neumann_laplacian",
+    "release_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+    "max_raw_span_bound": "1e-8",
+    "max_wave_atol": "1e-12",
+    "max_wave_rtol": "1e-8"
+  },
+  "input_sha256": "9a43898cca442f8db896ac4f5ef8881e4eb465b4b73b65eeb0457cfc91d014fa",
+  "requested_work_budget_seconds": 120.0,
+  "work_elapsed_seconds": 0.5716695839946624,
+  "monitor_source_sha256": "a00d3a70134b2d8e5721bcb36e6f35f3d91d72831f121e82c4c872832a323a46",
+  "scope": "Consistency/provenance monitor; does not independently recompute integral enclosures or certify implementation correctness. Final report writing is outside the work timer."
+}

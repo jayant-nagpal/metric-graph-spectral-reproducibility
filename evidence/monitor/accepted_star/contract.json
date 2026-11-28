@@ -1,0 +1,41 @@
+{
+  "status": "ACCEPTED",
+  "accepted": true,
+  "message": "All requested v1 guarantees were reported and their monitored acceptance checks passed.",
+  "metrics": {
+    "positive_directions": 9,
+    "zero_directions": 1,
+    "groups": 6,
+    "raw_span_upper_exact": "2146374462336236661283968622646512291473519503/232141590748299221569572747058862336330148247158289070070672",
+    "raw_span_target_exact": "1/100000000",
+    "wave_bound_exact": "4820790656583680721747233647386449814016272109217/20282409603651670423947251286016000000000000000000000000000000",
+    "wave_target_exact": "1194750280416253969251224570245303940637067709/75557863725914323419136000000000000000000000000000000",
+    "time_horizon_exact": "10"
+  },
+  "obligations": {
+    "original_model": "reported_and_consistency_checked",
+    "whole_band_count": "reported_and_consistency_checked",
+    "group_counts": "reported_and_consistency_checked",
+    "independence_and_normalization": "reported_and_consistency_checked",
+    "spatial_error_bounds": "reported_and_consistency_checked",
+    "public_output_transfer": "reported_and_consistency_checked",
+    "wave_error": "reported_and_consistency_checked"
+  },
+  "solver_result_sha256": "7ceceb50163c948115c3a459325d835a28f80b8a6f0d1fbd5ed61b5b054770d7",
+  "verified_release_files": 324,
+  "monitor_version": "monitor-0.1",
+  "policy": {
+    "version": "monitor-0.1",
+    "solver_version": "1.0.0",
+    "model": "kirchhoff_neumann_laplacian",
+    "release_manifest_sha256": "e3dda4eadd86fce8fe324db0e94e9084ba3650a0d1108525119399f52924370c",
+    "max_raw_span_bound": "1e-8",
+    "max_wave_atol": "1e-12",
+    "max_wave_rtol": "1e-8"
+  },
+  "input_sha256": "635e7d2fe643e0fd8ed67a47b44577a30b524cbdb55c8c78d23e615e078545cc",
+  "requested_work_budget_seconds": 120.0,
+  "work_elapsed_seconds": 0.8786643749990617,
+  "monitor_source_sha256": "a00d3a70134b2d8e5721bcb36e6f35f3d91d72831f121e82c4c872832a323a46",
+  "scope": "Consistency/provenance monitor; does not independently recompute integral enclosures or certify implementation correctness. Final report writing is outside the work timer."
+}
